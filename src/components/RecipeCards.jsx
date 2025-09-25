@@ -5,7 +5,7 @@ import { useTranslation } from '../hooks/useTranslation.jsx';
 
 const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
   const getDifficultyColor = (difficulty) => {
-    switch(difficulty) {
+    switch (difficulty) {
       case 'Facile': return 'text-olive';
       case 'Moyen': return 'text-laiton';
       case 'Difficile': return 'text-oxblood';
@@ -14,7 +14,7 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
   };
 
   const getSeasonIcon = (season) => {
-    switch(season) {
+    switch (season) {
       case 'Printemps': return '🌸';
       case 'Été': return '☀️';
       case 'Automne': return '🍂';
@@ -39,8 +39,8 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
         className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl overflow-hidden grain-texture h-full"
         animate={{
           borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          boxShadow: isHovered 
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)' 
+          boxShadow: isHovered
+            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)'
             : '0 4px 12px rgba(47, 47, 47, 0.06)',
           backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0'
         }}
@@ -57,7 +57,7 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
             }}
             transition={{ duration: 0.6 }}
           />
-          
+
           {/* Content placeholder */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center text-ivory">
@@ -124,7 +124,7 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
           >
-{t('product.recipes.viewRecipe') || 'Voir la recette'}
+            {t('product.recipes.viewRecipe') || 'Voir la recette'}
           </motion.button>
         </div>
       </motion.div>
@@ -231,7 +231,7 @@ const RecipeCards = () => {
   });
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="recettes-signature"
       className="relative py-24 bg-gradient-to-b from-pierre via-creme to-ivory overflow-hidden"
@@ -251,7 +251,7 @@ const RecipeCards = () => {
           <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
             {t('product.recipes.title')}
           </h2>
-          
+
           <motion.div
             className="w-24 h-1 bg-laiton mx-auto"
             initial={{ width: 0 }}
@@ -274,11 +274,10 @@ const RecipeCards = () => {
             {filters.map((filter, index) => (
               <motion.button
                 key={filter.id}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-                  selectedFilter === filter.id
+                className={`flex items-center space-x-2 px-4 py-2 rounded-full font-medium transition-all duration-300 ${selectedFilter === filter.id
                     ? 'bg-laiton text-white shadow-lg'
                     : 'bg-ivory/80 text-charcoal hover:bg-pierre/20'
-                }`}
+                  }`}
                 onClick={() => setSelectedFilter(filter.id)}
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -297,18 +296,17 @@ const RecipeCards = () => {
             {productFilters.map((product, index) => (
               <motion.button
                 key={product}
-                className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 ${
-                  selectedProduct === product
+                className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 ${selectedProduct === product
                     ? 'bg-oxblood text-white'
                     : 'bg-pierre/20 text-charcoal hover:bg-pierre/40'
-                }`}
+                  }`}
                 onClick={() => setSelectedProduct(product)}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
                 whileHover={{ scale: 1.05 }}
               >
-{product === 'tous' ? (t('product.recipes.filters.allProducts') || 'Tous produits') : product}
+                {product === 'tous' ? (t('product.recipes.filters.allProducts') || 'Tous produits') : product}
               </motion.button>
             ))}
           </div>

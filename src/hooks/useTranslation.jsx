@@ -468,6 +468,177 @@ const translations = {
       }
     },
     
+    // Contact page
+    contact: {
+      hero: {
+        title: 'Contactez-Nous',
+        description: 'Une question ? Un projet ? Notre équipe est à votre écoute pour vous accompagner.',
+        workshop: 'Notre Atelier',
+        welcome: 'Porte ouverte sur l\'artisanat',
+        quickPhone: 'Appel direct',
+        quickEmail: 'Email rapide',
+        quickChat: 'Chat en direct',
+        cta: {
+          form: 'Nous contacter',
+          visit: 'Visiter l\'atelier'
+        }
+      },
+      info: {
+        title: 'Nos Coordonnées',
+        description: 'Plusieurs moyens de nous joindre selon vos préférences.',
+        status: 'Équipe disponible maintenant',
+        openMaps: 'Ouvrir dans Maps',
+        copy: 'Copier',
+        copied: 'Copié',
+        address: {
+          title: 'Notre Atelier'
+        },
+        phone: {
+          title: 'Par Téléphone',
+          hours: 'Lun–Ven 9h–18h'
+        },
+        email: {
+          title: 'Par Email',
+          response: 'Réponse sous 24h'
+        }
+      },
+      forms: {
+        title: 'Formulaires de Contact',
+        sending: 'Envoi en cours...',
+        success: 'Merci ! Nous revenons vers vous sous 24h ouvrées.',
+        error: 'Oups, un champ manque ou semble invalide.',
+        rgpd: 'En envoyant ce formulaire, vous acceptez notre',
+        privacy: 'Politique de confidentialité',
+        security: 'Données chiffrées & sécurisées',
+        common: {
+          firstName: 'Prénom',
+          lastName: 'Nom',
+          firstNamePlaceholder: 'Votre prénom',
+          lastNamePlaceholder: 'Votre nom',
+          message: 'Message'
+        },
+        pro: {
+          tab: 'Espace Professionnels',
+          title: 'Espace Professionnels',
+          description: 'Pour restaurants, hôtels, traiteurs',
+          legend: 'Dites-nous votre établissement et vos volumes.',
+          establishmentName: 'Nom de l\'établissement',
+          establishmentPlaceholder: 'Nom de votre restaurant, hôtel...',
+          email: 'Email professionnel',
+          emailPlaceholder: 'contact@votrerestaurant.com',
+          establishmentType: 'Type d\'établissement',
+          selectType: 'Sélectionnez votre type',
+          volume: 'Volume mensuel estimé',
+          selectVolume: 'Sélectionnez un volume',
+          messagePlaceholder: 'Décrivez votre projet, vos besoins...',
+          requestTasting: 'Demander une dégustation gratuite',
+          submit: 'Demander une dégustation gratuite',
+          tip: 'Plus vous précisez les volumes, plus notre devis sera rapide.'
+        },
+        gourmet: {
+          tab: 'Espace Gourmets',
+          title: 'Espace Gourmets',
+          description: 'Pour particuliers passionnés',
+          legend: 'Partagez votre envie; on vous répond.',
+          email: 'Email',
+          emailPlaceholder: 'votre@email.com',
+          phone: 'Téléphone',
+          phonePlaceholder: '+33 6 12 34 56 78',
+          region: 'Région',
+          selectRegion: 'Sélectionnez votre région',
+          howHeard: 'Comment nous avez-vous connu ?',
+          selectHow: 'Sélectionnez une option',
+          messagePlaceholder: 'Parlez-nous de vos goûts, vos questions...',
+          receiveInfo: 'Recevoir des informations',
+          submit: 'Recevoir des informations',
+          tip: 'Servez à température ambiante pour révéler les arômes.'
+        },
+        establishment: {
+          restaurant: 'Restaurant',
+          hotel: 'Hôtel',
+          catering: 'Traiteur',
+          wholesale: 'Grossiste',
+          other: 'Autre'
+        },
+        region: {
+          other: 'Autre région'
+        },
+        howHeard: {
+          search: 'Recherche internet',
+          social: 'Réseaux sociaux',
+          recommendation: 'Recommandation',
+          press: 'Presse',
+          other: 'Autre'
+        },
+        helpLinks: {
+          faq: 'FAQ',
+          guide: 'Guide d\'utilisation',
+          privacy: 'Confidentialité'
+        }
+      },
+      location: {
+        title: 'Localisation & Horaires',
+        map: {
+          title: 'Plan d\'Accès',
+          interactive: 'Carte Interactive',
+          address: '123 Rue de l\'Artisan, Paris'
+        },
+        parking: {
+          title: 'Parking',
+          details: 'Gratuit disponible'
+        },
+        metro: {
+          title: 'Métro',
+          details: 'Ligne 1 — République'
+        },
+        bus: {
+          title: 'Bus',
+          details: 'Lignes 20, 65, 75'
+        }
+      },
+      hours: {
+        title: 'Horaires de Visite',
+        open: 'Ouvert',
+        closed: 'Fermé',
+        monday: 'Lundi',
+        tuesday: 'Mardi',
+        wednesday: 'Mercredi',
+        thursday: 'Jeudi',
+        friday: 'Vendredi',
+        saturday: 'Samedi',
+        sunday: 'Dimanche'
+      },
+      workshop: {
+        title: 'Visite de l\'Atelier',
+        description: 'Découvrez nos méthodes d\'affinage sur rendez-vous',
+        cta: 'Réserver une visite'
+      },
+      social: {
+        title: 'Suivez-nous',
+        description: 'Suivez notre actualité et nos créations',
+        follow: 'Suivre',
+        followers: 'abonnés',
+        facebook: {
+          description: 'Actualités et coulisses'
+        },
+        instagram: {
+          description: 'Photos de nos créations'
+        },
+        linkedin: {
+          description: 'Réseau professionnel'
+        },
+        youtube: {
+          description: 'Vidéos techniques'
+        },
+        newsletter: {
+          title: 'Newsletter Exclusive',
+          description: 'Recevez en avant-première nos nouveautés et conseils d\'experts.',
+          placeholder: 'votre@email.com',
+          cta: 'S\'abonner'
+        }
+      }
+    },
+    
     // Footer
     footer: {
       description: 'Première maison de charcuterie artisanale halal du Maroc. Affinage 12+ mois, méthodes européennes, excellence garantie.',

@@ -6,6 +6,7 @@ import ProcessPage from './pages/ProcessPage';
 import ProductPage from './pages/ProductPage';
 import RecipePage from './pages/RecipePage';
 import FAQPage from './pages/FAQPage';
+import ContactPage from './pages/ContactPage';
 
 // Translation provider
 import { TranslationProvider } from './hooks/useTranslation.jsx';
@@ -21,6 +22,7 @@ function App() {
             <Route path="/produit" element={<ProductPage />} />
             <Route path="/recettes" element={<RecipePage />} />
             <Route path="/faq" element={<FAQPage />} />
+            <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </div>
       </Router>

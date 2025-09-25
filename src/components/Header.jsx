@@ -30,7 +30,7 @@ const Header = () => {
     { name: t('navigation.produit'), href: '/produit', type: 'route' },
     { name: t('navigation.recettes'), href: '/recettes', type: 'route' },
     { name: t('navigation.faq'), href: '/faq', type: 'route' },
-    { name: t('navigation.contact'), href: '#contact', type: 'anchor' }
+    { name: t('navigation.contact'), href: '/contact', type: 'route' }
   ];
 
   return (

@@ -18,13 +18,13 @@ const ChefCard = ({ chef, index, isHovered, onHover }) => {
       whileHover={{ y: -8 }}
     >
       <motion.div
-        className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl p-8 grain-texture overflow-hidden h-full"
+        className="relative bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl p-8 grain-texture overflow-hidden h-full"
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
-          boxShadow: isHovered 
-            ? '0 20px 40px rgba(47, 47, 47, 0.1), 0 8px 16px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.05)'
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
+          boxShadow: isHovered
+            ? '0 20px 40px rgba(26, 26, 26, 0.1), 0 8px 16px rgba(220, 20, 60, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.05)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -46,18 +46,17 @@ const ChefCard = ({ chef, index, isHovered, onHover }) => {
           transition={{ duration: 0.4 }}
         >
           <div className="w-24 h-24 bg-gradient-to-br from-charcoal via-tabac to-anthracite rounded-full flex items-center justify-center mx-auto relative">
-            <ChefHat size={40} className="text-laiton" />
-            
+            <ChefHat size={40} className="text-red" />
+
             {/* Chef specialty badge */}
             <motion.div
-              className={`absolute -bottom-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center ${
-                chef.specialty === 'etoile' ? 'bg-champagne' : 'bg-olive'
-              }`}
+              className={`absolute -bottom-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center ${chef.specialty === 'etoile' ? 'bg-red-light' : 'bg-red-dark'
+                }`}
               animate={{
                 scale: isHovered ? 1.1 : 1,
-                boxShadow: isHovered 
-                  ? '0 0 15px rgba(184, 134, 11, 0.4)' 
-                  : '0 0 0 rgba(184, 134, 11, 0)'
+                boxShadow: isHovered
+                  ? '0 0 15px rgba(220, 20, 60, 0.4)'
+                  : '0 0 0 rgba(220, 20, 60, 0)'
               }}
               transition={{ duration: 0.4 }}
             >
@@ -73,17 +72,17 @@ const ChefCard = ({ chef, index, isHovered, onHover }) => {
         {/* Chef info */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-xl md:text-2xl font-display font-bold text-charcoal mb-2"
+            className="text-xl md:text-2xl font-display font-bold text-white mb-2"
             animate={{
-              textShadow: isHovered ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
             {chef.name}
           </motion.h3>
-          
+
           <motion.p
-            className="text-laiton font-medium mb-4"
+            className="text-red font-medium mb-4"
             animate={{
               opacity: isHovered ? 1 : 0.8
             }}
@@ -100,8 +99,8 @@ const ChefCard = ({ chef, index, isHovered, onHover }) => {
             }}
             transition={{ duration: 0.4 }}
           >
-            <Quote size={24} className="text-laiton/40 mx-auto mb-3" />
-            <blockquote className="text-charcoal/80 italic leading-relaxed text-sm">
+            <Quote size={24} className="text-red/40 mx-auto mb-3" />
+            <blockquote className="text-white/80 italic leading-relaxed text-sm">
               "{chef.quote}"
             </blockquote>
           </motion.div>
@@ -111,7 +110,7 @@ const ChefCard = ({ chef, index, isHovered, onHover }) => {
             {chef.specialties.map((specialty, i) => (
               <motion.span
                 key={i}
-                className="bg-laiton/10 text-laiton text-xs font-medium px-3 py-1 rounded-full"
+                className="bg-red/10 text-red text-xs font-medium px-3 py-1 rounded-full"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3, delay: i * 0.1 }}
@@ -127,7 +126,7 @@ const ChefCard = ({ chef, index, isHovered, onHover }) => {
         <motion.div
           className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2"
           animate={{
-            borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.2)'
+            borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.2)'
           }}
           transition={{ duration: 0.4 }}
         />
@@ -153,8 +152,8 @@ const ChefSecrets = () => {
       name: 'Chef Martinez',
       title: 'Chef Étoilé Michelin',
       specialty: 'etoile',
-      quote: 'La charcuterie halal de LE BON PALAIS révèle des saveurs d\'une complexité remarquable. L\'affinage 12+ mois apporte cette profondeur que je recherche.',
-      specialties: ['Gastronomie', 'Affinage', 'Textures'],
+      quote: 'La charcuterie halal de LE BON PALAIS révèle des saveurs d\'une complexité remarquable. La maturation traditionnelle apporte cette profondeur que je recherche.',
+      specialties: ['Gastronomie', 'Maturation', 'Textures'],
       signature: 'Carpaccio de bresaola aux truffes'
     },
     {
@@ -163,15 +162,15 @@ const ChefSecrets = () => {
       specialty: 'fusion',
       quote: 'J\'adore marier les traditions marocaines avec ces charcuteries européennes. Le résultat est une harmonie parfaite entre Orient et Occident.',
       specialties: ['Fusion', 'Épices', 'Innovation'],
-      signature: 'Tajine moderne au jambon de bœuf'
+      signature: 'Tajine moderne au jambon'
     }
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="conseils-chefs"
-      className="relative py-24 bg-gradient-to-b from-ivory via-pierre to-creme overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-pierre to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -188,16 +187,16 @@ const ChefSecrets = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('recipeInspiration.chefSecrets.title')}
           </h2>
-          
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('recipeInspiration.chefSecrets.description')}
           </p>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -234,29 +233,29 @@ const ChefSecrets = () => {
         >
           <motion.button
             className="btn-secondary"
-            whileHover={{ 
+            whileHover={{
               scale: 1.05,
-              boxShadow: "0 10px 30px rgba(184, 134, 11, 0.2)"
+              boxShadow: "0 10px 30px rgba(220, 20, 60, 0.2)"
             }}
             whileTap={{ scale: 0.98 }}
           >
-{t('recipeInspiration.chefSecrets.cta')}
+            {t('recipeInspiration.chefSecrets.cta')}
           </motion.button>
         </motion.div>
       </div>
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/3 left-8 w-3 h-3 bg-laiton/40 rounded-full"
+        className="absolute top-1/3 left-8 w-3 h-3 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.4, 0.8, 0.4]
         }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/4 right-16 w-2 h-2 bg-champagne/60 rounded-full"
+        className="absolute bottom-1/4 right-16 w-2 h-2 bg-red-light/60 rounded-full"
         animate={{
           y: [0, -12, 0],
           opacity: [0.6, 1, 0.6]

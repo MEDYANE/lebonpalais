@@ -7,11 +7,11 @@ const AccessCard = ({ access, index, isHovered, onHover }) => {
   const { t } = useTranslation();
 
   const getAccessIcon = (type) => {
-    switch(type) {
-      case 'parking': return <Car size={20} className="text-laiton" />;
-      case 'metro': return <Train size={20} className="text-oxblood" />;
-      case 'bus': return <Bus size={20} className="text-tabac" />;
-      default: return <MapPin size={20} className="text-champagne" />;
+    switch (type) {
+      case 'parking': return <Car size={20} className="text-red" />;
+      case 'metro': return <Train size={20} className="text-red" />;
+      case 'bus': return <Bus size={20} className="text-white" />;
+      default: return <MapPin size={20} className="text-red-light" />;
     }
   };
 
@@ -24,13 +24,13 @@ const AccessCard = ({ access, index, isHovered, onHover }) => {
       transition={{ duration: 0.3 }}
     >
       <motion.div
-        className="flex items-center space-x-3 bg-ivory/80 border border-pierre/30 rounded-lg p-4 transition-all duration-300"
+        className="flex items-center space-x-3 bg-black-light/80 border border-pierre/30 rounded-lg p-4 transition-all duration-300"
         animate={{
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          boxShadow: isHovered 
-            ? '0 8px 25px rgba(184, 134, 11, 0.1)' 
-            : '0 2px 8px rgba(47, 47, 47, 0.05)'
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          boxShadow: isHovered
+            ? '0 8px 25px rgba(220, 20, 60, 0.1)'
+            : '0 2px 8px rgba(26, 26, 26, 0.05)'
         }}
         transition={{ duration: 0.3 }}
       >
@@ -45,10 +45,10 @@ const AccessCard = ({ access, index, isHovered, onHover }) => {
             {getAccessIcon(access.type)}
           </div>
         </motion.div>
-        
+
         <div className="flex-1">
-          <h4 className="font-semibold text-charcoal text-sm">{access.title}</h4>
-          <p className="text-charcoal/70 text-xs">{access.details}</p>
+          <h4 className="font-semibold text-white text-sm">{access.title}</h4>
+          <p className="text-white/70 text-xs">{access.details}</p>
         </div>
 
         {/* Lignes d'accès qui s'allument */}
@@ -74,10 +74,10 @@ const HoursDisplay = () => {
     const timer = setInterval(() => {
       const now = new Date();
       setCurrentTime(now);
-      
+
       const day = now.getDay();
       const hour = now.getHours();
-      
+
       // Check if open (Mon-Fri 9-18, Sat 9-13, Sun closed)
       if (day === 0) { // Sunday
         setIsOpen(false);
@@ -103,7 +103,7 @@ const HoursDisplay = () => {
 
   return (
     <motion.div
-      className="bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl p-6 grain-texture"
+      className="bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl p-6 grain-texture"
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6 }}
@@ -118,24 +118,23 @@ const HoursDisplay = () => {
         transition={{ duration: 0.3 }}
       >
         <motion.div
-          className={`inline-flex items-center space-x-3 px-4 py-2 rounded-full ${
-            isOpen ? 'bg-olive/10 text-olive' : 'bg-charcoal/10 text-charcoal/60'
-          }`}
+          className={`inline-flex items-center space-x-3 px-4 py-2 rounded-full ${isOpen ? 'bg-red-dark/10 text-red-dark' : 'bg-charcoal/10 text-white/60'
+            }`}
           animate={{
-            backgroundColor: isOpen ? 'rgba(128, 128, 0, 0.1)' : 'rgba(47, 47, 47, 0.1)'
+            backgroundColor: isOpen ? 'rgba(128, 128, 0, 0.1)' : 'rgba(26, 26, 26, 0.1)'
           }}
           transition={{ duration: 0.5 }}
         >
           <motion.div
-            className={`w-3 h-3 rounded-full ${isOpen ? 'bg-olive' : 'bg-charcoal/40'}`}
+            className={`w-3 h-3 rounded-full ${isOpen ? 'bg-red-dark' : 'bg-charcoal/40'}`}
             animate={{
               scale: isOpen ? [1, 1.3, 1] : 1,
               opacity: isOpen ? [1, 0.7, 1] : 0.6
             }}
-            transition={{ 
-              duration: 2, 
+            transition={{
+              duration: 2,
               repeat: isOpen ? Infinity : 0,
-              ease: "easeInOut" 
+              ease: "easeInOut"
             }}
           />
           <span className="font-semibold">
@@ -144,10 +143,10 @@ const HoursDisplay = () => {
         </motion.div>
       </motion.div>
 
-      <h3 className="text-lg font-display font-semibold text-charcoal mb-4 text-center">
+      <h3 className="text-lg font-display font-semibold text-white mb-4 text-center">
         {t('contact.hours.title') || 'Horaires de Visite'}
       </h3>
-      
+
       <div className="space-y-2">
         {hours.map((schedule, index) => (
           <motion.div
@@ -158,10 +157,9 @@ const HoursDisplay = () => {
             transition={{ duration: 0.3, delay: index * 0.05 }}
             viewport={{ once: true }}
           >
-            <span className="text-charcoal/80 font-medium text-sm">{schedule.day}</span>
-            <span className={`text-sm font-medium ${
-              schedule.time.includes('Fermé') ? 'text-charcoal/50' : 'text-charcoal'
-            }`}>
+            <span className="text-white/80 font-medium text-sm">{schedule.day}</span>
+            <span className={`text-sm font-medium ${schedule.time.includes('Fermé') ? 'text-white/50' : 'text-white'
+              }`}>
               {schedule.time}
             </span>
           </motion.div>
@@ -209,10 +207,10 @@ const LocationHours = () => {
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="location-hours"
-      className="relative py-24 bg-gradient-to-b from-creme via-ivory to-pierre overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-ivory to-charcoal overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -229,12 +227,12 @@ const LocationHours = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('contact.location.title') || 'Localisation & Horaires'}
           </h2>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -250,12 +248,12 @@ const LocationHours = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-display font-semibold text-charcoal mb-6">
+            <h3 className="text-xl font-display font-semibold text-white mb-6">
               {t('contact.location.map.title') || 'Plan d\'Accès'}
             </h3>
-            
+
             {/* Interactive map placeholder */}
-            <div className="relative aspect-[4/3] bg-gradient-to-br from-pierre/20 to-ivory/80 rounded-xl border border-pierre/30 overflow-hidden mb-6">
+            <div className="relative aspect-[4/3] bg-gradient-to-br from-charcoal/20 to-black-light/80 rounded-xl border border-pierre/30 overflow-hidden mb-6">
               {/* Map loading state */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-charcoal/10 via-tabac/5 to-anthracite/10"
@@ -264,44 +262,44 @@ const LocationHours = () => {
                 }}
                 transition={{ duration: 1 }}
               />
-              
+
               {/* Map content */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
                   className="text-center"
-                  animate={{ 
+                  animate={{
                     opacity: mapLoaded ? [0.8, 1, 0.8] : 1
                   }}
-                  transition={{ 
-                    duration: 3, 
+                  transition={{
+                    duration: 3,
                     repeat: mapLoaded ? Infinity : 0,
-                    ease: "easeInOut" 
+                    ease: "easeInOut"
                   }}
                 >
                   <motion.div
-                    className="w-16 h-16 bg-laiton/20 rounded-full flex items-center justify-center mx-auto mb-4"
+                    className="w-16 h-16 bg-red/20 rounded-full flex items-center justify-center mx-auto mb-4"
                     animate={{
                       scale: mapLoaded ? [1, 1.1, 1] : 1,
-                      boxShadow: mapLoaded 
+                      boxShadow: mapLoaded
                         ? [
-                            "0 0 0 rgba(184, 134, 11, 0.4)",
-                            "0 0 20px rgba(184, 134, 11, 0.6)",
-                            "0 0 0 rgba(184, 134, 11, 0.4)"
-                          ] 
-                        : "0 0 0 rgba(184, 134, 11, 0)"
+                          "0 0 0 rgba(220, 20, 60, 0.4)",
+                          "0 0 20px rgba(220, 20, 60, 0.6)",
+                          "0 0 0 rgba(220, 20, 60, 0.4)"
+                        ]
+                        : "0 0 0 rgba(220, 20, 60, 0)"
                     }}
-                    transition={{ 
-                      duration: 2, 
+                    transition={{
+                      duration: 2,
                       repeat: mapLoaded ? Infinity : 0,
-                      ease: "easeInOut" 
+                      ease: "easeInOut"
                     }}
                   >
-                    <MapPin size={32} className="text-laiton" />
+                    <MapPin size={32} className="text-red" />
                   </motion.div>
-                  <h4 className="text-lg font-display font-semibold text-charcoal mb-2">
+                  <h4 className="text-lg font-display font-semibold text-white mb-2">
                     {t('contact.location.map.interactive') || 'Carte Interactive'}
                   </h4>
-                  <p className="text-charcoal/70 text-sm">
+                  <p className="text-white/70 text-sm">
                     {t('contact.location.map.address') || '123 Rue de l\'Artisan, Paris'}
                   </p>
                 </motion.div>
@@ -309,13 +307,13 @@ const LocationHours = () => {
 
               {/* Pin doré respirant */}
               <motion.div
-                className="absolute top-1/3 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-laiton rounded-full"
+                className="absolute top-1/3 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-red rounded-full"
                 animate={{
                   scale: [1, 1.3, 1],
                   boxShadow: [
-                    "0 0 0 rgba(184, 134, 11, 0.4)",
-                    "0 0 15px rgba(184, 134, 11, 0.6)",
-                    "0 0 0 rgba(184, 134, 11, 0.4)"
+                    "0 0 0 rgba(220, 20, 60, 0.4)",
+                    "0 0 15px rgba(220, 20, 60, 0.6)",
+                    "0 0 0 rgba(220, 20, 60, 0.4)"
                   ]
                 }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -348,7 +346,7 @@ const LocationHours = () => {
 
             {/* Workshop visit */}
             <motion.div
-              className="mt-8 bg-gradient-to-br from-laiton/10 to-champagne/10 border border-laiton/30 rounded-xl p-6 text-center"
+              className="mt-8 bg-gradient-to-br from-laiton/10 to-champagne/10 border border-red/30 rounded-xl p-6 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
@@ -358,38 +356,38 @@ const LocationHours = () => {
                 className="w-16 h-16 bg-gradient-to-br from-laiton/20 to-champagne/20 rounded-full flex items-center justify-center mx-auto mb-4"
                 animate={{
                   boxShadow: [
-                    "0 0 0 rgba(184, 134, 11, 0)",
-                    "0 0 20px rgba(184, 134, 11, 0.3)",
-                    "0 0 0 rgba(184, 134, 11, 0)"
+                    "0 0 0 rgba(220, 20, 60, 0)",
+                    "0 0 20px rgba(220, 20, 60, 0.3)",
+                    "0 0 0 rgba(220, 20, 60, 0)"
                   ]
                 }}
                 transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
               >
-                <Calendar size={28} className="text-laiton" />
+                <Calendar size={28} className="text-red" />
               </motion.div>
-              
-              <h3 className="text-xl font-display font-bold text-charcoal mb-3">
+
+              <h3 className="text-xl font-display font-bold text-white mb-3">
                 {t('contact.workshop.title') || 'Visite de l\'Atelier'}
               </h3>
-              
-              <p className="text-charcoal/80 mb-6 leading-relaxed">
-                {t('contact.workshop.description') || 'Découvrez nos méthodes d\'affinage sur rendez-vous'}
+
+              <p className="text-white/80 mb-6 leading-relaxed">
+                {t('contact.workshop.description') || 'Découvrez nos méthodes de maturation sur rendez-vous'}
               </p>
 
               <motion.button
-                className="inline-flex items-center space-x-3 bg-laiton hover:bg-laiton/90 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"
-                whileHover={{ 
+                className="inline-flex items-center space-x-3 bg-red hover:bg-red/90 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"
+                whileHover={{
                   scale: 1.05,
-                  boxShadow: "0 10px 30px rgba(184, 134, 11, 0.3)"
+                  boxShadow: "0 10px 30px rgba(220, 20, 60, 0.3)"
                 }}
                 whileTap={{ scale: 0.98 }}
                 animate={{
                   scale: [1, 1.02, 1]
                 }}
-                transition={{ 
-                  duration: 12, 
-                  repeat: Infinity, 
-                  ease: "easeInOut" 
+                transition={{
+                  duration: 12,
+                  repeat: Infinity,
+                  ease: "easeInOut"
                 }}
               >
                 <Calendar size={20} />
@@ -402,16 +400,16 @@ const LocationHours = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 left-8 w-3 h-3 bg-champagne/50 rounded-full"
+        className="absolute top-1/4 left-8 w-3 h-3 bg-red-light/50 rounded-full"
         animate={{
           scale: [1, 1.4, 1],
           opacity: [0.5, 1, 0.5]
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/3 right-12 w-2 h-2 border border-laiton/30 rounded-full"
+        className="absolute bottom-1/3 right-12 w-2 h-2 border border-red/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
       />

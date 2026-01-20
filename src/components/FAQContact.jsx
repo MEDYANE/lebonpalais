@@ -8,19 +8,19 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
 
   const getContactIcon = (type) => {
     switch(type) {
-      case 'phone': return <Phone size={24} className="text-laiton" />;
-      case 'email': return <Mail size={24} className="text-olive" />;
-      case 'chat': return <MessageCircle size={24} className="text-oxblood" />;
-      default: return <Phone size={24} className="text-charcoal" />;
+      case 'phone': return <Phone size={24} className="text-red" />;
+      case 'email': return <Mail size={24} className="text-red-dark" />;
+      case 'chat': return <MessageCircle size={24} className="text-red" />;
+      default: return <Phone size={24} className="text-white" />;
     }
   };
 
   const getStatusColor = (status) => {
     switch(status) {
-      case 'online': return 'text-olive';
-      case 'offline': return 'text-charcoal/40';
-      case 'busy': return 'text-oxblood';
-      default: return 'text-laiton';
+      case 'online': return 'text-red-dark';
+      case 'offline': return 'text-white/40';
+      case 'busy': return 'text-red';
+      default: return 'text-red';
     }
   };
 
@@ -33,13 +33,13 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
       transition={{ duration: 0.4 }}
     >
       <motion.div
-        className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl p-6 grain-texture overflow-hidden h-full"
+        className="relative bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl p-6 grain-texture overflow-hidden h-full"
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
           boxShadow: isHovered 
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.06)'
+            ? '0 15px 35px rgba(26, 26, 26, 0.12), 0 5px 15px rgba(220, 20, 60, 0.1)' 
+            : '0 4px 12px rgba(26, 26, 26, 0.06)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -68,7 +68,7 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
             {contact.type === 'chat' && (
               <motion.div
                 className={`absolute -top-1 -right-1 w-4 h-4 rounded-full ${
-                  contact.status === 'online' ? 'bg-olive' : 'bg-charcoal/40'
+                  contact.status === 'online' ? 'bg-red-dark' : 'bg-charcoal/40'
                 }`}
                 animate={{
                   scale: contact.status === 'online' ? [1, 1.2, 1] : 1,
@@ -87,9 +87,9 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
         {/* Content */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-xl font-display font-bold text-charcoal mb-3"
+            className="text-xl font-display font-bold text-white mb-3"
             animate={{
-              textShadow: isHovered ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -97,7 +97,7 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
           </motion.h3>
           
           <motion.p
-            className="text-laiton font-semibold mb-2"
+            className="text-red font-semibold mb-2"
             animate={{
               opacity: isHovered ? 1 : 0.8
             }}
@@ -107,7 +107,7 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
           </motion.p>
           
           <motion.p
-            className="text-charcoal/70 text-sm mb-4"
+            className="text-white/70 text-sm mb-4"
             animate={{
               opacity: isHovered ? 1 : 0.8
             }}
@@ -120,8 +120,8 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
           <motion.button
             className={`w-full py-3 px-4 rounded-lg font-medium transition-all duration-300 ${
               contact.type === 'chat' && contact.status === 'online'
-                ? 'bg-olive text-white hover:bg-olive/90'
-                : 'bg-laiton/10 text-laiton hover:bg-laiton/20'
+                ? 'bg-red-dark text-white hover:bg-red-dark/90'
+                : 'bg-red/10 text-red hover:bg-red/20'
             }`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
@@ -134,7 +134,7 @@ const ContactCard = ({ contact, index, isHovered, onHover }) => {
         <motion.div
           className="absolute bottom-3 left-3 w-6 h-6 border-l-2 border-b-2"
           animate={{
-            borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.2)'
+            borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.2)'
           }}
           transition={{ duration: 0.4 }}
         />
@@ -148,9 +148,9 @@ const ResourceCard = ({ resource, index, isHovered, onHover }) => {
 
   const getResourceIcon = (type) => {
     switch(type) {
-      case 'pdf': return <Download size={24} className="text-laiton" />;
-      case 'certificate': return <Award size={24} className="text-olive" />;
-      default: return <Download size={24} className="text-charcoal" />;
+      case 'pdf': return <Download size={24} className="text-red" />;
+      case 'certificate': return <Award size={24} className="text-red-dark" />;
+      default: return <Download size={24} className="text-white" />;
     }
   };
 
@@ -163,13 +163,13 @@ const ResourceCard = ({ resource, index, isHovered, onHover }) => {
       transition={{ duration: 0.4 }}
     >
       <motion.div
-        className="relative bg-gradient-to-br from-ivory to-champagne/20 border-2 border-laiton/30 rounded-xl p-6 grain-texture overflow-hidden"
+        className="relative bg-gradient-to-br from-black-light to-champagne/20 border-2 border-red/30 rounded-xl p-6 grain-texture overflow-hidden"
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.3)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
+          borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.3)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
           boxShadow: isHovered 
-            ? '0 20px 40px rgba(47, 47, 47, 0.1), 0 8px 16px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.05)'
+            ? '0 20px 40px rgba(26, 26, 26, 0.1), 0 8px 16px rgba(220, 20, 60, 0.1)' 
+            : '0 4px 12px rgba(26, 26, 26, 0.05)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -201,9 +201,9 @@ const ResourceCard = ({ resource, index, isHovered, onHover }) => {
         {/* Content */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-lg font-display font-bold text-charcoal mb-3"
+            className="text-lg font-display font-bold text-white mb-3"
             animate={{
-              textShadow: isHovered ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -211,7 +211,7 @@ const ResourceCard = ({ resource, index, isHovered, onHover }) => {
           </motion.h3>
           
           <motion.p
-            className="text-charcoal/80 text-sm leading-relaxed mb-6"
+            className="text-white/80 text-sm leading-relaxed mb-6"
             animate={{
               opacity: isHovered ? 1 : 0.9
             }}
@@ -221,7 +221,7 @@ const ResourceCard = ({ resource, index, isHovered, onHover }) => {
           </motion.p>
 
           <motion.button
-            className="w-full bg-laiton hover:bg-laiton/90 text-white py-3 px-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2"
+            className="w-full bg-red hover:bg-red/90 text-white py-3 px-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -241,10 +241,10 @@ const ResourceCard = ({ resource, index, isHovered, onHover }) => {
         />
 
         {/* Decorative corners */}
-        <div className="absolute top-3 left-3 w-6 h-6 border-l-2 border-t-2 border-laiton/30" />
-        <div className="absolute top-3 right-3 w-6 h-6 border-r-2 border-t-2 border-laiton/30" />
-        <div className="absolute bottom-3 left-3 w-6 h-6 border-l-2 border-b-2 border-laiton/30" />
-        <div className="absolute bottom-3 right-3 w-6 h-6 border-r-2 border-b-2 border-laiton/30" />
+        <div className="absolute top-3 left-3 w-6 h-6 border-l-2 border-t-2 border-red/30" />
+        <div className="absolute top-3 right-3 w-6 h-6 border-r-2 border-t-2 border-red/30" />
+        <div className="absolute bottom-3 left-3 w-6 h-6 border-l-2 border-b-2 border-red/30" />
+        <div className="absolute bottom-3 right-3 w-6 h-6 border-r-2 border-b-2 border-red/30" />
       </motion.div>
     </motion.div>
   );
@@ -290,12 +290,6 @@ const FAQContact = () => {
 
   const resources = [
     {
-      type: 'pdf',
-      title: t('faq.resources.guide.title') || 'Guide d\'Utilisation',
-      description: t('faq.resources.guide.description') || 'Comment découper, conserver et servir notre charcuterie',
-      cta: t('faq.resources.guide.cta') || 'Télécharger le PDF'
-    },
-    {
       type: 'certificate',
       title: t('faq.resources.certificates.title') || 'Certificats Halal',
       description: t('faq.resources.certificates.description') || 'Tous nos certificats et attestations de conformité',
@@ -307,7 +301,7 @@ const FAQContact = () => {
     <section 
       ref={sectionRef}
       id="faq-contact"
-      className="relative py-24 bg-gradient-to-b from-pierre via-creme to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-creme to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -325,16 +319,16 @@ const FAQContact = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
               {t('faq.contact.title')}
             </h2>
             
-            <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+            <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
               {t('faq.contact.description')}
             </p>
             
             <motion.div
-              className="w-24 h-1 bg-laiton mx-auto"
+              className="w-24 h-1 bg-red mx-auto"
               initial={{ width: 0 }}
               whileInView={{ width: 96 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -371,12 +365,12 @@ const FAQContact = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
               {t('faq.resources.title')}
             </h2>
             
             <motion.div
-              className="w-24 h-1 bg-laiton mx-auto"
+              className="w-24 h-1 bg-red mx-auto"
               initial={{ width: 0 }}
               whileInView={{ width: 96 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -408,7 +402,7 @@ const FAQContact = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/3 left-8 w-3 h-3 bg-champagne/60 rounded-full"
+        className="absolute top-1/3 left-8 w-3 h-3 bg-red-light/60 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.6, 1, 0.6]
@@ -417,7 +411,7 @@ const FAQContact = () => {
       />
       
       <motion.div
-        className="absolute bottom-1/4 right-12 w-2 h-2 border border-laiton/30 rounded-full"
+        className="absolute bottom-1/4 right-12 w-2 h-2 border border-red/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       />

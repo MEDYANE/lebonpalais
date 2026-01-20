@@ -8,10 +8,10 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
 
   const getTechniqueIcon = (type) => {
     switch(type) {
-      case 'fine': return <Scissors size={24} className="text-laiton" />;
-      case 'epaisse': return <Layers size={24} className="text-oxblood" />;
-      case 'emince': return <Grid3X3 size={24} className="text-tabac" />;
-      default: return <Target size={24} className="text-champagne" />;
+      case 'fine': return <Scissors size={24} className="text-red" />;
+      case 'epaisse': return <Layers size={24} className="text-red" />;
+      case 'emince': return <Grid3X3 size={24} className="text-white" />;
+      default: return <Target size={24} className="text-red-light" />;
     }
   };
 
@@ -23,15 +23,15 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
       transition={{ duration: 0.4 }}
     >
       <motion.div
-        className={`relative bg-gradient-to-br from-ivory to-creme border rounded-xl p-6 grain-texture overflow-hidden ${
-          isActive ? 'border-laiton' : 'border-pierre/30'
+        className={`relative bg-gradient-to-br from-black-light to-black-light border rounded-xl p-6 grain-texture overflow-hidden ${
+          isActive ? 'border-red' : 'border-pierre/30'
         }`}
         animate={{
-          borderColor: isActive ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isActive ? '#F7F3E9' : '#F8F6F0',
+          borderColor: isActive ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isActive ? '#1a1a1a' : '#1a1a1a',
           boxShadow: isActive 
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.06)'
+            ? '0 15px 35px rgba(26, 26, 26, 0.12), 0 5px 15px rgba(220, 20, 60, 0.1)' 
+            : '0 4px 12px rgba(26, 26, 26, 0.06)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -61,9 +61,9 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
         {/* Content */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-xl font-display font-bold text-charcoal mb-3"
+            className="text-xl font-display font-bold text-white mb-3"
             animate={{
-              textShadow: isActive ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isActive ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -71,7 +71,7 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
           </motion.h3>
           
           <motion.p
-            className="text-laiton font-medium mb-4 text-sm"
+            className="text-red font-medium mb-4 text-sm"
             animate={{
               opacity: isActive ? 1 : 0.8
             }}
@@ -81,7 +81,7 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
           </motion.p>
           
           <motion.p
-            className="text-charcoal/80 leading-relaxed text-sm mb-6"
+            className="text-white/80 leading-relaxed text-sm mb-6"
             animate={{
               opacity: isActive ? 1 : 0.9
             }}
@@ -92,12 +92,12 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
 
           {/* Usage examples */}
           <div className="space-y-2">
-            <h4 className="font-semibold text-charcoal text-xs mb-2">{t('recipeInspiration.techniques.idealFor') || 'Idéal pour'} :</h4>
+            <h4 className="font-semibold text-white text-xs mb-2">{t('recipeInspiration.techniques.idealFor') || 'Idéal pour'} :</h4>
             <div className="flex flex-wrap justify-center gap-1">
               {technique.uses.map((use, i) => (
                 <motion.span
                   key={i}
-                  className="bg-pierre/20 text-charcoal/70 text-xs px-2 py-1 rounded-full"
+                  className="bg-charcoal/20 text-white/70 text-xs px-2 py-1 rounded-full"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: isActive ? 1 : 0.7, scale: 1 }}
                   transition={{ duration: 0.3, delay: i * 0.1 }}
@@ -112,7 +112,7 @@ const TechniqueCard = ({ technique, index, isActive, onActivate }) => {
         {/* Active indicator */}
         {isActive && (
           <motion.div
-            className="absolute top-3 right-3 w-6 h-6 bg-laiton rounded-full flex items-center justify-center"
+            className="absolute top-3 right-3 w-6 h-6 bg-red rounded-full flex items-center justify-center"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 300 }}
@@ -165,7 +165,7 @@ const CulinaryTechniques = () => {
     <section 
       ref={sectionRef}
       id="techniques-culinaires"
-      className="relative py-24 bg-gradient-to-b from-creme via-pierre to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-pierre to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -182,16 +182,16 @@ const CulinaryTechniques = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('recipeInspiration.techniques.title')}
           </h2>
           
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('recipeInspiration.techniques.description')}
           </p>
           
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -245,15 +245,15 @@ const CulinaryTechniques = () => {
             
             <div className="absolute inset-0 flex items-center justify-center">
               <motion.div
-                className="text-center text-ivory"
+                className="text-center text-white"
                 animate={{ opacity: [0.8, 1, 0.8] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <Scissors size={48} className="mx-auto mb-4 text-laiton" />
+                <Scissors size={48} className="mx-auto mb-4 text-red" />
                 <h3 className="text-2xl font-display font-semibold mb-2">
                   Démonstration Technique
                 </h3>
-                <p className="text-ivory/80">
+                <p className="text-white/80">
                   {techniques[activeTechnique]?.title} - {techniques[activeTechnique]?.thickness}
                 </p>
               </motion.div>
@@ -274,7 +274,7 @@ const CulinaryTechniques = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 right-8 w-2 h-2 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 right-8 w-2 h-2 bg-red/50 rounded-full"
         animate={{
           scale: [1, 1.4, 1],
           opacity: [0.5, 1, 0.5]

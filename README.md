@@ -2,22 +2,25 @@
 
 ## 🏆 Landing Page Niveau Awwwards
 
-Une landing page premium pour LE BON PALAIS, première maison de charcuterie de bœuf halal affinée 12+ mois au Maroc.
+Une landing page premium pour LE BON PALAIS, première maison de charcuterie artisanale Halal au Maroc.
 
 ## ✨ Fonctionnalités
 
 ### 🎨 Design System Premium
+
 - **Palette "Atelier marocain × Galerie parisienne"**
 - **Typographies**: Playfair Display (titres), Inter (corps), Amiri (arabe)
 - **Animations veloutées**: 800-1200ms, 60FPS, cubic-bezier
 - **Micro-interactions**: Lueurs specular, glint Badge Halal
 
 ### 🌍 Multilingue Complet
+
 - **4 langues**: Français, English, Español, العربية
 - **Support RTL** pour l'arabe avec typographie adaptée
 - **Traductions complètes** de tous les contenus
 
 ### 🎭 Animations Niveau Awwwards
+
 - **Révélations zellige** avec clip-path géométriques
 - **Scroll-telling** orchestré pour la frise temporelle
 - **Parallaxe respirante** sur tous les éléments
@@ -25,6 +28,7 @@ Une landing page premium pour LE BON PALAIS, première maison de charcuterie de 
 - **Dorure à chaud virtuelle** sur les titres
 
 ### ♿ Accessibilité & Performance
+
 - **WCAG AA** : Contrastes optimisés, focus states
 - **Reduced motion** : Respect des préférences utilisateur
 - **SEO-ready** : Structure sémantique, meta tags
@@ -66,6 +70,7 @@ src/
 ## 🎯 Pages & Sections
 
 ### 🏠 **Page d'Accueil** (`/`)
+
 1. **Barre d'annonce** - Animation douce + reflet doré
 2. **Header sticky** - Transformation fluide + switch RTL
 3. **Hero magistral** - Reveal masque zellige + cursor-loupe
@@ -76,6 +81,7 @@ src/
 8. **Footer** - Marbre + laiton + reflets cycliques
 
 ### ⚙️ **Page Processus** (`/processus`) - **NOUVEAU !**
+
 1. **Process Hero** - Diptyque main & matière avec fumée froide
 2. **4 Étapes Artisanales** - Stepper vertical avec micro-animations
    - Sélection Premium (timbre "approuvé")
@@ -89,12 +95,14 @@ src/
 ## 🌐 Traductions
 
 ### Langues supportées
+
 - **FR** : Français (par défaut)
 - **EN** : English
 - **ES** : Español  
 - **AR** : العربية (RTL)
 
 ### Changement de langue
+
 - Sélecteur dans le header
 - Sélecteur dans le footer
 - Switch RTL automatique pour l'arabe
@@ -103,6 +111,7 @@ src/
 ## 🎨 Palette de Couleurs
 
 ### Oxblood Heritage
+
 - **Profonds**: Oxblood #8B0000, Charcoal #2F2F2F
 - **Neutres**: Ivoire #F8F6F0, Crème #F5F2E8, Pierre #E8E6E1  
 - **Accents**: Laiton #B8860B, Olive #808000, Safran #F4A460
@@ -125,6 +134,7 @@ src/
 ## 🏆 Niveau Awwwards
 
 ### ✓ Checklist Validée
+
 - [x] **Narration fluide** - Histoire 2020→2024 engageante
 - [x] **Transitions inédites** - Masques zellige, fumée rideau
 - [x] **Motion cohérent** - Timings uniformes (800-1200ms)
@@ -134,15 +144,17 @@ src/
 - [x] **WTF moment élégant** - Reveal Hero sans gimmick
 
 ### 💎 Détails Ultra-Premium
+
 - **Fil doré** connectant toutes les sections
 - **Effets specular** sur métaux et laiton
 - **Particules de sel** animées en cave
 - **Reflets couteau** selon angle lumière
-- **Mécanique horlogerie** pour affinage 12+ mois
+- **Mécanique horlogerie** pour maturation traditionnelle
 
 ## 🎪 Démonstration
 
 ### 🏠 **Page d'Accueil** (`/`)
+
 1. **Chargement** - Animation de loading élégante
 2. **Hero** - Reveal masque zellige spectaculaire
 3. **Scroll** - Frise temporelle avec pinning
@@ -151,6 +163,7 @@ src/
 6. **Navigation** - Clic "Processus" dans le header
 
 ### ⚙️ **Page Processus** (`/processus`)
+
 1. **Process Hero** - Diptyque artisan avec sel qui tombe
 2. **Stepper Vertical** - 4 étapes avec animations sensorielles
 3. **Guide Interactif** - TOC latéral avec progress de lecture
@@ -162,6 +175,6 @@ src/
 
 ## 🌟 Résultat
 
-Une landing page qui respire la patience de l'affinage, la précision du geste artisanal, et la noblesse du processus halal. Chaque détail concourt à une expérience premium digne d'Awwwards ! 
+Une landing page qui respire la patience de la maturation, la précision du geste artisanal, et la noblesse du processus halal. Chaque détail concourt à une expérience premium digne d'Awwwards !
 
 **Prêt pour production** ✨

@@ -49,24 +49,24 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
               whileHover={{ scale: 1.02 }}
             >
               <motion.div
-                className="relative w-20 h-20 border-3 border-laiton rounded-full flex items-center justify-center"
+                className="relative w-20 h-20 border-3 border-red rounded-full flex items-center justify-center"
                 animate={{
-                  borderColor: isActive ? '#B8860B' : '#B8860B60',
-                  backgroundColor: isActive ? 'rgba(184, 134, 11, 0.15)' : 'transparent',
+                  borderColor: isActive ? '#DC143C' : '#DC143C60',
+                  backgroundColor: isActive ? 'rgba(220, 20, 60, 0.15)' : 'rgba(0, 0, 0, 0)',
                   boxShadow: isActive
-                    ? '0 0 0 4px rgba(184, 134, 11, 0.2), 0 8px 25px rgba(184, 134, 11, 0.15)'
-                    : '0 0 0 0px rgba(184, 134, 11, 0), 0 4px 15px rgba(184, 134, 11, 0.1)'
+                    ? '0 0 0 4px rgba(220, 20, 60, 0.2), 0 8px 25px rgba(220, 20, 60, 0.15)'
+                    : '0 0 0 0px rgba(220, 20, 60, 0), 0 4px 15px rgba(220, 20, 60, 0.1)'
                 }}
                 transition={{ duration: 0.6 }}
               >
-                <span className="text-laiton font-display font-bold text-lg">
+                <span className="text-red font-display font-bold text-lg">
                   {year.slice(-2)}
                 </span>
 
                 {/* Glowing ring animation */}
                 {isActive && (
                   <motion.div
-                    className="absolute inset-0 border-2 border-laiton/30 rounded-full"
+                    className="absolute inset-0 border-2 border-red/30 rounded-full"
                     animate={{
                       scale: [1, 1.2, 1],
                       opacity: [0.5, 0.8, 0.5]
@@ -81,10 +81,10 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
               </motion.div>
 
               <motion.h3
-                className="text-4xl md:text-5xl font-display font-bold text-charcoal"
+                className="text-4xl md:text-5xl font-display font-bold text-white"
                 animate={{
-                  color: isActive ? '#2F2F2F' : '#2F2F2F80',
-                  textShadow: isActive ? '0 0 20px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+                  color: isActive ? '#1a1a1a' : '#1a1a1a80',
+                  textShadow: isActive ? '0 0 20px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
                 }}
                 transition={{ duration: 0.6 }}
               >
@@ -94,7 +94,7 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
 
             {/* Description */}
             <motion.p
-              className="text-xl text-charcoal/80 leading-relaxed"
+              className="text-xl text-white/80 leading-relaxed"
               animate={{
                 opacity: isActive ? 1 : 0.8
               }}
@@ -121,7 +121,7 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
               />
               {Icon && (
                 <motion.div
-                  className="w-8 h-8 text-laiton"
+                  className="w-8 h-8 text-red"
                   animate={{
                     scale: isActive ? 1.1 : 1,
                     rotate: isActive ? 5 : 0
@@ -186,7 +186,7 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
                   {[...Array(12)].map((_, i) => (
                     <motion.div
                       key={i}
-                      className="absolute w-2 h-2 bg-laiton/60 rounded-full"
+                      className="absolute w-2 h-2 bg-red/60 rounded-full"
                       style={{
                         left: `${10 + i * 8}%`,
                         top: `${20 + Math.sin(i) * 30}%`
@@ -209,9 +209,9 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
 
               {/* Corner accent */}
               <motion.div
-                className="absolute top-6 right-6 w-12 h-12 border-t-2 border-r-2 border-laiton/60"
+                className="absolute top-6 right-6 w-12 h-12 border-t-2 border-r-2 border-red/60"
                 animate={{
-                  borderColor: isActive ? '#B8860B' : 'rgba(184, 134, 11, 0.6)',
+                  borderColor: isActive ? '#DC143C' : 'rgba(220, 20, 60, 0.6)',
                   scale: isActive ? 1.1 : 1
                 }}
                 transition={{ duration: 0.4 }}
@@ -240,14 +240,14 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
                     scale: isActive ? 1.05 : 1
                   }}
                 >
-                  <Icon size={20} className="text-laiton" />
+                  <Icon size={20} className="text-red" />
                 </motion.div>
               )}
             </div>
 
             {/* Floating decorative elements around image */}
             <motion.div
-              className="absolute -top-4 -left-4 w-8 h-8 border border-laiton/30 rounded-full"
+              className="absolute -top-4 -left-4 w-8 h-8 border border-red/30 rounded-full"
               animate={{
                 rotate: isActive ? 360 : 0,
                 scale: isActive ? 1.2 : 1
@@ -256,7 +256,7 @@ const TimelineStep = ({ year, title, description, index, isActive, progress, ima
             />
 
             <motion.div
-              className="absolute -bottom-4 -right-4 w-6 h-6 bg-champagne/40 rounded-full"
+              className="absolute -bottom-4 -right-4 w-6 h-6 bg-red-light/40 rounded-full"
               animate={{
                 scale: isActive ? [1, 1.5, 1] : 1,
                 opacity: isActive ? [0.6, 1, 0.6] : 0.6
@@ -285,14 +285,14 @@ const Timeline = () => {
       year: '2020',
       title: t('timeline.steps.2020.title'),
       description: t('timeline.steps.2020.description'),
-      image: teamDecoupe,
+      image: teamPhoto2,
       icon: Flame
     },
     {
       year: '2020–2022',
       title: t('timeline.steps.2020-2022.title'),
       description: t('timeline.steps.2020-2022.description'),
-      image: teamPhoto2,
+      image: teamDecoupe,
       icon: Scale
     },
     {
@@ -324,7 +324,7 @@ const Timeline = () => {
     <section
       ref={sectionRef}
       id="frise"
-      className="relative py-32 bg-gradient-to-b from-ivory via-creme to-pierre overflow-hidden"
+      className="relative py-32 bg-gradient-to-b from-black-light via-creme to-charcoal overflow-hidden"
     >
       {/* Enhanced background pattern */}
       <motion.div
@@ -339,14 +339,6 @@ const Timeline = () => {
         }}
       />
 
-      {/* Enhanced golden thread */}
-      <motion.div
-        className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-laiton via-champagne to-laiton origin-top shadow-lg"
-        style={{
-          scaleY: useTransform(scrollYProgress, [0, 1], [0, 1])
-        }}
-      />
-
       {/* Section header */}
       <motion.div
         className="container-max section-padding text-center mb-20"
@@ -356,12 +348,12 @@ const Timeline = () => {
         viewport={{ once: true }}
       >
         <motion.h2
-          className="text-4xl md:text-5xl lg:text-display font-display font-bold text-charcoal mb-8"
+          className="text-4xl md:text-5xl lg:text-display font-display font-bold text-white mb-8"
           animate={{
             textShadow: [
-              '0 0 0 rgba(184, 134, 11, 0)',
-              '0 0 30px rgba(184, 134, 11, 0.3)',
-              '0 0 0 rgba(184, 134, 11, 0)'
+              '0 0 0 rgba(220, 20, 60, 0)',
+              '0 0 30px rgba(220, 20, 60, 0.3)',
+              '0 0 0 rgba(220, 20, 60, 0)'
             ]
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -407,14 +399,14 @@ const Timeline = () => {
               whileHover={{ scale: 1.2 }}
             >
               <motion.div
-                className={`w-3 h-12 rounded-full transition-all duration-500 ${index === activeStep ? 'bg-gradient-to-b from-laiton to-champagne' : 'bg-pierre/60'
+                className={`w-3 h-12 rounded-full transition-all duration-500 ${index === activeStep ? 'bg-gradient-to-b from-laiton to-champagne' : 'bg-charcoal/60'
                   }`}
                 animate={{
                   scale: index === activeStep ? 1.3 : 1,
                   opacity: index === activeStep ? 1 : 0.6,
                   boxShadow: index === activeStep
-                    ? '0 0 20px rgba(184, 134, 11, 0.4)'
-                    : '0 0 0 rgba(184, 134, 11, 0)'
+                    ? '0 0 20px rgba(220, 20, 60, 0.4)'
+                    : '0 0 0 rgba(220, 20, 60, 0)'
                 }}
                 transition={{ duration: 0.5 }}
               />
@@ -422,7 +414,7 @@ const Timeline = () => {
               {/* Glowing ring for active step */}
               {index === activeStep && (
                 <motion.div
-                  className="absolute inset-0 w-3 h-12 rounded-full border-2 border-laiton/40"
+                  className="absolute inset-0 w-3 h-12 rounded-full border-2 border-red/40"
                   animate={{
                     scale: [1, 1.5, 1],
                     opacity: [0.6, 0.8, 0.6]
@@ -441,7 +433,7 @@ const Timeline = () => {
 
       {/* Additional floating elements */}
       <motion.div
-        className="absolute top-1/4 left-8 w-4 h-4 bg-laiton/40 rounded-full"
+        className="absolute top-1/4 left-8 w-4 h-4 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.8, 1],
           opacity: [0.4, 0.8, 0.4]
@@ -450,13 +442,13 @@ const Timeline = () => {
       />
 
       <motion.div
-        className="absolute bottom-1/3 right-12 w-20 h-20 border-2 border-champagne/30 rounded-full"
+        className="absolute bottom-1/3 right-12 w-20 h-20 border-2 border-red-light/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
       />
 
       <motion.div
-        className="absolute top-1/2 left-4 w-2 h-2 bg-champagne/60 rounded-full"
+        className="absolute top-1/2 left-4 w-2 h-2 bg-red-light/60 rounded-full"
         animate={{
           y: [-15, 15, -15],
           opacity: [0.6, 1, 0.6]

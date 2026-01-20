@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Calculator, Heart, ArrowRight } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
+import logoImg from '../assets/images/logo.png';
 
 const CTASection = () => {
   const sectionRef = useRef(null);
@@ -16,10 +17,10 @@ const CTASection = () => {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="cta"
-      className="relative py-24 bg-gradient-to-b from-pierre via-creme to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-creme to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -36,10 +37,30 @@ const CTASection = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          {/* Logo */}
+          <motion.div
+            className="flex justify-center mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <motion.img
+              src={logoImg}
+              alt="Le Bon Palais Logo"
+              className="h-16 w-auto"
+              whileHover={{
+                filter: "drop-shadow(0 0 20px rgba(220, 20, 60, 0.4))",
+                scale: 1.05
+              }}
+              transition={{ duration: 0.3 }}
+            />
+          </motion.div>
+
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('cta.title')}
           </h2>
-          <div className="w-24 h-1 bg-laiton mx-auto" />
+          <div className="w-24 h-1 bg-red mx-auto" />
         </motion.div>
 
         {/* Split view with magnetic attraction */}
@@ -72,8 +93,21 @@ const CTASection = () => {
                 transition={{ duration: 0.8 }}
               />
 
+              {/* Enhanced layer with geometric pattern */}
+              <motion.div
+                className="absolute inset-0 opacity-30"
+                animate={{
+                  opacity: hoveredSide === 'pro' ? 0.5 : 0.3,
+                }}
+                transition={{ duration: 0.8 }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-laiton/15 to-champagne/10" />
+                <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-laiton/20 to-transparent rounded-bl-full" />
+                <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-gradient-to-tr from-champagne/15 to-transparent rounded-tr-full" />
+              </motion.div>
+
               {/* Content */}
-              <div className="absolute inset-0 p-8 lg:p-12 flex flex-col justify-center text-ivory">
+              <div className="absolute inset-0 p-8 lg:p-12 flex flex-col justify-center text-white">
                 <motion.div
                   animate={{
                     y: hoveredSide === 'pro' ? -10 : 0,
@@ -81,23 +115,23 @@ const CTASection = () => {
                   }}
                   transition={{ duration: 0.4 }}
                 >
-                  <div className="w-16 h-16 bg-laiton/20 rounded-full flex items-center justify-center mb-6">
-                    <Calculator size={28} className="text-laiton" />
+                  <div className="w-16 h-16 bg-red/20 rounded-full flex items-center justify-center mb-6">
+                    <Calculator size={28} className="text-red" />
                   </div>
 
                   <h3 className="text-2xl md:text-3xl font-display font-bold mb-4">
                     {t('cta.pro.title')}
                   </h3>
-                  
-                  <p className="text-ivory/80 mb-8 leading-relaxed">
+
+                  <p className="text-white/80 mb-8 leading-relaxed">
                     {t('cta.pro.description')}
                   </p>
 
                   <motion.button
-                    className="inline-flex items-center bg-laiton hover:bg-laiton/90 text-white px-8 py-4 rounded-sm font-medium transition-all duration-300 group"
-                    whileHover={{ 
+                    className="inline-flex items-center bg-red hover:bg-red/90 text-white px-8 py-4 rounded-sm font-medium transition-all duration-300 group"
+                    whileHover={{
                       scale: 1.05,
-                      boxShadow: "0 10px 30px rgba(184, 134, 11, 0.3)"
+                      boxShadow: "0 10px 30px rgba(220, 20, 60, 0.3)"
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -122,11 +156,11 @@ const CTASection = () => {
                   transition={{ duration: 0.4 }}
                 >
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="bg-laiton/20 p-2 rounded text-center">
+                    <div className="bg-red/20 p-2 rounded text-center">
                       <div className="font-bold">125g</div>
                       <div>Portion</div>
                     </div>
-                    <div className="bg-champagne/20 p-2 rounded text-center">
+                    <div className="bg-red-light/20 p-2 rounded text-center">
                       <div className="font-bold">€8.50</div>
                       <div>Coût</div>
                     </div>
@@ -143,10 +177,10 @@ const CTASection = () => {
                 }}
                 transition={{ duration: 0.4 }}
               >
-                <div className="flex items-center justify-center h-full space-x-4 text-ivory/60">
-                  <div className="w-8 h-2 bg-oxblood/60 rounded" />
-                  <div className="w-6 h-2 bg-tabac/60 rounded" />
-                  <div className="w-10 h-2 bg-anthracite/60 rounded" />
+                <div className="flex items-center justify-center h-full space-x-4 text-white/60">
+                  <div className="w-8 h-2 bg-red/60 rounded" />
+                  <div className="w-6 h-2 bg-black-light/60 rounded" />
+                  <div className="w-10 h-2 bg-black-dark/60 rounded" />
                 </div>
               </motion.div>
             </div>
@@ -174,8 +208,22 @@ const CTASection = () => {
                 transition={{ duration: 0.8 }}
               />
 
+              {/* Enhanced layer with geometric pattern */}
+              <motion.div
+                className="absolute inset-0 opacity-25"
+                animate={{
+                  opacity: hoveredSide === 'gourmet' ? 0.4 : 0.25,
+                }}
+                transition={{ duration: 0.8 }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-tl from-transparent via-safran/20 to-champagne/15" />
+                <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-gradient-to-br from-safran/25 to-transparent rounded-br-full" />
+                <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-gradient-to-tl from-laiton/20 to-transparent rounded-tl-full" />
+                <div className="absolute top-1/2 left-1/2 w-1/4 h-1/4 bg-gradient-to-br from-champagne/30 to-transparent rounded-full transform -translate-x-1/2 -translate-y-1/2" />
+              </motion.div>
+
               {/* Content */}
-              <div className="absolute inset-0 p-8 lg:p-12 flex flex-col justify-center text-charcoal">
+              <div className="absolute inset-0 p-8 lg:p-12 flex flex-col justify-center text-white">
                 <motion.div
                   animate={{
                     y: hoveredSide === 'gourmet' ? -10 : 0,
@@ -183,21 +231,21 @@ const CTASection = () => {
                   }}
                   transition={{ duration: 0.4 }}
                 >
-                  <div className="w-16 h-16 bg-oxblood/20 rounded-full flex items-center justify-center mb-6">
-                    <Heart size={28} className="text-oxblood" />
+                  <div className="w-16 h-16 bg-red/20 rounded-full flex items-center justify-center mb-6">
+                    <Heart size={28} className="text-red" />
                   </div>
 
                   <h3 className="text-2xl md:text-3xl font-display font-bold mb-4">
                     {t('cta.gourmet.title')}
                   </h3>
-                  
-                  <p className="text-charcoal/80 mb-8 leading-relaxed">
+
+                  <p className="text-white/80 mb-8 leading-relaxed">
                     {t('cta.gourmet.description')}
                   </p>
 
                   <motion.button
-                    className="inline-flex items-center bg-oxblood hover:bg-oxblood/90 text-white px-8 py-4 rounded-sm font-medium transition-all duration-300"
-                    whileHover={{ 
+                    className="inline-flex items-center bg-red hover:bg-red/90 text-white px-8 py-4 rounded-sm font-medium transition-all duration-300"
+                    whileHover={{
                       scale: 1.05,
                       boxShadow: "0 10px 30px rgba(139, 0, 0, 0.3)"
                     }}
@@ -231,42 +279,29 @@ const CTASection = () => {
 
               {/* Table dressée sans alcool */}
               <motion.div
-                className="absolute bottom-8 left-8 right-8 h-16 bg-gradient-to-r from-ivory/60 to-champagne/40 rounded backdrop-blur-sm"
+                className="absolute bottom-8 left-8 right-8 h-16 bg-gradient-to-r from-black-light/60 to-champagne/40 rounded backdrop-blur-sm"
                 animate={{
                   opacity: hoveredSide === 'gourmet' ? 1 : 0.7,
                   y: hoveredSide === 'gourmet' ? 0 : 10
                 }}
                 transition={{ duration: 0.4 }}
               >
-                <div className="flex items-center justify-center h-full space-x-3 text-charcoal/60">
-                  <div className="w-3 h-3 bg-laiton/40 rounded-full" />
-                  <div className="w-8 h-1 bg-tabac/40 rounded" />
-                  <div className="w-3 h-3 bg-champagne/60 rounded-full" />
-                  <div className="w-6 h-1 bg-oxblood/40 rounded" />
+                <div className="flex items-center justify-center h-full space-x-3 text-white/60">
+                  <div className="w-3 h-3 bg-red/40 rounded-full" />
+                  <div className="w-8 h-1 bg-black-light/40 rounded" />
+                  <div className="w-3 h-3 bg-red-light/60 rounded-full" />
+                  <div className="w-6 h-1 bg-red/40 rounded" />
                 </div>
               </motion.div>
             </div>
           </motion.div>
         </motion.div>
 
-        {/* Connecting element */}
-        <motion.div
-          className="hidden lg:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 z-10"
-          animate={{
-            scale: hoveredSide ? 1.2 : 1,
-            rotate: hoveredSide === 'pro' ? -45 : hoveredSide === 'gourmet' ? 45 : 0
-          }}
-          transition={{ duration: 0.4 }}
-        >
-          <div className="w-full h-full bg-laiton rounded-full flex items-center justify-center shadow-lg">
-            <div className="w-2 h-2 bg-ivory rounded-full" />
-          </div>
-        </motion.div>
       </div>
 
       {/* Floating elements */}
       <motion.div
-        className="absolute top-1/4 left-12 w-4 h-4 bg-laiton/30 rounded-full"
+        className="absolute top-1/4 left-12 w-4 h-4 bg-red/30 rounded-full"
         animate={{
           y: [0, -20, 0],
           opacity: [0.3, 0.7, 0.3],
@@ -274,9 +309,9 @@ const CTASection = () => {
         }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/4 right-16 w-2 h-2 bg-safran/60 rounded-full"
+        className="absolute bottom-1/4 right-16 w-2 h-2 bg-red-light/60 rounded-full"
         animate={{
           x: [0, 15, 0],
           opacity: [0.6, 1, 0.6]

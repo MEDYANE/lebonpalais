@@ -6,23 +6,22 @@ import { useTranslation } from '../hooks/useTranslation.jsx';
 const StepCard = ({ step, index, isActive, progress }) => {
   const stepRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
-  
+
   const getStepIcon = (stepIndex) => {
-    switch(stepIndex) {
-      case 0: return <Check size={32} className="text-laiton" />;
-      case 1: return <Droplets size={32} className="text-olive" />;
-      case 2: return <Flame size={32} className="text-oxblood" />;
-      case 3: return <Building2 size={32} className="text-tabac" />;
-      default: return <Clock size={32} className="text-champagne" />;
+    switch (stepIndex) {
+      case 0: return <Check size={32} className="text-red" />;
+      case 1: return <Droplets size={32} className="text-red-dark" />;
+      case 2: return <Flame size={32} className="text-red" />;
+      case 3: return <Building2 size={32} className="text-white" />;
+      default: return <Clock size={32} className="text-red-light" />;
     }
   };
 
   return (
     <motion.div
       ref={stepRef}
-      className={`relative transition-all duration-1000 ${
-        isActive ? 'opacity-100 scale-100' : 'opacity-70 scale-95'
-      }`}
+      className={`relative transition-all duration-1000 ${isActive ? 'opacity-100 scale-100' : 'opacity-70 scale-95'
+        }`}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: index * 0.2 }}
@@ -38,14 +37,14 @@ const StepCard = ({ step, index, isActive, progress }) => {
             className="w-16 h-16 bg-gradient-to-br from-laiton/20 to-champagne/20 rounded-full flex items-center justify-center relative mb-4"
             animate={{
               scale: isActive ? 1.1 : 1,
-              boxShadow: isActive 
-                ? '0 0 30px rgba(184, 134, 11, 0.3)' 
-                : '0 0 0 rgba(184, 134, 11, 0)'
+              boxShadow: isActive
+                ? '0 0 30px rgba(220, 20, 60, 0.3)'
+                : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.6 }}
           >
             {getStepIcon(index)}
-            
+
             {/* Dorure virtuelle effect */}
             <motion.div
               className="absolute inset-0 rounded-full bg-gradient-to-tr from-laiton/20 via-transparent to-champagne/10"
@@ -55,11 +54,11 @@ const StepCard = ({ step, index, isActive, progress }) => {
               }}
               transition={{ duration: 0.4 }}
             />
-            
+
             {/* Badge Halal glint for validation */}
             {isActive && (
               <motion.div
-                className="absolute -top-2 -right-2 w-6 h-6 bg-olive rounded-full flex items-center justify-center"
+                className="absolute -top-2 -right-2 w-6 h-6 bg-red-dark rounded-full flex items-center justify-center"
                 animate={{
                   scale: [1, 1.2, 1],
                   boxShadow: [
@@ -78,7 +77,7 @@ const StepCard = ({ step, index, isActive, progress }) => {
               </motion.div>
             )}
           </motion.div>
-          
+
           {/* Progress line */}
           {index < 3 && (
             <motion.div
@@ -92,7 +91,7 @@ const StepCard = ({ step, index, isActive, progress }) => {
         </div>
 
         {/* Content */}
-        <motion.div 
+        <motion.div
           className="flex-1 pb-16"
           animate={{
             x: isActive ? 0 : -10,
@@ -100,7 +99,7 @@ const StepCard = ({ step, index, isActive, progress }) => {
           }}
           transition={{ duration: 0.6 }}
         >
-          <div className="bg-gradient-to-br from-ivory via-creme to-pierre rounded-xl p-8 grain-texture relative overflow-hidden">
+          <div className="bg-gradient-to-br from-black-light via-creme to-charcoal rounded-xl p-8 grain-texture relative overflow-hidden">
             {/* Background pattern */}
             <motion.div
               className="absolute inset-0 zellige-pattern opacity-10"
@@ -109,29 +108,29 @@ const StepCard = ({ step, index, isActive, progress }) => {
               }}
               transition={{ duration: 2 }}
             />
-            
+
             {/* Content */}
             <div className="relative z-10">
               <motion.h3
-                className="text-2xl md:text-3xl font-display font-bold text-charcoal mb-4"
+                className="text-2xl md:text-3xl font-display font-bold text-white mb-4"
                 animate={{
-                  textShadow: isActive ? "0 0 15px rgba(184, 134, 11, 0.2)" : "0 0 0 rgba(184, 134, 11, 0)"
+                  textShadow: isActive ? "0 0 15px rgba(220, 20, 60, 0.2)" : "0 0 0 rgba(220, 20, 60, 0)"
                 }}
               >
                 {step.title}
               </motion.h3>
-              
+
               <motion.h4
-                className="text-lg font-semibold text-laiton mb-4 uppercase tracking-wide"
+                className="text-lg font-semibold text-red mb-4 uppercase tracking-wide"
                 animate={{
                   opacity: isActive ? 1 : 0.7
                 }}
               >
                 {step.subtitle}
               </motion.h4>
-              
+
               <motion.p
-                className="text-charcoal/80 leading-relaxed"
+                className="text-white/80 leading-relaxed"
                 animate={{
                   opacity: isActive ? 1 : 0.8
                 }}
@@ -147,7 +146,7 @@ const StepCard = ({ step, index, isActive, progress }) => {
                 {[...Array(6)].map((_, i) => (
                   <motion.div
                     key={i}
-                    className="absolute w-1 h-1 bg-ivory rounded-full"
+                    className="absolute w-1 h-1 bg-black-light rounded-full"
                     style={{
                       left: `${i * 8}px`,
                       top: `${Math.sin(i) * 10}px`
@@ -187,7 +186,7 @@ const StepCard = ({ step, index, isActive, progress }) => {
               // Jauge hygrométrie qui respire for Affinage
               <motion.div className="absolute top-4 right-4">
                 <motion.div
-                  className="w-12 h-2 bg-pierre/30 rounded-full overflow-hidden"
+                  className="w-12 h-2 bg-charcoal/30 rounded-full overflow-hidden"
                   animate={{
                     opacity: [0.6, 1, 0.6]
                   }}
@@ -214,9 +213,9 @@ const StepCard = ({ step, index, isActive, progress }) => {
 
             {/* Decorative corner */}
             <motion.div
-              className="absolute bottom-4 right-4 w-8 h-8 border-l-2 border-b-2 border-laiton/20"
+              className="absolute bottom-4 right-4 w-8 h-8 border-l-2 border-b-2 border-red/20"
               animate={{
-                borderColor: isActive ? '#B8860B' : 'rgba(184, 134, 11, 0.2)',
+                borderColor: isActive ? '#DC143C' : 'rgba(220, 20, 60, 0.2)',
                 scale: isActive ? 1.1 : 1
               }}
               transition={{ duration: 0.4 }}
@@ -267,21 +266,21 @@ const ArtisanSteps = () => {
       description: t('process.steps.items.fumage.description')
     },
     {
-      title: t('process.steps.items.affinage.title'),
-      subtitle: t('process.steps.items.affinage.subtitle'),
-      description: t('process.steps.items.affinage.description')
+      title: t('process.steps.items.maturation.title'),
+      subtitle: t('process.steps.items.maturation.subtitle'),
+      description: t('process.steps.items.maturation.description')
     }
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="etapes-artisanales"
-      className="relative py-24 bg-gradient-to-b from-ivory via-creme to-pierre overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-creme to-charcoal overflow-hidden"
     >
       {/* Background with subtle pattern */}
       <div className="absolute inset-0 zellige-pattern opacity-5" />
-      
+
       {/* Fil d'or continu */}
       <motion.div
         className="absolute left-8 md:left-16 lg:left-24 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-laiton/60 to-transparent"
@@ -301,16 +300,16 @@ const ArtisanSteps = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           <motion.h2
-            className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6"
+            className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6"
             animate={{
-              textShadow: "0 0 25px rgba(184, 134, 11, 0.1)"
+              textShadow: "0 0 25px rgba(220, 20, 60, 0.1)"
             }}
           >
             {t('process.steps.title')}
           </motion.h2>
-          
+
           <motion.p
-            className="text-lg md:text-xl text-charcoal/80 max-w-4xl mx-auto leading-relaxed mb-8"
+            className="text-lg md:text-xl text-white/80 max-w-4xl mx-auto leading-relaxed mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -318,9 +317,9 @@ const ArtisanSteps = () => {
           >
             {t('process.steps.description')}
           </motion.p>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -355,15 +354,14 @@ const ArtisanSteps = () => {
                 className="relative"
               >
                 <motion.div
-                  className={`w-3 h-12 rounded-full transition-all duration-500 ${
-                    index === activeStep ? 'bg-laiton' : 'bg-pierre/50'
-                  }`}
+                  className={`w-3 h-12 rounded-full transition-all duration-500 ${index === activeStep ? 'bg-red' : 'bg-charcoal/50'
+                    }`}
                   animate={{
                     scale: index === activeStep ? 1.2 : 1,
                     opacity: index === activeStep ? 1 : 0.6
                   }}
                 />
-                
+
                 {/* Step label */}
                 <motion.div
                   className="absolute right-4 top-1/2 transform -translate-y-1/2 whitespace-nowrap"
@@ -373,7 +371,7 @@ const ArtisanSteps = () => {
                   }}
                   transition={{ duration: 0.3 }}
                 >
-                  <span className="text-sm font-medium text-charcoal bg-ivory/90 px-3 py-1 rounded-full shadow-lg">
+                  <span className="text-sm font-medium text-white bg-black-light/90 px-3 py-1 rounded-full shadow-lg">
                     Étape {index + 1}
                   </span>
                 </motion.div>
@@ -385,16 +383,16 @@ const ArtisanSteps = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 right-12 w-4 h-4 bg-laiton/30 rounded-full"
+        className="absolute top-1/4 right-12 w-4 h-4 bg-red/30 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.3, 0.7, 0.3]
         }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/4 left-16 w-2 h-2 border border-champagne/40 rounded-full"
+        className="absolute bottom-1/4 left-16 w-2 h-2 border border-red-light/40 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
       />

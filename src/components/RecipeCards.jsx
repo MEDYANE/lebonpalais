@@ -6,10 +6,10 @@ import { useTranslation } from '../hooks/useTranslation.jsx';
 const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
-      case 'Facile': return 'text-olive';
-      case 'Moyen': return 'text-laiton';
-      case 'Difficile': return 'text-oxblood';
-      default: return 'text-charcoal';
+      case 'Facile': return 'text-red-dark';
+      case 'Moyen': return 'text-red';
+      case 'Difficile': return 'text-red';
+      default: return 'text-white';
     }
   };
 
@@ -36,13 +36,13 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
       whileHover={{ y: -6 }}
     >
       <motion.div
-        className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl overflow-hidden grain-texture h-full"
+        className="relative bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl overflow-hidden grain-texture h-full"
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
           boxShadow: isHovered
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)'
-            : '0 4px 12px rgba(47, 47, 47, 0.06)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0'
+            ? '0 15px 35px rgba(26, 26, 26, 0.12), 0 5px 15px rgba(220, 20, 60, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.06)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -60,8 +60,8 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
 
           {/* Content placeholder */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center text-ivory">
-              <Utensils size={40} className="mx-auto mb-2 text-laiton" />
+            <div className="text-center text-white">
+              <Utensils size={40} className="mx-auto mb-2 text-red" />
               <p className="text-sm font-medium">Macro ingrédients</p>
             </div>
           </div>
@@ -81,26 +81,26 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
         <div className="p-6">
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-4">
-            <span className="bg-laiton/10 text-laiton text-xs font-medium px-2 py-1 rounded-full">
+            <span className="bg-red/10 text-red text-xs font-medium px-2 py-1 rounded-full">
               {recipe.product}
             </span>
-            <div className="flex items-center space-x-1 bg-pierre/20 text-charcoal/70 text-xs font-medium px-2 py-1 rounded-full">
+            <div className="flex items-center space-x-1 bg-charcoal/20 text-white/70 text-xs font-medium px-2 py-1 rounded-full">
               <Clock size={12} />
               <span>{recipe.time}</span>
             </div>
             <span className={`text-xs font-medium px-2 py-1 rounded-full ${getDifficultyColor(recipe.difficulty)} bg-current/10`}>
               {recipe.difficulty}
             </span>
-            <span className="bg-olive/10 text-olive text-xs font-medium px-2 py-1 rounded-full">
+            <span className="bg-red-dark/10 text-red-dark text-xs font-medium px-2 py-1 rounded-full">
               {t('product.hero.badges.halal') || 'Halal'}
             </span>
           </div>
 
           {/* Title */}
           <motion.h3
-            className="text-lg md:text-xl font-display font-semibold text-charcoal mb-3"
+            className="text-lg md:text-xl font-display font-semibold text-white mb-3"
             animate={{
-              textShadow: isHovered ? '0 0 8px rgba(184, 134, 11, 0.15)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 8px rgba(220, 20, 60, 0.15)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -109,7 +109,7 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
 
           {/* Description */}
           <motion.p
-            className="text-charcoal/80 text-sm leading-relaxed mb-4"
+            className="text-white/80 text-sm leading-relaxed mb-4"
             animate={{
               opacity: isHovered ? 1 : 0.9
             }}
@@ -120,7 +120,7 @@ const RecipeCard = ({ recipe, index, isHovered, onHover, onSelect, t }) => {
 
           {/* CTA */}
           <motion.button
-            className="w-full bg-gradient-to-r from-oxblood/10 to-tabac/10 hover:from-oxblood/20 hover:to-tabac/20 text-charcoal border border-oxblood/30 hover:border-oxblood py-2 px-4 rounded-lg font-medium transition-all duration-300 text-sm"
+            className="w-full bg-gradient-to-r from-oxblood/10 to-tabac/10 hover:from-oxblood/20 hover:to-tabac/20 text-white border border-red/30 hover:border-red py-2 px-4 rounded-lg font-medium transition-all duration-300 text-sm"
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -173,14 +173,14 @@ const RecipeCards = () => {
       ingredients: ['Viande des Grisons', 'Pain', 'Fromage halal', 'Noix', 'Herbes']
     },
     {
-      title: 'Œufs brouillés & jambon de bœuf',
+      title: 'Œufs brouillés & jambon',
       product: 'JAM',
       time: '10\'',
       difficulty: 'Facile',
       category: 'brunch',
       season: 'Hiver',
       description: 'Brouillés moelleux, copeaux de jambon, ciboulette.',
-      ingredients: ['Œufs', 'Jambon de bœuf', 'Ciboulette', 'Beurre']
+      ingredients: ['Œufs', 'Jambon', 'Ciboulette', 'Beurre']
     },
     {
       title: 'Tagliatelles minute & copeaux',
@@ -190,7 +190,7 @@ const RecipeCards = () => {
       category: 'plat',
       season: 'Printemps',
       description: 'Tagliatelles, huile d\'olive, copeaux, poivre.',
-      ingredients: ['Tagliatelles', 'Jambon de bœuf', 'Huile d\'olive', 'Poivre']
+      ingredients: ['Tagliatelles', 'Jambon', 'Huile d\'olive', 'Poivre']
     },
     {
       title: 'BLT halal revisité',
@@ -199,8 +199,8 @@ const RecipeCards = () => {
       difficulty: 'Facile',
       category: 'plat',
       season: 'Été',
-      description: 'Pain, tomate, laitue, bacon de bœuf fumé, sauce légère.',
-      ingredients: ['Bacon de bœuf', 'Pain', 'Tomate', 'Laitue', 'Sauce']
+      description: 'Pain, tomate, laitue, bacon fumé, sauce légère.',
+      ingredients: ['Bacon', 'Pain', 'Tomate', 'Laitue', 'Sauce']
     },
     {
       title: 'Planche corse halal',
@@ -210,7 +210,7 @@ const RecipeCards = () => {
       category: 'aperitif',
       season: 'Automne',
       description: 'Saucisson, olives, fromage halal, pain rustique.',
-      ingredients: ['Saucisson de bœuf', 'Olives', 'Fromage halal', 'Pain']
+      ingredients: ['Saucisson', 'Olives', 'Fromage halal', 'Pain']
     },
     {
       title: 'Œuf cocotte & chorizo',
@@ -219,8 +219,8 @@ const RecipeCards = () => {
       difficulty: 'Moyen',
       category: 'brunch',
       season: 'Hiver',
-      description: 'Cocotte tomate, œuf, chorizo de bœuf, paprika fumé.',
-      ingredients: ['Œufs', 'Chorizo de bœuf', 'Tomate', 'Paprika fumé']
+      description: 'Cocotte tomate, œuf, chorizo, paprika fumé.',
+      ingredients: ['Œufs', 'Chorizo', 'Tomate', 'Paprika fumé']
     }
   ];
 
@@ -234,7 +234,7 @@ const RecipeCards = () => {
     <section
       ref={sectionRef}
       id="recettes-signature"
-      className="relative py-24 bg-gradient-to-b from-pierre via-creme to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-creme to-black-light overflow-hidden"
     >
       {/* Background pattern */}
       <div className="absolute inset-0 zellige-pattern opacity-8" />
@@ -248,12 +248,12 @@ const RecipeCards = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('product.recipes.title')}
           </h2>
 
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -275,8 +275,8 @@ const RecipeCards = () => {
               <motion.button
                 key={filter.id}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-full font-medium transition-all duration-300 ${selectedFilter === filter.id
-                    ? 'bg-laiton text-white shadow-lg'
-                    : 'bg-ivory/80 text-charcoal hover:bg-pierre/20'
+                  ? 'bg-red text-white shadow-lg'
+                  : 'bg-black-light/80 text-white hover:bg-charcoal/20'
                   }`}
                 onClick={() => setSelectedFilter(filter.id)}
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -297,8 +297,8 @@ const RecipeCards = () => {
               <motion.button
                 key={product}
                 className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 ${selectedProduct === product
-                    ? 'bg-oxblood text-white'
-                    : 'bg-pierre/20 text-charcoal hover:bg-pierre/40'
+                  ? 'bg-red text-white'
+                  : 'bg-charcoal/20 text-white hover:bg-charcoal/40'
                   }`}
                 onClick={() => setSelectedProduct(product)}
                 initial={{ opacity: 0, x: -10 }}
@@ -339,8 +339,8 @@ const RecipeCards = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            <ChefHat size={48} className="text-charcoal/30 mx-auto mb-4" />
-            <p className="text-charcoal/60 text-lg">
+            <ChefHat size={48} className="text-white/30 mx-auto mb-4" />
+            <p className="text-white/60 text-lg">
               {t('product.recipes.noResults') || 'Aucune recette trouvée pour ces critères.'}
             </p>
           </motion.div>
@@ -349,7 +349,7 @@ const RecipeCards = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 right-8 w-2 h-2 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 right-8 w-2 h-2 bg-red/50 rounded-full"
         animate={{
           scale: [1, 1.4, 1],
           opacity: [0.5, 1, 0.5]

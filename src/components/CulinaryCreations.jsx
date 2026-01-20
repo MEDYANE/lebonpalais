@@ -7,21 +7,21 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
   const { t } = useTranslation();
 
   const getDifficultyIcon = (difficulty) => {
-    switch(difficulty) {
-      case 'Facile': return <Star size={16} className="text-olive" />;
-      case 'Moyen': return <Star size={16} className="text-laiton" />;
-      case 'Difficile': return <Star size={16} className="text-oxblood" />;
-      default: return <Star size={16} className="text-charcoal" />;
+    switch (difficulty) {
+      case 'Facile': return <Star size={16} className="text-red-dark" />;
+      case 'Moyen': return <Star size={16} className="text-red" />;
+      case 'Difficile': return <Star size={16} className="text-red" />;
+      default: return <Star size={16} className="text-white" />;
     }
   };
 
   const getChefTypeColor = (type) => {
-    switch(type) {
-      case 'tapas': return 'bg-oxblood/10 text-oxblood';
-      case 'brunch': return 'bg-champagne/10 text-champagne';
-      case 'hotel': return 'bg-tabac/10 text-tabac';
-      case 'traiteur': return 'bg-olive/10 text-olive';
-      default: return 'bg-laiton/10 text-laiton';
+    switch (type) {
+      case 'tapas': return 'bg-red/10 text-red';
+      case 'brunch': return 'bg-red-light/10 text-red-light';
+      case 'hotel': return 'bg-black-light/10 text-white';
+      case 'traiteur': return 'bg-red-dark/10 text-red-dark';
+      default: return 'bg-red/10 text-red';
     }
   };
 
@@ -38,13 +38,13 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
       whileHover={{ y: -8 }}
     >
       <motion.div
-        className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl overflow-hidden grain-texture h-full"
+        className="relative bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl overflow-hidden grain-texture h-full"
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          boxShadow: isHovered 
-            ? '0 20px 40px rgba(47, 47, 47, 0.12), 0 8px 16px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.06)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0'
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          boxShadow: isHovered
+            ? '0 20px 40px rgba(26, 26, 26, 0.12), 0 8px 16px rgba(220, 20, 60, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.06)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -59,11 +59,11 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
             }}
             transition={{ duration: 0.6 }}
           />
-          
+
           {/* Culinary content */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center text-ivory">
-              <ChefHat size={40} className="mx-auto mb-2 text-laiton" />
+            <div className="text-center text-white">
+              <ChefHat size={40} className="mx-auto mb-2 text-red" />
               <p className="text-sm font-medium">{t('recipeInspiration.creations.culinaryCreation') || 'Création culinaire'}</p>
             </div>
           </div>
@@ -93,7 +93,7 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
         <div className="p-6">
           {/* Meta info */}
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center space-x-4 text-charcoal/60">
+            <div className="flex items-center space-x-4 text-white/60">
               <div className="flex items-center space-x-1">
                 <Clock size={14} />
                 <span className="text-xs font-medium">{creation.time}</span>
@@ -111,9 +111,9 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
 
           {/* Title */}
           <motion.h3
-            className="text-lg md:text-xl font-display font-semibold text-charcoal mb-3"
+            className="text-lg md:text-xl font-display font-semibold text-white mb-3"
             animate={{
-              textShadow: isHovered ? '0 0 8px rgba(184, 134, 11, 0.15)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 8px rgba(220, 20, 60, 0.15)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -122,7 +122,7 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
 
           {/* Description */}
           <motion.p
-            className="text-charcoal/80 text-sm leading-relaxed mb-6"
+            className="text-white/80 text-sm leading-relaxed mb-6"
             animate={{
               opacity: isHovered ? 1 : 0.9
             }}
@@ -133,7 +133,7 @@ const CreationCard = ({ creation, index, isHovered, onHover, onSelect }) => {
 
           {/* CTA */}
           <motion.button
-            className="w-full bg-gradient-to-r from-oxblood/10 to-tabac/10 hover:from-oxblood/20 hover:to-tabac/20 text-charcoal border border-oxblood/30 hover:border-oxblood py-3 px-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2"
+            className="w-full bg-gradient-to-r from-oxblood/10 to-tabac/10 hover:from-oxblood/20 hover:to-tabac/20 text-white border border-red/30 hover:border-red py-3 px-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -177,8 +177,8 @@ const CulinaryCreations = () => {
       time: '20 min',
       servings: '2–4',
       difficulty: 'Facile',
-      description: 'Œufs brouillés crémeux, bacon de bœuf fumé, pain toasté, fromage halal.',
-      ingredients: ['Bacon de bœuf', 'Œufs', 'Pain', 'Fromage halal']
+      description: 'Œufs brouillés crémeux, bacon fumé, pain toasté, fromage halal.',
+      ingredients: ['Bacon', 'Œufs', 'Pain', 'Fromage halal']
     },
     {
       title: 'Canapés Réception',
@@ -187,7 +187,7 @@ const CulinaryCreations = () => {
       time: '30 min',
       servings: '8–10',
       difficulty: 'Moyen',
-      description: 'Canapés élégants avec jambon de bœuf façon Parme, figues fraîches, noix.',
+      description: 'Canapés élégants avec jambon façon Parme, figues fraîches, noix.',
       ingredients: ['Jambon façon Parme', 'Figues', 'Noix', 'Pain de mie']
     },
     {
@@ -207,8 +207,8 @@ const CulinaryCreations = () => {
       time: '18 min',
       servings: '3–4',
       difficulty: 'Facile',
-      description: 'Salade fraîche, chorizo de bœuf grillé, avocat, vinaigrette aux herbes.',
-      ingredients: ['Chorizo de bœuf', 'Salade', 'Avocat', 'Herbes fraîches']
+      description: 'Salade fraîche, chorizo grillé, avocat, vinaigrette aux herbes.',
+      ingredients: ['Chorizo', 'Salade', 'Avocat', 'Herbes fraîches']
     },
     {
       title: 'Buffet Prestige',
@@ -227,8 +227,8 @@ const CulinaryCreations = () => {
       time: '25 min',
       servings: '6–8',
       difficulty: 'Moyen',
-      description: 'Wraps généreux, saucisson de bœuf, légumes croquants, sauce yaourt.',
-      ingredients: ['Saucisson de bœuf', 'Tortillas', 'Légumes', 'Yaourt']
+      description: 'Wraps généreux, saucisson, légumes croquants, sauce yaourt.',
+      ingredients: ['Saucisson', 'Tortillas', 'Légumes', 'Yaourt']
     },
     {
       title: 'Pizza Gourmet',
@@ -237,7 +237,7 @@ const CulinaryCreations = () => {
       time: '35 min',
       servings: '4–6',
       difficulty: 'Moyen',
-      description: 'Pâte fine, jambon de bœuf façon Cecina, roquette, copeaux de fromage halal.',
+      description: 'Pâte fine, jambon façon Cecina, roquette, copeaux de fromage halal.',
       ingredients: ['Jambon façon Cecina', 'Pâte pizza', 'Roquette', 'Fromage halal']
     },
     {
@@ -247,20 +247,20 @@ const CulinaryCreations = () => {
       time: '15 min',
       servings: '2',
       difficulty: 'Facile',
-      description: 'Club sandwich premium, bacon de bœuf, tomate, laitue, sauce maison.',
-      ingredients: ['Bacon de bœuf', 'Pain de mie', 'Tomate', 'Laitue', 'Sauce']
+      description: 'Club sandwich premium, bacon, tomate, laitue, sauce maison.',
+      ingredients: ['Bacon', 'Pain de mie', 'Tomate', 'Laitue', 'Sauce']
     }
   ];
 
-  const filteredCreations = selectedChefType === 'tous' 
-    ? culinaryCreations 
+  const filteredCreations = selectedChefType === 'tous'
+    ? culinaryCreations
     : culinaryCreations.filter(creation => creation.chefType === selectedChefType);
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="creations-culinaires"
-      className="relative py-24 bg-gradient-to-b from-pierre via-creme to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-creme to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -277,12 +277,12 @@ const CulinaryCreations = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('recipeInspiration.creations.title')} ({filteredCreations.length})
           </h2>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -316,8 +316,8 @@ const CulinaryCreations = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            <ChefHat size={48} className="text-charcoal/30 mx-auto mb-4" />
-            <p className="text-charcoal/60 text-lg">
+            <ChefHat size={48} className="text-white/30 mx-auto mb-4" />
+            <p className="text-white/60 text-lg">
               {t('recipeInspiration.creations.noResults')}
             </p>
           </motion.div>
@@ -331,9 +331,9 @@ const CulinaryCreations = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center space-x-3 bg-gradient-to-r from-laiton/10 to-champagne/10 border border-laiton/30 rounded-full px-6 py-3">
-              <ChefHat size={20} className="text-laiton" />
-              <span className="font-medium text-charcoal">
+            <div className="inline-flex items-center space-x-3 bg-gradient-to-r from-laiton/10 to-champagne/10 border border-red/30 rounded-full px-6 py-3">
+              <ChefHat size={20} className="text-red" />
+              <span className="font-medium text-white">
                 {t('recipeInspiration.creations.specialties') || 'Spécialités'} {selectedChefType}
               </span>
             </div>
@@ -343,16 +343,16 @@ const CulinaryCreations = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 right-8 w-3 h-3 bg-champagne/50 rounded-full"
+        className="absolute top-1/4 right-8 w-3 h-3 bg-red-light/50 rounded-full"
         animate={{
           scale: [1, 1.4, 1],
           opacity: [0.5, 1, 0.5]
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/3 left-12 w-2 h-2 border border-laiton/30 rounded-full"
+        className="absolute bottom-1/3 left-12 w-2 h-2 border border-red/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
       />

@@ -9,7 +9,6 @@ import CulinaryCreations from '../components/CulinaryCreations';
 import ChefSecrets from '../components/ChefSecrets';
 import CulinaryTechniques from '../components/CulinaryTechniques';
 import FlavorPairings from '../components/FlavorPairings';
-import CTASection from '../components/CTASection';
 import Footer from '../components/Footer';
 
 const RecipePage = () => {
@@ -17,34 +16,31 @@ const RecipePage = () => {
     <div className="RecipePage">
       {/* Announcement Bar */}
       <AnnouncementBar />
-      
+
       {/* Header */}
       <Header />
-      
+
       {/* Main Content */}
       <main>
         {/* Recipe Hero Section */}
         <RecipeHero />
-        
+
         {/* Chef Filters Section */}
         <ChefFilters />
-        
+
         {/* Culinary Creations Section */}
         <CulinaryCreations />
-        
+
         {/* Chef Secrets Section */}
         <ChefSecrets />
-        
+
         {/* Culinary Techniques Section */}
         <CulinaryTechniques />
-        
+
         {/* Flavor Pairings Section */}
         <FlavorPairings />
-        
-        {/* CTA Section */}
-        <CTASection />
       </main>
-      
+
       {/* Footer */}
       <Footer />
 
@@ -65,7 +61,7 @@ const RecipePage = () => {
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
         className="fixed bottom-1/4 left-12 w-2 h-2 border border-champagne/30 rounded-full z-20 hidden lg:block"
         animate={{ rotate: 360 }}

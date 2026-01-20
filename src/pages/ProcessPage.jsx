@@ -6,7 +6,6 @@ import Header from '../components/Header';
 import ProcessHero from '../components/ProcessHero';
 import ArtisanSteps from '../components/ArtisanSteps';
 import CompleteGuide from '../components/CompleteGuide';
-import CTASection from '../components/CTASection';
 import Footer from '../components/Footer';
 
 const ProcessPage = () => {
@@ -14,35 +13,25 @@ const ProcessPage = () => {
     <div className="ProcessPage">
       {/* Announcement Bar */}
       <AnnouncementBar />
-      
+
       {/* Header */}
       <Header />
-      
+
       {/* Main Content */}
       <main>
         {/* Process Hero Section */}
         <ProcessHero />
-        
+
         {/* Artisan Steps Section */}
         <ArtisanSteps />
-        
+
         {/* Complete Guide Section */}
         <CompleteGuide />
-        
-        {/* CTA Section */}
-        <CTASection />
       </main>
-      
+
       {/* Footer */}
       <Footer />
 
-      {/* Golden thread connecting all sections */}
-      <motion.div
-        className="fixed left-4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-laiton/30 to-transparent z-30 hidden lg:block"
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 2, delay: 1, ease: "easeOut" }}
-      />
 
       {/* Floating premium elements */}
       <motion.div
@@ -53,7 +42,7 @@ const ProcessPage = () => {
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
         className="fixed bottom-1/4 left-12 w-2 h-2 border border-champagne/30 rounded-full z-20 hidden lg:block"
         animate={{ rotate: 360 }}

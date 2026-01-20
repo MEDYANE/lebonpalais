@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Star, Clock, ChefHat, ArrowRight } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
+import logoImg from '../assets/images/logo.png';
 
 // Import product images
 import bresaolaImg from '../assets/images/bresaoala.jpeg';
@@ -47,15 +48,6 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
       transition={{ duration: 0.8, delay: index * 0.2 }}
       viewport={{ once: true, margin: "-100px" }}
     >
-      {/* Timeline line */}
-      <motion.div
-        className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-laiton via-champagne to-laiton"
-        initial={{ scaleY: 0 }}
-        whileInView={{ scaleY: 1 }}
-        transition={{ duration: 1, delay: index * 0.1 }}
-        viewport={{ once: true }}
-      />
-
       {/* Timeline dot */}
       <motion.div
         className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-gradient-to-br from-laiton to-champagne rounded-full border-4 border-white shadow-xl z-10"
@@ -65,10 +57,9 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
         viewport={{ once: true }}
         animate={{
           boxShadow: isHovered
-            ? "0 0 0 12px rgba(184, 134, 11, 0.2), 0 0 30px rgba(184, 134, 11, 0.4)"
-            : "0 0 0 0px rgba(184, 134, 11, 0), 0 0 15px rgba(184, 134, 11, 0.2)"
+            ? "0 0 0 12px rgba(220, 20, 60, 0.2), 0 0 30px rgba(220, 20, 60, 0.4)"
+            : "0 0 0 0px rgba(220, 20, 60, 0), 0 0 15px rgba(220, 20, 60, 0.2)"
         }}
-        transition={{ duration: 0.3 }}
       />
 
       {/* Content container */}
@@ -105,7 +96,7 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-tabac/20 via-anthracite/10 to-charcoal/20 flex items-center justify-center">
-                  <div className="text-center text-ivory">
+                  <div className="text-center text-white">
                     <div className="text-4xl font-bold mb-2">{product.code}</div>
                     <div className="text-xl">{getFlagEmoji(product.country)}</div>
                   </div>
@@ -137,9 +128,9 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
                   className="absolute top-6 right-6 bg-gradient-to-r from-laiton to-champagne text-white px-4 py-2 rounded-full text-sm font-bold z-20 backdrop-blur-sm"
                   animate={{
                     boxShadow: [
-                      "0 0 0 rgba(184, 134, 11, 0.4)",
-                      "0 0 25px rgba(184, 134, 11, 0.6)",
-                      "0 0 0 rgba(184, 134, 11, 0.4)"
+                      "0 0 0 rgba(220, 20, 60, 0.4)",
+                      "0 0 25px rgba(220, 20, 60, 0.6)",
+                      "0 0 0 rgba(220, 20, 60, 0.4)"
                     ]
                   }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -169,7 +160,7 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
                   {[...Array(15)].map((_, i) => (
                     <motion.div
                       key={i}
-                      className="absolute w-2 h-2 bg-laiton/70 rounded-full"
+                      className="absolute w-2 h-2 bg-red/70 rounded-full"
                       style={{
                         left: `${10 + i * 6}%`,
                         top: `${20 + Math.sin(i) * 40}%`
@@ -194,32 +185,31 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
 
           {/* Content panel - positioned below the image */}
           <motion.div
-            className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/20 rounded-2xl p-8 mt-6 shadow-lg"
+            className="relative bg-gradient-to-br from-black-light to-black-light border border-pierre/20 rounded-2xl p-8 mt-6 shadow-lg"
             initial={{ y: 50, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: index * 0.1 + 0.3 }}
             viewport={{ once: true }}
             animate={{
-              backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
-              borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.2)',
+              backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
+              borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.2)',
               boxShadow: isHovered
-                ? '0 20px 40px rgba(47, 47, 47, 0.1), 0 8px 16px rgba(184, 134, 11, 0.1)'
-                : '0 8px 25px rgba(47, 47, 47, 0.08)'
+                ? '0 20px 40px rgba(26, 26, 26, 0.1), 0 8px 16px rgba(220, 20, 60, 0.1)'
+                : '0 8px 25px rgba(26, 26, 26, 0.08)'
             }}
-            transition={{ duration: 0.4 }}
           >
             {/* Header with code and aging */}
             <div className="flex items-center justify-between mb-4">
               <motion.span
-                className="text-sm font-bold text-laiton bg-laiton/10 px-3 py-1 rounded-full"
+                className="text-sm font-bold text-red bg-red/10 px-3 py-1 rounded-full"
                 animate={{
-                  backgroundColor: isHovered ? 'rgba(184, 134, 11, 0.2)' : 'rgba(184, 134, 11, 0.1)'
+                  backgroundColor: isHovered ? 'rgba(220, 20, 60, 0.2)' : 'rgba(220, 20, 60, 0.1)'
                 }}
                 transition={{ duration: 0.3 }}
               >
                 {product.code}
               </motion.span>
-              <div className="flex items-center space-x-2 text-charcoal/60">
+              <div className="flex items-center space-x-2 text-white/60">
                 <Clock size={16} />
                 <span className="text-sm font-medium">{product.aging}</span>
               </div>
@@ -227,10 +217,10 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
 
             {/* Title */}
             <motion.h3
-              className="text-2xl font-display font-bold text-charcoal mb-3"
+              className="text-2xl font-display font-bold text-white mb-3"
               animate={{
-                color: isHovered ? '#2F2F2F' : '#2F2F2F',
-                textShadow: isHovered ? '0 0 15px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+                color: isHovered ? '#1a1a1a' : '#1a1a1a',
+                textShadow: isHovered ? '0 0 15px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
               }}
               transition={{ duration: 0.4 }}
             >
@@ -239,18 +229,18 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
 
             {/* Tradition */}
             <motion.p
-              className="text-base text-charcoal/70 mb-3"
+              className="text-base text-white/70 mb-3"
               animate={{
                 opacity: isHovered ? 1 : 0.8
               }}
               transition={{ duration: 0.3 }}
             >
-              <span className="font-semibold text-laiton">{t('product.selector.tradition') || 'Tradition'}:</span> {product.tradition}
+              <span className="font-semibold text-red">{t('product.selector.tradition') || 'Tradition'}:</span> {product.tradition}
             </motion.p>
 
             {/* Cut */}
             <motion.p
-              className="text-sm text-charcoal/60 mb-4"
+              className="text-sm text-white/60 mb-4"
               animate={{
                 opacity: isHovered ? 1 : 0.7
               }}
@@ -261,7 +251,7 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
 
             {/* Description */}
             <motion.p
-              className="text-charcoal/80 text-sm leading-relaxed mb-6"
+              className="text-white/80 text-sm leading-relaxed mb-6"
               animate={{
                 opacity: isHovered ? 1 : 0.9
               }}
@@ -272,12 +262,12 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
 
             {/* CTA Button */}
             <motion.button
-              className="w-full bg-gradient-to-r from-laiton/10 to-champagne/10 hover:from-laiton/20 hover:to-champagne/20 text-charcoal border border-laiton/30 hover:border-laiton py-3 px-6 rounded-xl font-medium transition-all duration-300 flex items-center justify-center space-x-2 group"
+              className="w-full bg-gradient-to-r from-laiton/10 to-champagne/10 hover:from-laiton/20 hover:to-champagne/20 text-white border border-red/30 hover:border-red py-3 px-6 rounded-xl font-medium transition-all duration-300 flex items-center justify-center space-x-2 group"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               animate={{
-                backgroundColor: isHovered ? 'rgba(184, 134, 11, 0.15)' : 'rgba(184, 134, 11, 0.1)',
-                borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.3)'
+                backgroundColor: isHovered ? 'rgba(220, 20, 60, 0.15)' : 'rgba(220, 20, 60, 0.1)',
+                borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.3)'
               }}
               transition={{ duration: 0.3 }}
             >
@@ -288,7 +278,7 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
 
           {/* Floating decorative elements around image */}
           <motion.div
-            className="absolute -top-6 -left-6 w-12 h-12 border border-laiton/30 rounded-full"
+            className="absolute -top-6 -left-6 w-12 h-12 border border-red/30 rounded-full"
             animate={{
               rotate: isHovered ? 360 : 0,
               scale: isHovered ? 1.3 : 1
@@ -297,7 +287,7 @@ const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) =
           />
 
           <motion.div
-            className="absolute -bottom-6 -right-6 w-8 h-8 bg-champagne/50 rounded-full"
+            className="absolute -bottom-6 -right-6 w-8 h-8 bg-red-light/50 rounded-full"
             animate={{
               scale: isHovered ? [1, 1.8, 1] : 1,
               opacity: isHovered ? [0.6, 1, 0.6] : 0.6
@@ -323,7 +313,12 @@ const ProductSelector = () => {
 
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "-5%"]);
 
-  // Filter products to only include those with images
+  const getFlagEmoji = (country) => {
+    const flags = {
+      'IT': '🇮🇹', 'CH': '🇨🇭', 'ES': '🇪🇸', 'FR': '🇫🇷'
+    };
+    return flags[country] || '🌍';
+  };
   const products = [
     {
       code: 'BRE',
@@ -332,7 +327,7 @@ const ProductSelector = () => {
       tradition: 'italienne',
       aging: '2 mois',
       cut: 'Rond de gîte',
-      pitch: 'Rond de gîte, fumage hêtre, affinage 2 mois.',
+      pitch: 'Rond de gîte, fumage hêtre, maturation 2 mois.',
       featured: true
     },
     {
@@ -351,11 +346,11 @@ const ProductSelector = () => {
       tradition: 'italienne',
       aging: '3 mois',
       cut: 'Faux-filet',
-      pitch: 'Délicatesse italienne, affinage cave contrôlée.'
+      pitch: 'Délicatesse italienne, maturation cave contrôlée.'
     },
     {
       code: 'BAC',
-      name: 'Bacon de Bœuf fumé',
+      name: 'Bacon fumé',
       country: 'FR',
       tradition: 'française',
       aging: '1 mois',
@@ -364,7 +359,7 @@ const ProductSelector = () => {
     },
     {
       code: 'SAU',
-      name: 'Saucisson sec de Bœuf',
+      name: 'Saucisson sec',
       country: 'FR',
       tradition: 'française',
       aging: '1 mois',
@@ -373,7 +368,7 @@ const ProductSelector = () => {
     },
     {
       code: 'CHO',
-      name: 'Chorizo de Bœuf',
+      name: 'Chorizo',
       country: 'ES',
       tradition: 'espagnole',
       aging: '1 mois',
@@ -382,11 +377,48 @@ const ProductSelector = () => {
     }
   ];
 
+  // Nouveautés - produits ponctuels
+  const nouveautes = [
+    {
+      code: 'PAT',
+      name: 'Pâté de Campagne',
+      country: 'FR',
+      tradition: 'française',
+      aging: 'Frais',
+      cut: 'Haché fin',
+      pitch: 'Création artisanale, mélange d\'herbes et d\'épices.',
+      nouveaute: true,
+      limited: true
+    },
+    {
+      code: 'RIL',
+      name: 'Rillettes Halal',
+      country: 'FR',
+      tradition: 'française',
+      aging: 'Frais',
+      cut: 'Confits',
+      pitch: 'Viande confite, texture onctueuse, saveurs traditionnelles.',
+      nouveaute: true,
+      limited: true
+    },
+    {
+      code: 'TER',
+      name: 'Terrine aux Herbes',
+      country: 'FR',
+      tradition: 'française',
+      aging: 'Frais',
+      cut: 'Mélange',
+      pitch: 'Terrine artisanale aux herbes de Provence.',
+      nouveaute: true,
+      seasonal: true
+    }
+  ];
+
   return (
     <section
       ref={sectionRef}
       id="selecteur-produits"
-      className="relative py-32 bg-gradient-to-b from-creme via-ivory to-pierre overflow-hidden"
+      className="relative py-32 bg-gradient-to-b from-black-light via-ivory to-charcoal overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -403,11 +435,31 @@ const ProductSelector = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-display font-display font-bold text-charcoal mb-6">
+          {/* Logo */}
+          <motion.div
+            className="flex justify-center mb-8"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            viewport={{ once: true }}
+          >
+            <motion.img
+              src={logoImg}
+              alt="Le Bon Palais Logo"
+              className="h-20 w-auto"
+              whileHover={{
+                filter: "drop-shadow(0 0 25px rgba(220, 20, 60, 0.4))",
+                scale: 1.05
+              }}
+              transition={{ duration: 0.3 }}
+            />
+          </motion.div>
+
+          <h2 className="text-4xl md:text-5xl lg:text-display font-display font-bold text-white mb-6">
             {t('product.selector.title')}
           </h2>
 
-          <p className="text-xl md:text-2xl text-charcoal/80 max-w-4xl mx-auto leading-relaxed mb-8">
+          <p className="text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed mb-8">
             {t('product.selector.description')}
           </p>
 
@@ -435,6 +487,136 @@ const ProductSelector = () => {
           ))}
         </div>
 
+        {/* Section Nouveautés */}
+        <motion.div
+          className="mt-32"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {/* Header Nouveautés */}
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <motion.div
+              className="inline-flex items-center space-x-3 bg-gradient-to-r from-laiton/10 to-champagne/10 border border-red/30 rounded-full px-6 py-3 mb-6"
+              animate={{
+                boxShadow: [
+                  "0 0 0 rgba(220, 20, 60, 0)",
+                  "0 0 20px rgba(220, 20, 60, 0.2)",
+                  "0 0 0 rgba(220, 20, 60, 0)"
+                ]
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Star size={20} className="text-red" />
+              <span className="font-semibold text-red text-lg">
+                {t('product.selector.nouveautes')}
+              </span>
+            </motion.div>
+
+            <h3 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+              {t('product.selector.nouveautes')}
+            </h3>
+
+            <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed mb-8">
+              {t('product.selector.nouveautesDescription')}
+            </p>
+
+            <motion.div
+              className="w-24 h-1 bg-gradient-to-r from-laiton via-champagne to-laiton mx-auto rounded-full"
+              initial={{ width: 0 }}
+              whileInView={{ width: 96 }}
+              transition={{ duration: 1, delay: 0.4 }}
+              viewport={{ once: true }}
+            />
+          </motion.div>
+
+          {/* Grid des nouveautés */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {nouveautes.map((product, index) => (
+              <motion.div
+                key={`nouveaute-${product.code}-${index}`}
+                className="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-red/20 hover:border-red/40 transition-all duration-300 hover:shadow-xl hover:shadow-laiton/10"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -5 }}
+              >
+                {/* Badge Nouveauté */}
+                <motion.div
+                  className="absolute -top-3 -right-3 bg-gradient-to-r from-laiton to-champagne text-white px-3 py-1 rounded-full text-sm font-semibold"
+                  animate={{
+                    scale: [1, 1.05, 1],
+                    rotate: [0, 2, -2, 0]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  {product.limited ? 'LIMITÉ' : product.seasonal ? 'SAISONNIER' : 'NOUVEAU'}
+                </motion.div>
+
+                {/* Contenu */}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xl font-display font-bold text-white">
+                      {product.name}
+                    </h4>
+                    <span className="text-2xl">
+                      {getFlagEmoji(product.country)}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 text-sm text-white/70">
+                    <div className="flex justify-between">
+                      <span className="font-medium">Tradition:</span>
+                      <span className="capitalize">{product.tradition}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Préparation:</span>
+                      <span>{product.aging}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Type:</span>
+                      <span>{product.cut}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-white/80 text-sm leading-relaxed">
+                    {product.pitch}
+                  </p>
+
+                  <motion.button
+                    className="w-full bg-gradient-to-r from-laiton to-champagne text-white py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-laiton/25"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    {t('product.selector.discover')}
+                  </motion.button>
+                </div>
+
+                {/* Effet de brillance au hover */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{
+                    background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
+                    transform: 'translateX(-100%)'
+                  }}
+                  whileHover={{
+                    transform: 'translateX(100%)',
+                    transition: { duration: 0.6 }
+                  }}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Note fraîcheur mise en valeur */}
         <motion.div
           className="mt-24 text-center"
@@ -444,7 +626,7 @@ const ProductSelector = () => {
           viewport={{ once: true }}
         >
           <motion.div
-            className="inline-flex items-center space-x-4 bg-gradient-to-r from-olive/10 to-sauge/10 border border-olive/30 rounded-full px-8 py-4"
+            className="inline-flex items-center space-x-4 bg-gradient-to-r from-olive/10 to-sauge/10 border border-red-dark/30 rounded-full px-8 py-4"
             animate={{
               boxShadow: [
                 "0 0 0 rgba(128, 128, 0, 0)",
@@ -454,8 +636,8 @@ const ProductSelector = () => {
             }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ChefHat size={24} className="text-olive" />
-            <span className="font-medium text-charcoal text-lg">
+            <ChefHat size={24} className="text-red-dark" />
+            <span className="font-medium text-white text-lg">
               {t('product.selector.freshness')}
             </span>
           </motion.div>
@@ -464,7 +646,7 @@ const ProductSelector = () => {
 
       {/* Enhanced decorative elements */}
       <motion.div
-        className="absolute top-1/4 left-8 w-4 h-4 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 left-8 w-4 h-4 bg-red/50 rounded-full"
         animate={{
           scale: [1, 1.8, 1],
           opacity: [0.5, 1, 0.5]
@@ -473,13 +655,13 @@ const ProductSelector = () => {
       />
 
       <motion.div
-        className="absolute bottom-1/3 right-12 w-20 h-20 border-2 border-champagne/30 rounded-full"
+        className="absolute bottom-1/3 right-12 w-20 h-20 border-2 border-red-light/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
       />
 
       <motion.div
-        className="absolute top-1/2 left-4 w-2 h-2 bg-champagne/60 rounded-full"
+        className="absolute top-1/2 left-4 w-2 h-2 bg-red-light/60 rounded-full"
         animate={{
           y: [-15, 15, -15],
           opacity: [0.6, 1, 0.6]

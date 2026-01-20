@@ -14,15 +14,15 @@ const PlateauMode = ({ mode, isSelected, onSelect, isHovered, onHover }) => {
       transition={{ duration: 0.4 }}
     >
       <motion.div
-        className={`relative bg-gradient-to-br from-ivory to-creme border rounded-xl p-8 h-full grain-texture overflow-hidden ${
-          isSelected ? 'border-laiton' : 'border-pierre/30'
+        className={`relative bg-gradient-to-br from-black-light to-black-light border rounded-xl p-8 h-full grain-texture overflow-hidden ${
+          isSelected ? 'border-red' : 'border-pierre/30'
         }`}
         animate={{
-          borderColor: isSelected ? '#B8860B' : isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isHovered || isSelected ? '#F7F3E9' : '#F8F6F0',
+          borderColor: isSelected ? '#DC143C' : isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isHovered || isSelected ? '#1a1a1a' : '#1a1a1a',
           boxShadow: isHovered || isSelected
-            ? '0 20px 40px rgba(47, 47, 47, 0.1), 0 8px 16px rgba(184, 134, 11, 0.1)'
-            : '0 4px 12px rgba(47, 47, 47, 0.05)'
+            ? '0 20px 40px rgba(26, 26, 26, 0.1), 0 8px 16px rgba(220, 20, 60, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.05)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -52,9 +52,9 @@ const PlateauMode = ({ mode, isSelected, onSelect, isHovered, onHover }) => {
         {/* Content */}
         <div className="relative z-10">
           <motion.h3
-            className="text-2xl font-display font-bold text-charcoal mb-4"
+            className="text-2xl font-display font-bold text-white mb-4"
             animate={{
-              textShadow: isSelected || isHovered ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isSelected || isHovered ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -62,7 +62,7 @@ const PlateauMode = ({ mode, isSelected, onSelect, isHovered, onHover }) => {
           </motion.h3>
           
           <motion.p
-            className="text-charcoal/80 leading-relaxed mb-6"
+            className="text-white/80 leading-relaxed mb-6"
             animate={{
               opacity: isHovered || isSelected ? 1 : 0.9
             }}
@@ -74,8 +74,8 @@ const PlateauMode = ({ mode, isSelected, onSelect, isHovered, onHover }) => {
           <motion.button
             className={`w-full py-3 px-4 rounded-lg font-medium transition-all duration-300 ${
               isSelected 
-                ? 'bg-laiton text-white' 
-                : 'bg-laiton/10 text-laiton hover:bg-laiton/20'
+                ? 'bg-red text-white' 
+                : 'bg-red/10 text-red hover:bg-red/20'
             }`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
@@ -87,7 +87,7 @@ const PlateauMode = ({ mode, isSelected, onSelect, isHovered, onHover }) => {
         {/* Selection indicator */}
         {isSelected && (
           <motion.div
-            className="absolute top-4 right-4 w-8 h-8 bg-laiton rounded-full flex items-center justify-center"
+            className="absolute top-4 right-4 w-8 h-8 bg-red rounded-full flex items-center justify-center"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 300 }}
@@ -118,25 +118,25 @@ const PlateauBuilder = () => {
     {
       id: 'tapas',
       title: 'En Tapas',
-      icon: <Coffee size={28} className="text-laiton" />,
+      icon: <Coffee size={28} className="text-red" />,
       description: 'Tranches fines sur toast avec tomates cerises et huile d\'olive. Parfait pour l\'apéritif.',
       cta: 'Voir les recettes'
     },
     {
       id: 'plateau',
       title: 'Plateau Signature',
-      icon: <Users size={28} className="text-oxblood" />,
+      icon: <Users size={28} className="text-red" />,
       description: 'Association avec fromages halal et fruits secs. Idéal pour les grandes occasions.',
       cta: 'Composer un plateau'
     }
   ];
 
   const plateauElements = [
-    { name: 'Tranches fines', type: 'charcuterie', color: 'bg-oxblood/60' },
-    { name: 'Noix', type: 'croquant', color: 'bg-tabac/60' },
-    { name: 'Figues', type: 'sucré', color: 'bg-safran/60' },
-    { name: 'Herbes', type: 'fraîcheur', color: 'bg-olive/60' },
-    { name: 'Fromage halal', type: 'crémeux', color: 'bg-champagne/60' }
+    { name: 'Tranches fines', type: 'charcuterie', color: 'bg-red/60' },
+    { name: 'Noix', type: 'croquant', color: 'bg-black-light/60' },
+    { name: 'Figues', type: 'sucré', color: 'bg-red-light/60' },
+    { name: 'Herbes', type: 'fraîcheur', color: 'bg-red-dark/60' },
+    { name: 'Fromage halal', type: 'crémeux', color: 'bg-red-light/60' }
   ];
 
   const addToPlateauEffect = (item) => {
@@ -147,7 +147,7 @@ const PlateauBuilder = () => {
     <section 
       ref={sectionRef}
       id="plateaux-builder"
-      className="relative py-24 bg-gradient-to-b from-creme via-pierre to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-pierre to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -164,16 +164,16 @@ const PlateauBuilder = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('product.plateau.title')}
           </h2>
           
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('product.plateau.description')}
           </p>
           
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -211,12 +211,12 @@ const PlateauBuilder = () => {
         {/* Builder interactif (si plateau sélectionné) */}
         {selectedMode === 'plateau' && (
           <motion.div
-            className="bg-gradient-to-br from-ivory to-creme rounded-xl p-8 grain-texture"
+            className="bg-gradient-to-br from-black-light to-black-light rounded-xl p-8 grain-texture"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="text-xl font-display font-semibold text-charcoal mb-6 text-center">
+            <h3 className="text-xl font-display font-semibold text-white mb-6 text-center">
               {t('product.plateau.compose') || 'Composez Votre Plateau'}
             </h3>
 
@@ -225,7 +225,7 @@ const PlateauBuilder = () => {
               {plateauElements.map((element, index) => (
                 <motion.button
                   key={element.name}
-                  className="flex flex-col items-center p-4 bg-ivory/50 hover:bg-pierre/20 rounded-lg border border-pierre/20 hover:border-laiton/30 transition-all duration-300"
+                  className="flex flex-col items-center p-4 bg-black-light/50 hover:bg-charcoal/20 rounded-lg border border-pierre/20 hover:border-red/30 transition-all duration-300"
                   onClick={() => addToPlateauEffect(element)}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -237,14 +237,14 @@ const PlateauBuilder = () => {
                     className={`w-8 h-8 ${element.color} rounded-full mb-2`}
                     animate={{
                       boxShadow: [
-                        "0 0 0 rgba(184, 134, 11, 0)",
-                        "0 0 10px rgba(184, 134, 11, 0.3)",
-                        "0 0 0 rgba(184, 134, 11, 0)"
+                        "0 0 0 rgba(220, 20, 60, 0)",
+                        "0 0 10px rgba(220, 20, 60, 0.3)",
+                        "0 0 0 rgba(220, 20, 60, 0)"
                       ]
                     }}
                     transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
                   />
-                  <span className="text-xs font-medium text-charcoal text-center">
+                  <span className="text-xs font-medium text-white text-center">
                     {element.name}
                   </span>
                 </motion.button>
@@ -253,9 +253,9 @@ const PlateauBuilder = () => {
 
             {/* Plateau virtuel */}
             <div className="relative">
-              <div className="aspect-[16/9] bg-gradient-to-br from-pierre/20 to-ivory/80 rounded-xl border-2 border-dashed border-laiton/30 flex items-center justify-center relative overflow-hidden">
+              <div className="aspect-[16/9] bg-gradient-to-br from-charcoal/20 to-black-light/80 rounded-xl border-2 border-dashed border-red/30 flex items-center justify-center relative overflow-hidden">
                 {/* Marbre background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-ivory via-creme to-pierre opacity-60" />
+                <div className="absolute inset-0 bg-gradient-to-br from-black-light via-creme to-charcoal opacity-60" />
                 
                 {/* Plateau items */}
                 <div className="relative z-10 grid grid-cols-3 gap-4 p-8 w-full h-full">
@@ -281,7 +281,7 @@ const PlateauBuilder = () => {
 
                 {/* Helper text */}
                 {plateauItems.length === 0 && (
-                  <div className="text-center text-charcoal/50">
+                  <div className="text-center text-white/50">
                     <Plus size={32} className="mx-auto mb-2" />
                     <p className="text-sm">{t('product.plateau.clickElements') || 'Cliquez sur les éléments ci-dessus'}</p>
                   </div>
@@ -290,7 +290,7 @@ const PlateauBuilder = () => {
                 {/* Conseiller automatique */}
                 {plateauItems.length > 0 && plateauItems.length < 3 && (
                   <motion.div
-                    className="absolute bottom-4 left-4 bg-laiton/90 text-white px-3 py-2 rounded-lg text-xs"
+                    className="absolute bottom-4 left-4 bg-red/90 text-white px-3 py-2 rounded-lg text-xs"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.5 }}
@@ -303,7 +303,7 @@ const PlateauBuilder = () => {
                 {/* Download option */}
                 {plateauItems.length >= 3 && (
                   <motion.button
-                    className="absolute bottom-4 right-4 bg-oxblood text-white p-2 rounded-full"
+                    className="absolute bottom-4 right-4 bg-red text-white p-2 rounded-full"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 300 }}
@@ -318,7 +318,7 @@ const PlateauBuilder = () => {
               {/* Reset button */}
               {plateauItems.length > 0 && (
                 <motion.button
-                  className="mt-4 text-charcoal/60 hover:text-laiton text-sm font-medium transition-colors duration-300"
+                  className="mt-4 text-white/60 hover:text-red text-sm font-medium transition-colors duration-300"
                   onClick={() => setPlateauItems([])}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -334,13 +334,13 @@ const PlateauBuilder = () => {
 
         {/* Conseils d'accords */}
         <motion.div
-          className="mt-16 bg-gradient-to-r from-olive/10 to-sauge/10 rounded-xl p-8 border border-olive/20"
+          className="mt-16 bg-gradient-to-r from-olive/10 to-sauge/10 rounded-xl p-8 border border-red-dark/20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-xl font-display font-semibold text-charcoal mb-4 text-center">
+          <h3 className="text-xl font-display font-semibold text-white mb-4 text-center">
             {t('product.plateau.accords.title') || 'Accords Halal Recommandés'}
           </h3>
           
@@ -349,33 +349,33 @@ const PlateauBuilder = () => {
               className="space-y-2"
               whileHover={{ scale: 1.02 }}
             >
-              <div className="w-12 h-12 bg-olive/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Coffee size={20} className="text-olive" />
+              <div className="w-12 h-12 bg-red-dark/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Coffee size={20} className="text-red-dark" />
               </div>
-              <h4 className="font-semibold text-charcoal">{t('product.plateau.accords.cheese') || 'Fromages Halal'}</h4>
-              <p className="text-charcoal/70 text-sm">{t('product.plateau.accords.cheeseDesc') || 'Chèvre, brebis, vache certifiés'}</p>
+              <h4 className="font-semibold text-white">{t('product.plateau.accords.cheese') || 'Fromages Halal'}</h4>
+              <p className="text-white/70 text-sm">{t('product.plateau.accords.cheeseDesc') || 'Chèvre, brebis, vache certifiés'}</p>
             </motion.div>
             
             <motion.div
               className="space-y-2"
               whileHover={{ scale: 1.02 }}
             >
-              <div className="w-12 h-12 bg-safran/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Users size={20} className="text-safran" />
+              <div className="w-12 h-12 bg-red-light/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Users size={20} className="text-red-light" />
               </div>
-              <h4 className="font-semibold text-charcoal">{t('product.plateau.accords.fruits') || 'Fruits Secs'}</h4>
-              <p className="text-charcoal/70 text-sm">{t('product.plateau.accords.fruitsDesc') || 'Dattes, figues, noix, amandes'}</p>
+              <h4 className="font-semibold text-white">{t('product.plateau.accords.fruits') || 'Fruits Secs'}</h4>
+              <p className="text-white/70 text-sm">{t('product.plateau.accords.fruitsDesc') || 'Dattes, figues, noix, amandes'}</p>
             </motion.div>
             
             <motion.div
               className="space-y-2"
               whileHover={{ scale: 1.02 }}
             >
-              <div className="w-12 h-12 bg-champagne/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Coffee size={20} className="text-champagne" />
+              <div className="w-12 h-12 bg-red-light/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Coffee size={20} className="text-red-light" />
               </div>
-              <h4 className="font-semibold text-charcoal">{t('product.plateau.accords.drinks') || 'Mocktails'}</h4>
-              <p className="text-charcoal/70 text-sm">{t('product.plateau.accords.drinksDesc') || 'Thés, jus, boissons sans alcool'}</p>
+              <h4 className="font-semibold text-white">{t('product.plateau.accords.drinks') || 'Mocktails'}</h4>
+              <p className="text-white/70 text-sm">{t('product.plateau.accords.drinksDesc') || 'Thés, jus, boissons sans alcool'}</p>
             </motion.div>
           </div>
         </motion.div>
@@ -383,7 +383,7 @@ const PlateauBuilder = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 left-12 w-3 h-3 bg-laiton/40 rounded-full"
+        className="absolute top-1/4 left-12 w-3 h-3 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.4, 0.8, 0.4]
@@ -392,7 +392,7 @@ const PlateauBuilder = () => {
       />
       
       <motion.div
-        className="absolute bottom-1/4 right-16 w-2 h-2 border border-champagne/30 rounded-full"
+        className="absolute bottom-1/4 right-16 w-2 h-2 border border-red-light/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       />

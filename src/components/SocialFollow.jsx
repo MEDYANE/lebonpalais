@@ -12,7 +12,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
       case 'instagram': return <Instagram size={24} className="text-pink-500" />;
       case 'linkedin': return <Linkedin size={24} className="text-blue-700" />;
       case 'youtube': return <Youtube size={24} className="text-red-600" />;
-      default: return <Heart size={24} className="text-laiton" />;
+      default: return <Heart size={24} className="text-red" />;
     }
   };
 
@@ -22,7 +22,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
       case 'instagram': return 'hover:bg-pink-50 hover:border-pink-200';
       case 'linkedin': return 'hover:bg-blue-50 hover:border-blue-200';
       case 'youtube': return 'hover:bg-red-50 hover:border-red-200';
-      default: return 'hover:bg-laiton/10 hover:border-laiton/30';
+      default: return 'hover:bg-red/10 hover:border-red/30';
     }
   };
 
@@ -35,13 +35,13 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
       transition={{ duration: 0.4 }}
     >
       <motion.div
-        className={`relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl p-6 grain-texture overflow-hidden transition-all duration-300 ${getSocialColor(social.platform)}`}
+        className={`relative bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl p-6 grain-texture overflow-hidden transition-all duration-300 ${getSocialColor(social.platform)}`}
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
           boxShadow: isHovered 
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.06)'
+            ? '0 15px 35px rgba(26, 26, 26, 0.12), 0 5px 15px rgba(220, 20, 60, 0.1)' 
+            : '0 4px 12px rgba(26, 26, 26, 0.06)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -73,7 +73,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
           }}
           transition={{ duration: 0.4 }}
         >
-          <div className="w-16 h-16 bg-gradient-to-br from-ivory/50 to-pierre/30 rounded-full flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 bg-gradient-to-br from-black-light/50 to-charcoal/30 rounded-full flex items-center justify-center mx-auto">
             {getSocialIcon(social.platform)}
           </div>
         </motion.div>
@@ -81,9 +81,9 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
         {/* Content */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-lg font-display font-semibold text-charcoal mb-2"
+            className="text-lg font-display font-semibold text-white mb-2"
             animate={{
-              textShadow: isHovered ? '0 0 8px rgba(184, 134, 11, 0.15)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 8px rgba(220, 20, 60, 0.15)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -91,7 +91,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
           </motion.h3>
           
           <motion.p
-            className="text-charcoal/70 text-sm mb-4"
+            className="text-white/70 text-sm mb-4"
             animate={{
               opacity: isHovered ? 1 : 0.8
             }}
@@ -103,7 +103,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
           {/* Followers count (optional) */}
           {social.followers && (
             <motion.div
-              className="text-xs text-charcoal/50 mb-4"
+              className="text-xs text-white/50 mb-4"
               animate={{
                 opacity: isHovered ? 1 : 0.7
               }}
@@ -115,7 +115,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
 
           {/* CTA */}
           <motion.button
-            className="w-full flex items-center justify-center space-x-2 bg-pierre/20 hover:bg-laiton/10 text-charcoal hover:text-laiton py-2 px-4 rounded-lg font-medium transition-all duration-300"
+            className="w-full flex items-center justify-center space-x-2 bg-charcoal/20 hover:bg-red/10 text-white hover:text-red py-2 px-4 rounded-lg font-medium transition-all duration-300"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -128,7 +128,7 @@ const SocialCard = ({ social, index, isHovered, onHover }) => {
         <motion.div
           className="absolute bottom-3 right-3 w-6 h-6 border-r-2 border-b-2"
           animate={{
-            borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.2)'
+            borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.2)'
           }}
           transition={{ duration: 0.4 }}
         />
@@ -184,7 +184,7 @@ const SocialFollow = () => {
     <section 
       ref={sectionRef}
       id="social-follow"
-      className="relative py-24 bg-gradient-to-b from-pierre via-ivory to-creme overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-ivory to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -201,16 +201,16 @@ const SocialFollow = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('contact.social.title') || 'Suivez-nous'}
           </h2>
           
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('contact.social.description') || 'Suivez notre actualité et nos créations'}
           </p>
           
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -252,12 +252,12 @@ const SocialFollow = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
         >
-          <div className="bg-gradient-to-r from-olive/10 to-sauge/10 border border-olive/20 rounded-xl p-8">
-            <h3 className="text-xl font-display font-semibold text-charcoal mb-4">
+          <div className="bg-gradient-to-r from-olive/10 to-sauge/10 border border-red-dark/20 rounded-xl p-8">
+            <h3 className="text-xl font-display font-semibold text-white mb-4">
               {t('contact.social.newsletter.title') || 'Newsletter Exclusive'}
             </h3>
             
-            <p className="text-charcoal/80 mb-6">
+            <p className="text-white/80 mb-6">
               {t('contact.social.newsletter.description') || 'Recevez en avant-première nos nouveautés et conseils d\'experts.'}
             </p>
 
@@ -265,10 +265,10 @@ const SocialFollow = () => {
               <input
                 type="email"
                 placeholder={t('contact.social.newsletter.placeholder') || 'votre@email.com'}
-                className="flex-1 px-4 py-3 bg-ivory/80 border border-pierre/30 rounded-lg text-charcoal placeholder:text-charcoal/50 focus:outline-none focus:border-olive transition-all duration-300"
+                className="flex-1 px-4 py-3 bg-black-light/80 border border-pierre/30 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:border-red-dark transition-all duration-300"
               />
               <motion.button
-                className="bg-olive hover:bg-olive/90 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300"
+                className="bg-red-dark hover:bg-red-dark/90 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -281,7 +281,7 @@ const SocialFollow = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/3 right-8 w-2 h-2 bg-laiton/50 rounded-full"
+        className="absolute top-1/3 right-8 w-2 h-2 bg-red/50 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.5, 1, 0.5]

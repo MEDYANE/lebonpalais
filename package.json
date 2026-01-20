@@ -15,6 +15,7 @@
     "framer-motion": "^12.23.22",
     "google-auth-library": "^10.3.0",
     "lucide-react": "^0.544.0",
+    "openai": "^6.10.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router-dom": "^7.9.2"

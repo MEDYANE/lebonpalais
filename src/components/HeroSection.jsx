@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
+import logoImg from '../assets/images/logo.png';
 
 const HeroSection = () => {
   const sectionRef = useRef(null);
@@ -31,7 +32,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="histoire"
       className="relative min-h-screen flex items-center justify-center overflow-hidden grain-texture"
@@ -40,11 +41,11 @@ const HeroSection = () => {
       {/* Background with parallax */}
       <motion.div
         style={{ y }}
-        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-ivory via-creme to-pierre"
+        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-black via-black-light to-charcoal"
       >
         {/* Artisan background image placeholder */}
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/20 via-transparent to-charcoal/10" />
-        
+
         {/* Zellige pattern overlay */}
         <motion.div
           className="absolute inset-0 zellige-pattern"
@@ -52,10 +53,10 @@ const HeroSection = () => {
             backgroundPosition: `${mousePosition.x}% ${mousePosition.y}%`
           }}
         />
-        
+
         {/* Smoke effect */}
         <motion.div
-          className="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-ivory/60 via-ivory/20 to-transparent"
+          className="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-black/60 via-black/20 to-transparent"
           animate={{
             opacity: [0.3, 0.6, 0.3],
             scale: [1, 1.05, 1]
@@ -69,7 +70,7 @@ const HeroSection = () => {
       </motion.div>
 
       {/* Content */}
-      <motion.div 
+      <motion.div
         style={{ opacity }}
         className="relative z-10 container-max section-padding text-center"
       >
@@ -79,21 +80,43 @@ const HeroSection = () => {
           transition={{ duration: 1.2, delay: 0.5 }}
           className="reveal-mask"
         >
+          {/* Logo */}
+          <motion.div
+            className="flex justify-center mb-8"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.8 }}
+            transition={{ duration: 1, delay: 0.3 }}
+          >
+            <motion.img
+              src={logoImg}
+              alt="Le Bon Palais Logo"
+              className="h-20 w-auto md:h-24"
+              animate={{
+                filter: [
+                  "drop-shadow(0 0 15px rgba(220, 20, 60, 0.5))",
+                  "drop-shadow(0 0 25px rgba(220, 20, 60, 0.7))",
+                  "drop-shadow(0 0 15px rgba(220, 20, 60, 0.5))"
+                ]
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </motion.div>
+
           {/* Main heading with zellige reveal effect */}
           <motion.h1
-            className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-charcoal mb-6 leading-tight"
+            className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-white mb-6 leading-tight"
             initial={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
             animate={{ clipPath: isVisible ? "polygon(0 0, 100% 0, 100% 100%, 0 100%)" : "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
             transition={{ duration: 1.5, delay: 1, ease: "easeOut" }}
           >
             <span className="block">{t('hero.title')}</span>
-            <motion.span 
+            <motion.span
               className="block text-gradient-gold text-shadow-gold"
               animate={{
                 textShadow: [
-                  "0 0 10px rgba(184, 134, 11, 0.3)",
-                  "0 0 20px rgba(184, 134, 11, 0.5)",
-                  "0 0 10px rgba(184, 134, 11, 0.3)"
+                  "0 0 10px rgba(220, 20, 60, 0.5)",
+                  "0 0 20px rgba(220, 20, 60, 0.7)",
+                  "0 0 10px rgba(220, 20, 60, 0.5)"
                 ]
               }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -104,7 +127,7 @@ const HeroSection = () => {
 
           {/* Subtitle */}
           <motion.p
-            className="text-lg md:text-xl lg:text-2xl text-charcoal/80 mb-12 max-w-4xl mx-auto leading-relaxed font-light"
+            className="text-lg md:text-xl lg:text-2xl text-white/80 mb-12 max-w-4xl mx-auto leading-relaxed font-light"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
             transition={{ duration: 0.8, delay: 2 }}
@@ -121,9 +144,9 @@ const HeroSection = () => {
             <motion.a
               href="#frise"
               className="inline-flex items-center btn-secondary group"
-              whileHover={{ 
+              whileHover={{
                 scale: 1.05,
-                boxShadow: "0 10px 30px rgba(184, 134, 11, 0.2)"
+                boxShadow: "0 10px 30px rgba(220, 20, 60, 0.4)"
               }}
               whileTap={{ scale: 0.98 }}
             >
@@ -141,16 +164,16 @@ const HeroSection = () => {
 
         {/* Floating elements */}
         <motion.div
-          className="absolute top-1/4 left-10 w-2 h-2 bg-laiton rounded-full opacity-60"
+          className="absolute top-1/4 left-10 w-2 h-2 bg-red rounded-full opacity-60"
           animate={{
             y: [0, -20, 0],
             opacity: [0.6, 1, 0.6]
           }}
           transition={{ duration: 4, repeat: Infinity, delay: 1 }}
         />
-        
+
         <motion.div
-          className="absolute top-1/3 right-16 w-1 h-1 bg-safran rounded-full opacity-40"
+          className="absolute top-1/3 right-16 w-1 h-1 bg-red-light rounded-full opacity-40"
           animate={{
             y: [0, -15, 0],
             x: [0, 10, 0],
@@ -158,9 +181,9 @@ const HeroSection = () => {
           }}
           transition={{ duration: 5, repeat: Infinity, delay: 2 }}
         />
-        
+
         <motion.div
-          className="absolute bottom-1/4 left-1/4 w-3 h-3 border border-laiton/30 rounded-full"
+          className="absolute bottom-1/4 left-1/4 w-3 h-3 border border-red/30 rounded-full"
           animate={{
             rotate: [0, 360],
             scale: [1, 1.2, 1]
@@ -171,7 +194,7 @@ const HeroSection = () => {
 
       {/* Cursor magnifier effect (desktop only) */}
       <motion.div
-        className="hidden lg:block absolute pointer-events-none z-20 w-32 h-32 border border-laiton/30 rounded-full"
+        className="hidden lg:block absolute pointer-events-none z-20 w-32 h-32 border border-red/30 rounded-full"
         style={{
           left: mousePosition.x + '%',
           top: mousePosition.y + '%',
@@ -193,7 +216,7 @@ const HeroSection = () => {
       >
         <div className="w-6 h-10 border-2 border-charcoal/30 rounded-full flex justify-center">
           <motion.div
-            className="w-1 h-3 bg-laiton rounded-full mt-2"
+            className="w-1 h-3 bg-red rounded-full mt-2"
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />

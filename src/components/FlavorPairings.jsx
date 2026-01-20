@@ -7,12 +7,12 @@ const PairingCard = ({ pairing, index, isHovered, onHover }) => {
   const { t } = useTranslation();
 
   const getPairingIcon = (type) => {
-    switch(type) {
-      case 'fromages': return <Milk size={28} className="text-champagne" />;
-      case 'fruits': return <Apple size={28} className="text-safran" />;
-      case 'huiles': return <Droplets size={28} className="text-laiton" />;
-      case 'epices': return <Sparkles size={28} className="text-oxblood" />;
-      default: return <Heart size={28} className="text-olive" />;
+    switch (type) {
+      case 'fromages': return <Milk size={28} className="text-red-light" />;
+      case 'fruits': return <Apple size={28} className="text-red-light" />;
+      case 'huiles': return <Droplets size={28} className="text-red" />;
+      case 'epices': return <Sparkles size={28} className="text-red" />;
+      default: return <Heart size={28} className="text-red-dark" />;
     }
   };
 
@@ -28,13 +28,13 @@ const PairingCard = ({ pairing, index, isHovered, onHover }) => {
       whileHover={{ y: -8 }}
     >
       <motion.div
-        className="relative bg-gradient-to-br from-ivory to-creme border border-pierre/30 rounded-xl p-6 grain-texture overflow-hidden h-full"
+        className="relative bg-gradient-to-br from-black-light to-black-light border border-pierre/30 rounded-xl p-6 grain-texture overflow-hidden h-full"
         animate={{
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
-          boxShadow: isHovered 
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.06)'
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
+          boxShadow: isHovered
+            ? '0 15px 35px rgba(26, 26, 26, 0.12), 0 5px 15px rgba(220, 20, 60, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.06)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -64,17 +64,17 @@ const PairingCard = ({ pairing, index, isHovered, onHover }) => {
         {/* Content */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-xl font-display font-bold text-charcoal mb-4"
+            className="text-xl font-display font-bold text-white mb-4"
             animate={{
-              textShadow: isHovered ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isHovered ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
             {pairing.title}
           </motion.h3>
-          
+
           <motion.p
-            className="text-charcoal/80 leading-relaxed mb-6 text-sm"
+            className="text-white/80 leading-relaxed mb-6 text-sm"
             animate={{
               opacity: isHovered ? 1 : 0.9
             }}
@@ -85,18 +85,18 @@ const PairingCard = ({ pairing, index, isHovered, onHover }) => {
 
           {/* Examples */}
           <div className="space-y-2">
-            <h4 className="font-semibold text-charcoal text-xs mb-3">Suggestions :</h4>
+            <h4 className="font-semibold text-white text-xs mb-3">Suggestions :</h4>
             <div className="grid grid-cols-2 gap-2">
               {pairing.examples.map((example, i) => (
                 <motion.div
                   key={i}
-                  className="bg-pierre/15 rounded-lg p-2 text-center"
+                  className="bg-charcoal/15 rounded-lg p-2 text-center"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: isHovered ? 1 : 0.8, scale: 1 }}
                   transition={{ duration: 0.3, delay: i * 0.1 }}
                   whileHover={{ scale: 1.05 }}
                 >
-                  <span className="text-charcoal/80 text-xs font-medium">
+                  <span className="text-white/80 text-xs font-medium">
                     {example}
                   </span>
                 </motion.div>
@@ -109,7 +109,7 @@ const PairingCard = ({ pairing, index, isHovered, onHover }) => {
         <motion.div
           className="absolute bottom-3 right-3 w-6 h-6 border-r-2 border-b-2"
           animate={{
-            borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.2)'
+            borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.2)'
           }}
           transition={{ duration: 0.4 }}
         />
@@ -135,7 +135,7 @@ const FlavorPairings = () => {
       type: 'fromages',
       title: 'Fromages Halal',
       description: 'Sélection de fromages certifiés halal qui s\'accordent parfaitement avec nos charcuteries.',
-      examples: ['Chèvre frais', 'Brebis affiné', 'Vache crémeux', 'Bleu halal']
+      examples: ['Chèvre frais', 'Brebis', 'Vache crémeux', 'Bleu halal']
     },
     {
       type: 'fruits',
@@ -158,10 +158,10 @@ const FlavorPairings = () => {
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="accords-saveurs"
-      className="relative py-24 bg-gradient-to-b from-pierre via-ivory to-creme overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-ivory to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -178,16 +178,16 @@ const FlavorPairings = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('recipeInspiration.pairings.title')}
           </h2>
-          
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('recipeInspiration.pairings.description')}
           </p>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -216,14 +216,14 @@ const FlavorPairings = () => {
 
         {/* Expert tip */}
         <motion.div
-          className="mt-16 bg-gradient-to-r from-olive/10 to-sauge/10 rounded-xl p-8 border border-olive/20 text-center"
+          className="mt-16 bg-gradient-to-r from-olive/10 to-sauge/10 rounded-xl p-8 border border-red-dark/20 text-center"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
         >
           <motion.div
-            className="w-16 h-16 bg-olive/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            className="w-16 h-16 bg-red-dark/20 rounded-full flex items-center justify-center mx-auto mb-4"
             animate={{
               boxShadow: [
                 "0 0 0 rgba(128, 128, 0, 0)",
@@ -233,19 +233,19 @@ const FlavorPairings = () => {
             }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
-            <Heart size={24} className="text-olive" />
+            <Heart size={24} className="text-red-dark" />
           </motion.div>
-          
-          <h3 className="text-xl font-display font-semibold text-charcoal mb-4">
+
+          <h3 className="text-xl font-display font-semibold text-white mb-4">
             {t('recipeInspiration.pairings.chefTip') || 'Conseil de Chef'}
           </h3>
-          
-          <p className="text-charcoal/80 leading-relaxed max-w-2xl mx-auto">
+
+          <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
             "{t('recipeInspiration.pairings.tip')}"
           </p>
-          
+
           <motion.div
-            className="mt-4 text-sm text-charcoal/60 italic"
+            className="mt-4 text-sm text-white/60 italic"
             animate={{ opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -256,16 +256,16 @@ const FlavorPairings = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/3 left-8 w-3 h-3 bg-champagne/60 rounded-full"
+        className="absolute top-1/3 left-8 w-3 h-3 bg-red-light/60 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.6, 1, 0.6]
         }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/4 right-12 w-2 h-2 border border-laiton/30 rounded-full"
+        className="absolute bottom-1/4 right-12 w-2 h-2 border border-red/30 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       />

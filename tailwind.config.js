@@ -7,25 +7,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette "Oxblood Heritage"
-        oxblood: '#8B0000',
-        charcoal: '#2F2F2F',
-        ivory: '#F8F6F0',
-        creme: '#F5F2E8',
-        pierre: '#E8E6E1',
-        laiton: '#B8860B',
-        olive: '#808000',
-        safran: '#F4A460',
+        // Black & Red Palette
+        // Black variations
+        black: '#000000',
+        'black-dark': '#0a0a0a',
+        'black-light': '#1a1a1a',
+        'black-lighter': '#2a2a2a',
+        charcoal: '#1a1a1a',
         
-        // Palette secondaire "Marbre & Fumée"
-        tabac: '#704214',
-        anthracite: '#36454F',
-        cassé: '#FEFEFE',
-        lin: '#F7F3E9',
-        perle: '#D3D3D3',
-        champagne: '#F7E7CE',
-        sauge: '#9CAF88',
-        cuivre: '#B87333',
+        // Red variations
+        red: '#DC143C',
+        'red-dark': '#8B0000',
+        'red-darker': '#5a0000',
+        'red-light': '#FF1744',
+        'red-lighter': '#FF6B6B',
+        oxblood: '#DC143C',
+        
+        // White/Gray variations for contrast
+        white: '#FFFFFF',
+        ivory: '#FAFAFA',
+        creme: '#F5F5F5',
+        pierre: '#E0E0E0',
+        'gray-light': '#CCCCCC',
+        'gray-medium': '#999999',
+        
+        // Legacy mappings for compatibility
+        laiton: '#DC143C', // red
+        olive: '#B22222', // dark red
+        safran: '#FF1744', // bright red
+        tabac: '#1a1a1a', // black
+        anthracite: '#0a0a0a', // darker black
+        cassé: '#FFFFFF', // white
+        lin: '#F5F5F5', // light gray
+        perle: '#CCCCCC', // gray
+        champagne: '#FF6B6B', // light red
+        sauge: '#B22222', // dark red
+        cuivre: '#C41E3A', // medium red
+        'bronze-warm': '#1a1a1a', // black
       },
       fontFamily: {
         'display': ['Playfair Display', 'serif'],
@@ -70,7 +88,8 @@ export default {
         'xs': '2px',
       },
       textShadow: {
-        'gold': '0 0 10px rgba(184, 134, 11, 0.3)',
+        'red': '0 0 10px rgba(220, 20, 60, 0.5)',
+        'gold': '0 0 10px rgba(220, 20, 60, 0.5)', // legacy support
       },
     },
   },

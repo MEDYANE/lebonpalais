@@ -11,6 +11,9 @@ import ValuesSection from '../components/ValuesSection';
 import CTASection from '../components/CTASection';
 import Footer from '../components/Footer';
 
+// Import logo
+import logoImg from '../assets/images/logo.png';
+
 // Loading animation component
 const LoadingScreen = () => {
   return (
@@ -29,12 +32,29 @@ const LoadingScreen = () => {
           }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-charcoal">
-            LE BON PALAIS
-          </h1>
+          <motion.div
+            className="flex justify-center mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5 }}
+          >
+            <motion.img
+              src={logoImg}
+              alt="Le Bon Palais Logo"
+              className="h-16 w-auto"
+              animate={{
+                filter: [
+                  "drop-shadow(0 0 10px rgba(184, 134, 11, 0.3))",
+                  "drop-shadow(0 0 20px rgba(184, 134, 11, 0.5))",
+                  "drop-shadow(0 0 10px rgba(184, 134, 11, 0.3))"
+                ]
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </motion.div>
           <div className="w-32 h-0.5 bg-laiton mx-auto mt-4" />
         </motion.div>
-        
+
         <motion.p
           className="text-charcoal/70 font-medium"
           animate={{ opacity: [0.5, 1, 0.5] }}
@@ -96,38 +116,30 @@ const HomePage = () => {
           >
             {/* Announcement Bar */}
             <AnnouncementBar />
-            
+
             {/* Header */}
             <Header />
-            
+
             {/* Main Content */}
             <main>
               {/* Hero Section */}
               <HeroSection />
-              
+
               {/* Timeline Section */}
               <Timeline />
-              
+
               {/* Savoir-Faire Section */}
               <SavoirFaire />
-              
+
               {/* Values Section */}
               <ValuesSection />
-              
+
               {/* CTA Section */}
               <CTASection />
             </main>
-            
+
             {/* Footer */}
             <Footer />
-
-            {/* Golden thread connecting all sections */}
-            <motion.div
-              className="fixed left-4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-laiton/30 to-transparent z-30 hidden lg:block"
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 2, delay: 1, ease: "easeOut" }}
-            />
           </motion.div>
         )}
       </AnimatePresence>
@@ -143,7 +155,7 @@ const HomePage = () => {
             }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
-          
+
           <motion.div
             className="fixed bottom-1/4 left-12 w-2 h-2 border border-champagne/30 rounded-full z-20 hidden lg:block"
             animate={{ rotate: 360 }}

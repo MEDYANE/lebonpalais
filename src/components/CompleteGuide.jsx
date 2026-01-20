@@ -1,16 +1,18 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { 
-  BookOpen, 
-  Cog, 
-  Scissors, 
-  Package, 
-  Thermometer, 
+import {
+  BookOpen,
+  Cog,
+  Scissors,
+  Package,
+  Thermometer,
   Wrench,
   GitBranch,
-  ChevronRight
+  ChevronRight,
+  Archive
 } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
+import charcuterieEmoji from '../assets/images/emojicharcuterie.webp';
 
 const GuideSection = ({ section, index, isActive, onActivate }) => {
   const sectionRef = useRef(null);
@@ -18,13 +20,13 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
 
   const getSectionIcon = (sectionIndex) => {
     const icons = [
-      <BookOpen size={24} className="text-laiton" />,
-      <Cog size={24} className="text-olive" />,
-      <Scissors size={24} className="text-oxblood" />,
-      <Package size={24} className="text-tabac" />,
-      <Thermometer size={24} className="text-champagne" />,
-      <Wrench size={24} className="text-laiton" />,
-      <GitBranch size={24} className="text-tabac" />
+      <BookOpen size={24} className="text-red" />,
+      <Cog size={24} className="text-red-dark" />,
+      <Scissors size={24} className="text-red" />,
+      <Package size={24} className="text-white" />,
+      <Archive size={24} className="text-red" />,
+      <img src={charcuterieEmoji} alt="Charcuterie" className="w-6 h-6 text-red" />,
+      <GitBranch size={24} className="text-white" />
     ];
     return icons[sectionIndex] || icons[0];
   };
@@ -38,15 +40,14 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
   return (
     <motion.div
       ref={sectionRef}
-      className={`relative transition-all duration-500 ${
-        isActive ? 'opacity-100' : 'opacity-70'
-      }`}
+      className={`relative transition-all duration-500 ${isActive ? 'opacity-100' : 'opacity-70'
+        }`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       viewport={{ once: true, margin: "-50px" }}
     >
-      <div className="bg-gradient-to-br from-ivory via-creme to-pierre rounded-xl overflow-hidden grain-texture relative">
+      <div className="bg-gradient-to-br from-black-light via-creme to-charcoal rounded-xl overflow-hidden grain-texture relative">
         {/* Background pattern */}
         <motion.div
           className="absolute inset-0 zellige-pattern opacity-5"
@@ -58,7 +59,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
 
         {/* Header */}
         <motion.button
-          className="w-full p-6 text-left flex items-center justify-between hover:bg-pierre/20 transition-colors duration-300"
+          className="w-full p-6 text-left flex items-center justify-between hover:bg-charcoal/20 transition-colors duration-300"
           onClick={() => {
             onActivate(index);
             setIsExpanded(!isExpanded);
@@ -71,21 +72,21 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
               className="w-12 h-12 bg-gradient-to-br from-laiton/20 to-champagne/20 rounded-full flex items-center justify-center"
               animate={{
                 scale: isActive ? 1.1 : 1,
-                boxShadow: isActive 
-                  ? '0 0 20px rgba(184, 134, 11, 0.2)' 
-                  : '0 0 0 rgba(184, 134, 11, 0)'
+                boxShadow: isActive
+                  ? '0 0 20px rgba(220, 20, 60, 0.2)'
+                  : '0 0 0 rgba(220, 20, 60, 0)'
               }}
               transition={{ duration: 0.4 }}
             >
               {getSectionIcon(index)}
             </motion.div>
-            
+
             <div>
-              <h3 className="text-xl font-display font-semibold text-charcoal">
+              <h3 className="text-xl font-display font-semibold text-white">
                 {index + 1}. {section.title}
               </h3>
               {section.subtitle && (
-                <p className="text-charcoal/60 text-sm">{section.subtitle}</p>
+                <p className="text-white/60 text-sm">{section.subtitle}</p>
               )}
             </div>
           </div>
@@ -94,14 +95,14 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
             animate={{ rotate: isExpanded ? 90 : 0 }}
             transition={{ duration: 0.3 }}
           >
-            <ChevronRight size={20} className="text-charcoal/60" />
+            <ChevronRight size={20} className="text-white/60" />
           </motion.div>
         </motion.button>
 
         {/* Expandable content */}
         <motion.div
           initial={{ height: 0, opacity: 0 }}
-          animate={{ 
+          animate={{
             height: isExpanded ? 'auto' : 0,
             opacity: isExpanded ? 1 : 0
           }}
@@ -126,21 +127,21 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
                       transition={{ duration: 0.3, delay: itemIndex * 0.1 }}
                     >
                       <motion.div
-                        className="w-2 h-2 bg-laiton rounded-full mt-2 flex-shrink-0"
+                        className="w-2 h-2 bg-red rounded-full mt-2 flex-shrink-0"
                         animate={{
                           scale: [1, 1.2, 1],
                           opacity: [0.6, 1, 0.6]
                         }}
-                        transition={{ 
-                          duration: 2, 
-                          repeat: Infinity, 
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
                           delay: itemIndex * 0.3,
-                          ease: "easeInOut" 
+                          ease: "easeInOut"
                         }}
                       />
                       <div>
-                        <h4 className="font-semibold text-charcoal mb-1">{item.title}</h4>
-                        <p className="text-charcoal/80 text-sm leading-relaxed">{item.description}</p>
+                        <h4 className="font-semibold text-white mb-1">{item.title}</h4>
+                        <p className="text-white/80 text-sm leading-relaxed">{item.description}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -149,7 +150,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
 
               {section.description && (
                 <motion.p
-                  className="text-charcoal/80 leading-relaxed"
+                  className="text-white/80 leading-relaxed"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: isExpanded ? 1 : 0 }}
                   transition={{ duration: 0.4, delay: 0.2 }}
@@ -162,12 +163,12 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
               {index === 1 && isExpanded && (
                 // Diagramme ruban temps for Processus de Fabrication
                 <motion.div
-                  className="mt-6 p-4 bg-pierre/20 rounded-lg"
+                  className="mt-6 p-4 bg-charcoal/20 rounded-lg"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                  <h5 className="font-semibold text-charcoal mb-3">Diagramme Temps</h5>
+                  <h5 className="font-semibold text-white mb-3">Diagramme Temps</h5>
                   <div className="flex items-center space-x-2 overflow-x-auto">
                     {[
                       { name: 'Sélection', duration: '1j', width: 'w-8' },
@@ -183,7 +184,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
                         animate={{ scaleX: 1 }}
                         transition={{ duration: 0.5, delay: i * 0.1 }}
                       >
-                        <span className="text-xs font-medium text-charcoal">
+                        <span className="text-xs font-medium text-white">
                           {phase.duration}
                         </span>
                       </motion.div>
@@ -206,14 +207,14 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
                   ].map((equipment, i) => (
                     <motion.div
                       key={i}
-                      className="p-3 bg-ivory/50 rounded-lg text-center hover:bg-pierre/20 transition-colors duration-300"
+                      className="p-3 bg-black-light/50 rounded-lg text-center hover:bg-charcoal/20 transition-colors duration-300"
                       whileHover={{ scale: 1.05 }}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: i * 0.1 }}
                     >
-                      <Wrench size={20} className="text-laiton mx-auto mb-2" />
-                      <span className="text-xs font-medium text-charcoal">{equipment}</span>
+                      <img src={charcuterieEmoji} alt="Charcuterie" className="w-5 h-5 mx-auto mb-2" />
+                      <span className="text-xs font-medium text-white">{equipment}</span>
                     </motion.div>
                   ))}
                 </motion.div>
@@ -227,7 +228,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                  <h5 className="font-semibold text-charcoal mb-4">Processus Condensé</h5>
+                  <h5 className="font-semibold text-white mb-4">Processus Condensé</h5>
                   <div className="relative">
                     {/* Ligne de vie */}
                     <motion.div
@@ -236,7 +237,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 2, delay: 0.5 }}
                     />
-                    
+
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                       {[
                         'Sélection', 'Salaison', 'Repos/Maturation',
@@ -255,7 +256,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
                           >
                             {i + 1}
                           </motion.div>
-                          <span className="text-xs font-medium text-charcoal">{step}</span>
+                          <span className="text-xs font-medium text-white">{step}</span>
                         </motion.div>
                       ))}
                     </div>
@@ -268,7 +269,7 @@ const GuideSection = ({ section, index, isActive, onActivate }) => {
 
         {/* Progress indicator */}
         <motion.div
-          className="absolute left-0 top-0 w-1 bg-laiton"
+          className="absolute left-0 top-0 w-1 bg-red"
           initial={{ height: 0 }}
           animate={{ height: isActive ? '100%' : '0%' }}
           transition={{ duration: 0.5 }}
@@ -332,7 +333,7 @@ const CompleteGuide = () => {
       content: [
         {
           title: "Sélection de la viande",
-          description: "Bœuf central de qualité supérieure, sélectionné selon nos critères stricts."
+          description: "Viande Halal centrale de qualité supérieure, sélectionnée selon nos critères stricts."
         },
         {
           title: "Salaison",
@@ -347,8 +348,8 @@ const CompleteGuide = () => {
           description: "Élimination progressive de l'humidité, de 2 semaines à plusieurs mois."
         },
         {
-          title: "Affinage",
-          description: "Développement des arômes, jusqu'à 12+ mois pour nos produits premium."
+          title: "Maturation",
+          description: "Développement des arômes pour nos produits premium."
         },
         {
           title: "Fumage",
@@ -364,7 +365,7 @@ const CompleteGuide = () => {
     {
       title: "Le Processus de l'Emballage",
       subtitle: "Conservation et traçabilité",
-      description: "Conditionnement entier ou tranché sous vide. Étiquetage complet : nom, poids, date de production, numéro de lot, DLC (6-12 mois), liste des ingrédients, conditions de conservation (2-5°C), consommation sous 5 jours après ouverture."
+      description: "Conditionnement entier ou tranché sous vide. Étiquetage complet : nom, poids, date de production, numéro de lot, DLC (6 mois), liste des ingrédients, conditions de conservation (2-5°C), consommation sous 5 jours après ouverture."
     },
     {
       title: "Les Conditions de Stockage",
@@ -381,7 +382,7 @@ const CompleteGuide = () => {
         },
         {
           title: "Capteurs T°/Hygrométrie",
-          description: "Surveillance continue des conditions d'affinage."
+          description: "Surveillance continue des conditions de maturation."
         },
         {
           title: "Équipements spécialisés",
@@ -397,10 +398,10 @@ const CompleteGuide = () => {
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="guide-complet"
-      className="relative py-24 bg-gradient-to-b from-pierre via-ivory to-creme overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-ivory to-black-light overflow-hidden"
     >
       {/* Background with subtle pattern */}
       <div className="absolute inset-0 zellige-pattern opacity-3" />
@@ -414,16 +415,16 @@ const CompleteGuide = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('process.guide.title')}
           </h2>
-          
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-4xl mx-auto leading-relaxed mb-8">
+
+          <p className="text-lg md:text-xl text-white/80 max-w-4xl mx-auto leading-relaxed mb-8">
             {t('process.guide.description')}
           </p>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -435,19 +436,19 @@ const CompleteGuide = () => {
           {/* TOC latéral */}
           <div className="lg:col-span-1">
             <motion.div
-              className="sticky top-32 bg-gradient-to-br from-ivory to-creme rounded-xl p-6 grain-texture"
+              className="sticky top-32 bg-gradient-to-br from-black-light to-black-light rounded-xl p-6 grain-texture"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h3 className="font-display font-semibold text-charcoal mb-4">
+              <h3 className="font-display font-semibold text-white mb-4">
                 {t('process.guide.toc')}
               </h3>
-              
+
               {/* Progress de lecture */}
               <motion.div
-                className="w-full h-1 bg-pierre/30 rounded-full mb-6 overflow-hidden"
+                className="w-full h-1 bg-charcoal/30 rounded-full mb-6 overflow-hidden"
               >
                 <motion.div
                   className="h-full bg-gradient-to-r from-laiton to-champagne rounded-full"
@@ -460,11 +461,10 @@ const CompleteGuide = () => {
                 {guideSections.map((section, index) => (
                   <motion.button
                     key={index}
-                    className={`w-full text-left p-3 rounded-lg transition-all duration-300 ${
-                      activeSection === index 
-                        ? 'bg-laiton/10 text-laiton' 
-                        : 'text-charcoal/70 hover:bg-pierre/20'
-                    }`}
+                    className={`w-full text-left p-3 rounded-lg transition-all duration-300 ${activeSection === index
+                      ? 'bg-red/10 text-red'
+                      : 'text-white/70 hover:bg-charcoal/20'
+                      }`}
                     onClick={() => setActiveSection(index)}
                     whileHover={{ x: 5 }}
                     transition={{ duration: 0.2 }}
@@ -504,7 +504,7 @@ const CompleteGuide = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/3 right-8 w-3 h-3 bg-champagne/60 rounded-full"
+        className="absolute top-1/3 right-8 w-3 h-3 bg-red-light/60 rounded-full"
         animate={{
           scale: [1, 1.4, 1],
           opacity: [0.6, 1, 0.6]

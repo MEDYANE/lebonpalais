@@ -5,31 +5,31 @@ const translations = {
     // Header
     navigation: {
       histoire: 'Histoire',
-      processus: 'Processus', 
+      processus: 'Processus',
       produit: 'Produit',
       recettes: 'Recettes',
       faq: 'FAQ',
       contact: 'Contact'
     },
-    
+
     // Announcement
-    announcement: 'Charcuterie de bœuf halal, affinée 12+ mois',
-    
+    announcement: 'Charcuterie artisanale Halal sans nitrite sans conservateur sans colorant',
+
     // Hero
     hero: {
       title: 'Notre Histoire',
       subtitle: 'Passion & Innovation',
-      description: 'Depuis 2020, nous créons la première charcuterie de bœuf halal du Maroc, affinée avec l\'exigence des maîtres charcutiers européens.',
+      description: 'Depuis 2020 nous travaillons à créer la première charcuterie artisanale Halal marocaine avec l\'exigence des maîtres charcutiers européens.',
       cta: 'Découvrir notre parcours'
     },
-    
+
     // Timeline
     timeline: {
       title: 'Notre Parcours',
       steps: {
         2020: {
           title: 'Le Défi',
-          description: 'En plein confinement, l\'idée naît: une charcuterie de bœuf halal réellement artisanale.'
+          description: 'En plein confinement, l\'idée naît: une charcuterie artisanale Halal sans nitrite sans conservateur sans colorant réellement artisanale.'
         },
         '2020-2022': {
           title: 'L\'Équilibre Parfait',
@@ -37,7 +37,7 @@ const translations = {
         },
         2023: {
           title: 'Production Artisanale',
-          description: 'Salaison naturelle, fumage à froid, affinage en cave.'
+          description: 'Salaison naturelle, fumage à froid, maturation en cave.'
         },
         2024: {
           title: 'Reconnaissance',
@@ -45,19 +45,19 @@ const translations = {
         }
       }
     },
-    
+
     // Savoir-faire
     savoirFaire: {
       title: 'L\'Art de la Charcuterie Artisanale',
       description: 'Héritiers d\'un geste ancien, nous avons adapté les rituels européens aux exigences du halal. Le temps fait le reste.',
       items: {
         traditional: {
-          title: 'Méthodes Traditionnelles Européennes',
+          title: 'Méthodes Traditionnelles',
           description: 'Techniques ancestrales des maîtres charcutiers, adaptées avec respect aux exigences halal.'
         },
         halal: {
           title: 'Adaptation Standards Halal',
-          description: 'Certification rigoureuse et respect absolu des préceptes religieux dans chaque étape.'
+          description: 'Certification rigoureuse et respect absolu des standards halal dans chaque étape.'
         },
         innovation: {
           title: 'Innovation Respectueuse',
@@ -69,7 +69,7 @@ const translations = {
         }
       }
     },
-    
+
     // Values
     values: {
       title: 'Nos Valeurs Fondamentales',
@@ -87,12 +87,12 @@ const translations = {
           description: 'Dégustation & analyse sensorielle de chaque lot'
         },
         european: {
-          title: 'Savoir-Faire Européen',
-          description: 'Méthodes de charcutiers européens adaptées au halal'
+          title: 'Savoir-Faire Artisanal',
+          description: 'Méthodes de charcutiers traditionnels adaptées au halal'
         },
         halal: {
           title: 'Certification Halal',
-          description: '100% halal, exigences religieuses respectées'
+          description: '100% halal, standards halal respectés'
         },
         artisanal: {
           title: 'Production Artisanale',
@@ -100,7 +100,7 @@ const translations = {
         }
       }
     },
-    
+
     // CTA
     cta: {
       title: 'Rejoignez l\'Excellence',
@@ -115,7 +115,7 @@ const translations = {
         button: 'Recevoir une invitation dégustation'
       }
     },
-    
+
     // Process page
     process: {
       hero: {
@@ -131,7 +131,7 @@ const translations = {
           selection: {
             title: 'Sélection des Meilleures Pièces',
             subtitle: 'SÉLECTION PREMIUM',
-            description: 'Pièces de bœuf entières (Filet, Faux-Filet, Rond de Gîte) sélectionnées auprès d\'éleveurs selon un cahier des charges strict.'
+            description: 'Pièces entières (Filet, Faux-Filet, Rond de Gîte) sélectionnées auprès d\'éleveurs selon un cahier des charges strict.'
           },
           salaison: {
             title: 'Salaisons & Assaisonnements Naturels',
@@ -143,10 +143,10 @@ const translations = {
             subtitle: 'FUMAGE ARTISANAL',
             description: 'Fumoirs en bois massif. Essences selon le produit (cerisier, olivier, pommier), base sciure de hêtre.'
           },
-          affinage: {
-            title: 'Affinage Traditionnel en Cave',
-            subtitle: 'AFFINAGE CONTRÔLÉ',
-            description: 'Cave à température & humidité contrôlées. Étape la plus longue, jusqu\'à 12+ mois pour révéler tous les arômes.'
+          maturation: {
+            title: 'Maturation Traditionnelle en Cave',
+            subtitle: 'MURATION CONTRÔLÉE',
+            description: 'Cave à température & humidité contrôlées. Étape la plus longue pour révéler tous les arômes.'
           }
         }
       },
@@ -156,16 +156,16 @@ const translations = {
         toc: 'Sommaire'
       }
     },
-    
+
     // Product page
     product: {
       hero: {
         title: 'Recettes Signature',
         subtitle: 'Notre Gamme de Charcuterie Affinée',
-        description: '8 spécialités artisanales de bœuf halal, selon les traditions européennes.',
+        description: '8 spécialités artisanales Halal, selon les traditions européennes.',
         badges: {
           natural: '100% Naturel',
-          nitrites: 'Sans Nitrites', 
+          nitrites: 'Sans Nitrites',
           halal: 'Halal Certifié',
           aging: 'Affinage Cave'
         },
@@ -176,7 +176,9 @@ const translations = {
       },
       selector: {
         title: 'Notre Gamme Artisanale',
-        description: '8 spécialités de bœuf halal, chacune inspirée des plus belles traditions européennes.',
+        description: '8 spécialités Halal traditionnelles, plus nos créations ponctuelles, chacune inspirée des plus belles traditions européennes.',
+        nouveautes: 'Nouveautés',
+        nouveautesDescription: 'Découvrez nos créations ponctuelles et produits saisonniers',
         freshness: 'La viande est travaillée le jour même de la réception',
         featured: 'Vedette',
         tradition: 'Tradition',
@@ -220,8 +222,8 @@ const translations = {
         pdf: 'Télécharger la fiche technique PDF',
         composition: {
           title: 'Composition',
-          content: 'Bœuf 98%, Sel de mer, Épices sélectionnées. Sans additifs chimiques, sans nitrites, sans colorants.',
-          beef: 'Viande de bœuf',
+          content: 'Viande Halal 98%, Sel de mer, Épices sélectionnées. Sans additifs chimiques, sans nitrites, sans colorants.',
+          beef: 'Viande Halal',
           salt: 'Sel de mer',
           spices: 'Épices naturelles'
         },
@@ -263,13 +265,13 @@ const translations = {
         cta: 'En savoir plus sur notre processus'
       }
     },
-    
+
     // Recipe page
     recipeInspiration: {
       hero: {
         title: 'Inspirations',
         subtitle: 'Culinaires',
-        description: 'Découvrez comment nos chefs partenaires subliment notre charcuterie de bœuf halal premium',
+        description: 'Découvrez comment nos chefs partenaires subliment notre charcuterie artisanale Halal sans nitrite sans conservateur sans colorant premium',
         chefInAction: 'Chef en Action',
         mastery: 'Maîtrise et précision',
         play: 'Lecture',
@@ -337,12 +339,12 @@ const translations = {
         chefTip: 'Conseil de Chef'
       }
     },
-    
+
     // FAQ page
     faq: {
       hero: {
         title: 'Questions Fréquentes',
-        description: 'Tout ce que vous devez savoir sur notre charcuterie de bœuf halal premium',
+        description: 'Tout ce que vous devez savoir sur notre charcuterie artisanale Halal sans nitrite sans conservateur sans colorant premium',
         helpCenter: 'Centre d\'Aide',
         expertise: 'Expertise à votre service'
       },
@@ -358,7 +360,7 @@ const translations = {
           conservation: 'conservation',
           b2b: 'B2B',
           cutting: 'découpe',
-          aging: 'affinage',
+          aging: 'maturation',
           try: 'Essayez'
         }
       },
@@ -467,7 +469,7 @@ const translations = {
         fusion: 'Fusion'
       }
     },
-    
+
     // Contact page
     contact: {
       hero: {
@@ -610,7 +612,7 @@ const translations = {
       },
       workshop: {
         title: 'Visite de l\'Atelier',
-        description: 'Découvrez nos méthodes d\'affinage sur rendez-vous',
+        description: 'Découvrez nos méthodes de maturation sur rendez-vous',
         cta: 'Réserver une visite'
       },
       social: {
@@ -638,10 +640,10 @@ const translations = {
         }
       }
     },
-    
+
     // Footer
     footer: {
-      description: 'Première maison de charcuterie artisanale halal du Maroc. Affinage 12+ mois, méthodes européennes, excellence garantie.',
+      description: 'Première maison de charcuterie artisanale halal du Maroc. Maturation traditionnelle, méthodes européennes, excellence garantie.',
       certifications: 'Certifications',
       followUs: 'Suivez-nous',
       legal: {
@@ -653,7 +655,7 @@ const translations = {
       technical: 'Conception: Headless CMS • SEO Ready • Analytics Ready'
     }
   },
-  
+
   en: {
     // Header
     navigation: {
@@ -664,10 +666,10 @@ const translations = {
       faq: 'FAQ',
       contact: 'Contact'
     },
-    
+
     // Announcement
     announcement: 'Halal beef charcuterie, aged 12+ months',
-    
+
     // Hero
     hero: {
       title: 'Our Story',
@@ -675,7 +677,7 @@ const translations = {
       description: 'Since 2020, we create Morocco\'s first halal beef charcuterie, aged with the excellence of European master charcutiers.',
       cta: 'Discover our journey'
     },
-    
+
     // Timeline
     timeline: {
       title: 'Our Journey',
@@ -698,7 +700,7 @@ const translations = {
         }
       }
     },
-    
+
     // Savoir-faire
     savoirFaire: {
       title: 'The Art of Artisanal Charcuterie',
@@ -722,7 +724,7 @@ const translations = {
         }
       }
     },
-    
+
     // Values
     values: {
       title: 'Our Core Values',
@@ -753,7 +755,7 @@ const translations = {
         }
       }
     },
-    
+
     // CTA
     cta: {
       title: 'Join Excellence',
@@ -768,7 +770,7 @@ const translations = {
         button: 'Receive a tasting invitation'
       }
     },
-    
+
     // Process page
     process: {
       hero: {
@@ -796,10 +798,10 @@ const translations = {
             subtitle: 'ARTISANAL SMOKING',
             description: 'Solid wood smokers. Essences according to the product (cherry, olive, apple), beech sawdust base.'
           },
-          affinage: {
-            title: 'Traditional Cave Aging',
-            subtitle: 'CONTROLLED AGING',
-            description: 'Cave with controlled temperature & humidity. Longest step, up to 12+ months to reveal all aromas.'
+          maturation: {
+            title: 'Traditional Cave Maturation',
+            subtitle: 'CONTROLLED MATURATION',
+            description: 'Cave with controlled temperature & humidity. The longest step to reveal all aromas.'
           }
         }
       },
@@ -809,7 +811,7 @@ const translations = {
         toc: 'Table of Contents'
       }
     },
-    
+
     // Product page
     product: {
       hero: {
@@ -818,7 +820,7 @@ const translations = {
         description: '8 artisanal beef halal specialties, according to European traditions.',
         badges: {
           natural: '100% Natural',
-          nitrites: 'Nitrite-Free', 
+          nitrites: 'Nitrite-Free',
           halal: 'Halal Certified',
           aging: 'Cave Aged'
         },
@@ -829,7 +831,9 @@ const translations = {
       },
       selector: {
         title: 'Our Artisanal Range',
-        description: '8 halal beef specialties, each inspired by the finest European traditions.',
+        description: '8 traditional halal specialties, plus our seasonal creations, each inspired by the finest European traditions.',
+        nouveautes: 'New Products',
+        nouveautesDescription: 'Discover our seasonal creations and limited edition products',
         freshness: 'Meat is processed the same day as reception',
         featured: 'Featured',
         tradition: 'Tradition',
@@ -878,7 +882,7 @@ const translations = {
         cta: 'Learn more about our process'
       }
     },
-    
+
     // Recipe page
     recipeInspiration: {
       hero: {
@@ -952,7 +956,7 @@ const translations = {
         chefTip: 'Chef Tip'
       }
     },
-    
+
     // FAQ page
     faq: {
       hero: {
@@ -1082,7 +1086,7 @@ const translations = {
         fusion: 'Fusion'
       }
     },
-    
+
     // Footer
     footer: {
       description: 'Morocco\'s first artisanal halal charcuterie house. 12+ months aging, European methods, guaranteed excellence.',
@@ -1097,7 +1101,7 @@ const translations = {
       technical: 'Design: Headless CMS • SEO Ready • Analytics Ready'
     }
   },
-  
+
   es: {
     // Header
     navigation: {
@@ -1108,10 +1112,10 @@ const translations = {
       faq: 'FAQ',
       contact: 'Contacto'
     },
-    
+
     // Announcement
     announcement: 'Charcutería de res halal, madurada 12+ meses',
-    
+
     // Hero
     hero: {
       title: 'Nuestra Historia',
@@ -1119,7 +1123,7 @@ const translations = {
       description: 'Desde 2020, creamos la primera charcutería de res halal de Marruecos, madurada con la exigencia de los maestros charcuteros europeos.',
       cta: 'Descubrir nuestro recorrido'
     },
-    
+
     // Timeline
     timeline: {
       title: 'Nuestro Recorrido',
@@ -1142,7 +1146,7 @@ const translations = {
         }
       }
     },
-    
+
     // Savoir-faire
     savoirFaire: {
       title: 'El Arte de la Charcutería Artesanal',
@@ -1166,7 +1170,7 @@ const translations = {
         }
       }
     },
-    
+
     // Values
     values: {
       title: 'Nuestros Valores Fundamentales',
@@ -1197,7 +1201,7 @@ const translations = {
         }
       }
     },
-    
+
     // CTA
     cta: {
       title: 'Únete a la Excelencia',
@@ -1212,7 +1216,7 @@ const translations = {
         button: 'Recibir una invitación de degustación'
       }
     },
-    
+
     // Process page
     process: {
       hero: {
@@ -1240,10 +1244,10 @@ const translations = {
             subtitle: 'AHUMADO ARTESANAL',
             description: 'Ahumadores de madera maciza. Esencias según el producto (cerezo, olivo, manzano), base aserrín de haya.'
           },
-          affinage: {
+          maturation: {
             title: 'Maduración Tradicional en Bodega',
             subtitle: 'MADURACIÓN CONTROLADA',
-            description: 'Bodega con temperatura y humedad controladas. Etapa más larga, hasta 12+ meses para revelar todos los aromas.'
+            description: 'Bodega con temperatura y humedad controladas. La etapa más larga para revelar todos los aromas.'
           }
         }
       },
@@ -1253,7 +1257,7 @@ const translations = {
         toc: 'Índice'
       }
     },
-    
+
     // Product page
     product: {
       hero: {
@@ -1262,7 +1266,7 @@ const translations = {
         description: '8 especialidades artesanales de res halal, según las tradiciones europeas.',
         badges: {
           natural: '100% Natural',
-          nitrites: 'Sin Nitritos', 
+          nitrites: 'Sin Nitritos',
           halal: 'Halal Certificado',
           aging: 'Madurado en Bodega'
         },
@@ -1273,7 +1277,9 @@ const translations = {
       },
       selector: {
         title: 'Nuestra Gama Artesanal',
-        description: '8 especialidades de res halal, cada una inspirada en las mejores tradiciones europeas.',
+        description: '8 especialidades halal tradicionales, más nuestras creaciones estacionales, cada una inspirada en las mejores tradiciones europeas.',
+        nouveautes: 'Novedades',
+        nouveautesDescription: 'Descubre nuestras creaciones estacionales y productos de edición limitada',
         freshness: 'La carne se procesa el mismo día de la recepción',
         featured: 'Destacado',
         tradition: 'Tradición',
@@ -1322,7 +1328,7 @@ const translations = {
         cta: 'Saber más sobre nuestro proceso'
       }
     },
-    
+
     // Recipe page
     recipeInspiration: {
       hero: {
@@ -1385,7 +1391,7 @@ const translations = {
         author: 'Chef Martinez, Estrella Michelin'
       }
     },
-    
+
     // FAQ page
     faq: {
       hero: {
@@ -1515,7 +1521,7 @@ const translations = {
         fusion: 'Fusión'
       }
     },
-    
+
     // Footer
     footer: {
       description: 'Primera casa de charcutería artesanal halal de Marruecos. Maduración 12+ meses, métodos europeos, excelencia garantizada.',
@@ -1530,7 +1536,7 @@ const translations = {
       technical: 'Diseño: Headless CMS • SEO Ready • Analytics Ready'
     }
   },
-  
+
   ar: {
     // Header
     navigation: {
@@ -1541,10 +1547,10 @@ const translations = {
       faq: 'الأسئلة الشائعة',
       contact: 'اتصل بنا'
     },
-    
+
     // Announcement
     announcement: 'لحوم بقر حلال مُعتقة، نضجت لأكثر من 12 شهرًا',
-    
+
     // Hero
     hero: {
       title: 'قصتنا',
@@ -1552,7 +1558,7 @@ const translations = {
       description: 'منذ عام 2020، نقوم بإنتاج أول مصنع للحوم المقددة الحلال من لحم البقر في المغرب، مُعتقة بإتقان الحرفيين الأوروبيين.',
       cta: 'اكتشف رحلتنا'
     },
-    
+
     // Timeline
     timeline: {
       title: 'رحلتنا',
@@ -1575,7 +1581,7 @@ const translations = {
         }
       }
     },
-    
+
     // Savoir-faire
     savoirFaire: {
       title: 'فن صناعة اللحوم المقددة الحرفية',
@@ -1599,7 +1605,7 @@ const translations = {
         }
       }
     },
-    
+
     // Values
     values: {
       title: 'قيمنا الأساسية',
@@ -1630,7 +1636,7 @@ const translations = {
         }
       }
     },
-    
+
     // CTA
     cta: {
       title: 'انضم إلى التميز',
@@ -1645,7 +1651,7 @@ const translations = {
         button: 'احصل على دعوة تذوق'
       }
     },
-    
+
     // Process page
     process: {
       hero: {
@@ -1673,10 +1679,10 @@ const translations = {
             subtitle: 'تدخين حرفي',
             description: 'مدخنات خشب صلب. خلاصات حسب المنتج (كرز، زيتون، تفاح)، قاعدة نشارة زان.'
           },
-          affinage: {
+          maturation: {
             title: 'النضج التقليدي في القبو',
             subtitle: 'نضج مُحكم',
-            description: 'قبو بدرجة حرارة ورطوبة مُحكمة. أطول مرحلة، حتى 12+ شهرًا لكشف جميع النكهات.'
+            description: 'قبو بدرجة حرارة ورطوبة مُتحكم بها. المرحلة الأطول لكشف جميع النكهات.'
           }
         }
       },
@@ -1686,7 +1692,7 @@ const translations = {
         toc: 'جدول المحتويات'
       }
     },
-    
+
     // Product page
     product: {
       hero: {
@@ -1695,7 +1701,7 @@ const translations = {
         description: '8 تخصصات حرفية من لحم البقر الحلال، وفقًا للتقاليد الأوروبية.',
         badges: {
           natural: '100% طبيعي',
-          nitrites: 'بدون نتريت', 
+          nitrites: 'بدون نتريت',
           halal: 'حلال معتمد',
           aging: 'نضج في القبو'
         },
@@ -1706,7 +1712,9 @@ const translations = {
       },
       selector: {
         title: 'مجموعتنا الحرفية',
-        description: '8 تخصصات من لحم البقر الحلال، كل منها مستوحى من أجمل التقاليد الأوروبية.',
+        description: '8 تخصصات حلال تقليدية، بالإضافة إلى إبداعاتنا الموسمية، كل منها مستوحى من أجمل التقاليد الأوروبية.',
+        nouveautes: 'منتجات جديدة',
+        nouveautesDescription: 'اكتشف إبداعاتنا الموسمية والمنتجات محدودة الإصدار',
         freshness: 'يتم تجهيز اللحم في نفس يوم الاستلام',
         featured: 'مميز',
         tradition: 'تقليد',
@@ -1755,7 +1763,7 @@ const translations = {
         cta: 'تعرف أكثر على عمليتنا'
       }
     },
-    
+
     // Recipe page
     recipeInspiration: {
       hero: {
@@ -1811,7 +1819,7 @@ const translations = {
         author: 'الشيف مارتينيز، نجمة ميشلان'
       }
     },
-    
+
     // Footer
     footer: {
       description: 'أول بيت للحوم المقددة الحرفية الحلال في المغرب. نضج 12+ شهرًا، طرق أوروبية، تميز مضمون.',
@@ -1825,7 +1833,7 @@ const translations = {
       },
       technical: 'التصميم: Headless CMS • SEO Ready • Analytics Ready'
     },
-    
+
     // FAQ page
     faq: {
       hero: {
@@ -1967,7 +1975,7 @@ export const TranslationProvider = ({ children }) => {
   const changeLanguage = (lang) => {
     setCurrentLang(lang);
     setIsRTL(lang === 'ar');
-    
+
     // Update document direction
     if (lang === 'ar') {
       document.documentElement.dir = 'rtl';
@@ -1981,19 +1989,19 @@ export const TranslationProvider = ({ children }) => {
   const t = (key) => {
     const keys = key.split('.');
     let value = translations[currentLang];
-    
+
     for (const k of keys) {
       value = value?.[k];
     }
-    
+
     return value || key;
   };
 
   return (
-    <TranslationContext.Provider value={{ 
-      currentLang, 
-      changeLanguage, 
-      t, 
+    <TranslationContext.Provider value={{
+      currentLang,
+      changeLanguage,
+      t,
       isRTL,
       languages: [
         { code: 'fr', name: 'Français' },

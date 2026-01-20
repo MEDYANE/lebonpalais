@@ -10,7 +10,7 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
   const highlightText = (text, query) => {
     if (!query) return text;
     const regex = new RegExp(`(${query})`, 'gi');
-    return text.replace(regex, '<mark class="bg-laiton/20 text-charcoal">$1</mark>');
+    return text.replace(regex, '<mark class="bg-red/20 text-white">$1</mark>');
   };
 
   const copyLink = () => {
@@ -30,28 +30,28 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
       viewport={{ once: true, margin: "-50px" }}
     >
       <motion.button
-        className="w-full p-6 text-left flex items-center justify-between hover:bg-pierre/10 transition-all duration-300"
+        className="w-full p-6 text-left flex items-center justify-between hover:bg-charcoal/10 transition-all duration-300"
         onClick={() => onToggle(faq.id)}
         animate={{
-          backgroundColor: isOpen ? '#F7F3E9' : '#F8F6F0'
+          backgroundColor: isOpen ? '#1a1a1a' : '#1a1a1a'
         }}
         transition={{ duration: 0.3 }}
       >
         <div className="flex-1 pr-4">
           <motion.h3
-            className="text-lg md:text-xl font-display font-semibold text-charcoal mb-2"
+            className="text-lg md:text-xl font-display font-semibold text-white mb-2"
             animate={{
-              textShadow: isOpen ? '0 0 8px rgba(184, 134, 11, 0.15)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isOpen ? '0 0 8px rgba(220, 20, 60, 0.15)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.3 }}
-            dangerouslySetInnerHTML={{ 
-              __html: highlightText(faq.question, searchQuery) 
+            dangerouslySetInnerHTML={{
+              __html: highlightText(faq.question, searchQuery)
             }}
           />
-          
+
           {/* Preview answer */}
           <motion.p
-            className="text-charcoal/60 text-sm"
+            className="text-white/60 text-sm"
             animate={{
               opacity: isOpen ? 0.8 : 0.6
             }}
@@ -64,7 +64,7 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
         <div className="flex items-center space-x-3">
           {/* Copy link div (not button to avoid nesting) */}
           <motion.div
-            className="p-2 text-charcoal/40 hover:text-laiton transition-colors duration-300 cursor-pointer"
+            className="p-2 text-white/40 hover:text-red transition-colors duration-300 cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
               copyLink();
@@ -76,7 +76,7 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                className="text-olive"
+                className="text-red-dark"
               >
                 <Copy size={16} />
               </motion.div>
@@ -90,7 +90,7 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={{ duration: 0.3 }}
           >
-            <ChevronDown size={20} className="text-laiton" />
+            <ChevronDown size={20} className="text-red" />
           </motion.div>
         </div>
       </motion.button>
@@ -98,7 +98,7 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
       {/* Answer content */}
       <motion.div
         initial={{ height: 0, opacity: 0 }}
-        animate={{ 
+        animate={{
           height: isOpen ? 'auto' : 0,
           opacity: isOpen ? 1 : 0
         }}
@@ -113,19 +113,19 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
             transition={{ duration: 0.4, delay: 0.1 }}
           >
             <motion.p
-              className="text-charcoal/80 leading-relaxed mb-4"
-              dangerouslySetInnerHTML={{ 
-                __html: highlightText(faq.answer, searchQuery) 
+              className="text-white/80 leading-relaxed mb-4"
+              dangerouslySetInnerHTML={{
+                __html: highlightText(faq.answer, searchQuery)
               }}
             />
-            
+
             {/* Tags */}
             {faq.tags && (
               <div className="flex flex-wrap gap-2 mt-4">
                 {faq.tags.map((tag, i) => (
                   <motion.span
                     key={i}
-                    className="bg-laiton/10 text-laiton text-xs font-medium px-3 py-1 rounded-full"
+                    className="bg-red/10 text-red text-xs font-medium px-3 py-1 rounded-full"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: isOpen ? 1 : 0, scale: 1 }}
                     transition={{ duration: 0.3, delay: i * 0.1 }}
@@ -141,9 +141,9 @@ const FAQItem = ({ faq, index, isOpen, onToggle, searchQuery }) => {
 
       {/* Decorative corner */}
       <motion.div
-        className="absolute top-4 right-4 w-6 h-6 border-r border-t border-laiton/20"
+        className="absolute top-4 right-4 w-6 h-6 border-r border-t border-red/20"
         animate={{
-          borderColor: isOpen ? '#B8860B' : 'rgba(184, 134, 11, 0.2)'
+          borderColor: isOpen ? '#DC143C' : 'rgba(220, 20, 60, 0.2)'
         }}
         transition={{ duration: 0.3 }}
       />
@@ -155,28 +155,27 @@ const CategoryFilter = ({ category, isActive, onSelect, count }) => {
   const { t } = useTranslation();
 
   const getCategoryIcon = (cat) => {
-    switch(cat) {
-      case 'produit': return <Package size={18} className="text-laiton" />;
-      case 'b2b': return <Building size={18} className="text-oxblood" />;
-      case 'utilisation': return <Utensils size={18} className="text-tabac" />;
-      default: return <Star size={18} className="text-champagne" />;
+    switch (cat) {
+      case 'produit': return <Package size={18} className="text-red" />;
+      case 'b2b': return <Building size={18} className="text-red" />;
+      case 'utilisation': return <Utensils size={18} className="text-white" />;
+      default: return <Star size={18} className="text-red-light" />;
     }
   };
 
   return (
     <motion.button
-      className={`flex items-center space-x-2 px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-        isActive
-          ? 'bg-laiton text-white shadow-lg'
-          : 'bg-ivory/80 text-charcoal hover:bg-pierre/20'
-      }`}
+      className={`flex items-center space-x-2 px-4 py-2 rounded-full font-medium transition-all duration-300 ${isActive
+          ? 'bg-red text-white shadow-lg'
+          : 'bg-black-light/80 text-white hover:bg-charcoal/20'
+        }`}
       onClick={() => onSelect(category)}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       animate={{
-        boxShadow: isActive 
-          ? '0 0 15px rgba(184, 134, 11, 0.3)' 
-          : '0 0 0 rgba(184, 134, 11, 0)'
+        boxShadow: isActive
+          ? '0 0 15px rgba(220, 20, 60, 0.3)'
+          : '0 0 0 rgba(220, 20, 60, 0)'
       }}
       transition={{ duration: 0.3 }}
     >
@@ -184,9 +183,8 @@ const CategoryFilter = ({ category, isActive, onSelect, count }) => {
       <span>{t(`faq.categories.${category}`) || category}</span>
       {count > 0 && (
         <motion.span
-          className={`text-xs px-2 py-0.5 rounded-full ${
-            isActive ? 'bg-white/20' : 'bg-laiton/10 text-laiton'
-          }`}
+          className={`text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20' : 'bg-red/10 text-red'
+            }`}
           animate={{ scale: isActive ? 1.1 : 1 }}
           transition={{ duration: 0.2 }}
         >
@@ -197,13 +195,13 @@ const CategoryFilter = ({ category, isActive, onSelect, count }) => {
   );
 };
 
-const FAQCategories = ({ 
-  faqs, 
-  searchQuery, 
-  selectedCategory, 
-  onCategorySelect, 
-  openItems, 
-  onToggleItem 
+const FAQCategories = ({
+  faqs,
+  searchQuery,
+  selectedCategory,
+  onCategorySelect,
+  openItems,
+  onToggleItem
 }) => {
   const sectionRef = useRef(null);
   const { t } = useTranslation();
@@ -216,17 +214,17 @@ const FAQCategories = ({
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
 
   const categories = ['tous', 'produit', 'b2b', 'utilisation'];
-  
-  const filteredFaqs = selectedCategory === 'tous' 
-    ? faqs 
+
+  const filteredFaqs = selectedCategory === 'tous'
+    ? faqs
     : faqs.filter(faq => faq.category === selectedCategory);
 
-  const searchFilteredFaqs = searchQuery 
-    ? filteredFaqs.filter(faq => 
-        faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        faq.answer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        faq.tags?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-      )
+  const searchFilteredFaqs = searchQuery
+    ? filteredFaqs.filter(faq =>
+      faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      faq.answer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      faq.tags?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
+    )
     : filteredFaqs;
 
   const getCategoryCount = (cat) => {
@@ -235,10 +233,10 @@ const FAQCategories = ({
   };
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="faq-categories"
-      className="relative py-24 bg-gradient-to-b from-creme via-ivory to-pierre overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-ivory to-charcoal overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -280,9 +278,9 @@ const FAQCategories = ({
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
           >
-            <p className="text-charcoal/70">
-              <span className="font-semibold">{searchFilteredFaqs.length}</span> {t('faq.search.resultsFor') || 'résultats pour'} 
-              <span className="font-medium text-laiton ml-1">"{searchQuery}"</span>
+            <p className="text-white/70">
+              <span className="font-semibold">{searchFilteredFaqs.length}</span> {t('faq.search.resultsFor') || 'résultats pour'}
+              <span className="font-medium text-red ml-1">"{searchQuery}"</span>
             </p>
           </motion.div>
         )}
@@ -313,22 +311,22 @@ const FAQCategories = ({
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            <HelpCircle size={48} className="text-charcoal/30 mx-auto mb-4" />
-            <h3 className="text-xl font-display font-semibold text-charcoal mb-3">
+            <HelpCircle size={48} className="text-white/30 mx-auto mb-4" />
+            <h3 className="text-xl font-display font-semibold text-white mb-3">
               {t('faq.search.noResults') || 'Aucun résultat'}
             </h3>
-            <p className="text-charcoal/60 mb-6">
+            <p className="text-white/60 mb-6">
               {t('faq.search.tryDifferent') || 'Essayez d\'autres mots-clés ou parcourez les catégories.'}
             </p>
-            
+
             <div className="flex flex-wrap justify-center gap-2">
-              <span className="text-charcoal/50 text-sm mr-2">
+              <span className="text-white/50 text-sm mr-2">
                 {t('faq.search.suggestions.try') || 'Essayez'} :
               </span>
-              {['halal', 'affinage', 'DLC'].map((suggestion, i) => (
+              {['halal', 'maturation', 'DLC'].map((suggestion, i) => (
                 <motion.button
                   key={suggestion}
-                  className="bg-pierre/20 hover:bg-laiton/10 text-charcoal/70 hover:text-laiton px-3 py-1 rounded-full text-sm transition-colors duration-300"
+                  className="bg-charcoal/20 hover:bg-red/10 text-white/70 hover:text-red px-3 py-1 rounded-full text-sm transition-colors duration-300"
                   whileHover={{ scale: 1.05 }}
                 >
                   {suggestion}
@@ -350,7 +348,7 @@ const FAQCategories = ({
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 right-8 w-3 h-3 bg-laiton/40 rounded-full"
+        className="absolute top-1/4 right-8 w-3 h-3 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.4, 0.8, 0.4]

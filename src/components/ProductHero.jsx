@@ -33,14 +33,14 @@ const ProductHero = () => {
   }, [isVisible]);
 
   const badges = [
-    { icon: <Leaf size={20} />, text: t('product.hero.badges.natural'), color: 'text-olive' },
-    { icon: <Sparkles size={20} />, text: t('product.hero.badges.nitrites'), color: 'text-laiton' },
-    { icon: <Award size={20} />, text: t('product.hero.badges.halal'), color: 'text-olive' },
-    { icon: <ChefHat size={20} />, text: t('product.hero.badges.aging'), color: 'text-tabac' }
+    { icon: <Leaf size={20} />, text: t('product.hero.badges.natural'), color: 'text-red-dark' },
+    { icon: <Sparkles size={20} />, text: t('product.hero.badges.nitrites'), color: 'text-red' },
+    { icon: <Award size={20} />, text: t('product.hero.badges.halal'), color: 'text-red-dark' },
+    { icon: <ChefHat size={20} />, text: t('product.hero.badges.aging'), color: 'text-white' }
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="recettes-hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden grain-texture"
@@ -48,7 +48,7 @@ const ProductHero = () => {
       {/* Background - Variante B: Marbre & Laiton */}
       <motion.div
         style={{ y }}
-        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-ivory via-creme to-pierre"
+        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-black-light via-creme to-charcoal"
       >
         {/* Reflets or pâle */}
         <motion.div
@@ -58,13 +58,13 @@ const ProductHero = () => {
           }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
         />
-        
+
         {/* Zellige pattern */}
         <div className="absolute inset-0 zellige-pattern opacity-15" />
-        
+
         {/* Fumée très légère */}
         <motion.div
-          className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-ivory/40 via-ivory/10 to-transparent"
+          className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-black-light/40 via-ivory/10 to-transparent"
           animate={{
             opacity: [0.2, 0.4, 0.2],
             scale: [1, 1.02, 1]
@@ -78,7 +78,7 @@ const ProductHero = () => {
       </motion.div>
 
       {/* Content */}
-      <motion.div 
+      <motion.div
         style={{ opacity }}
         className="relative z-10 container-max section-padding text-center"
       >
@@ -90,33 +90,31 @@ const ProductHero = () => {
         >
           {/* Main heading */}
           <motion.h1
-            className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-charcoal mb-6 leading-tight"
+            className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-white mb-6 leading-tight"
             initial={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
             animate={{ clipPath: isVisible ? "polygon(0 0, 100% 0, 100% 100%, 0 100%)" : "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
             transition={{ duration: 1.5, delay: 1, ease: "easeOut" }}
           >
-            <span className="block">{t('product.hero.title')}</span>
+            <span className="block">Notre Gamme Artisanale</span>
           </motion.h1>
-
-          {/* Subtitle */}
-          <motion.h2
-            className="text-2xl md:text-3xl lg:text-4xl font-display font-semibold text-charcoal/80 mb-8"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
-            transition={{ duration: 0.8, delay: 1.8 }}
-          >
-            {t('product.hero.subtitle')}
-          </motion.h2>
 
           {/* Description */}
           <motion.p
-            className="text-lg md:text-xl text-charcoal/70 mb-12 max-w-4xl mx-auto leading-relaxed"
+            className="text-xl md:text-2xl text-white/80 mb-12 max-w-4xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 20 }}
-            transition={{ duration: 0.8, delay: 2.2 }}
+            transition={{ duration: 0.8, delay: 1.8 }}
           >
-            {t('product.hero.description')}
+            8 spécialités Halal traditionnelles, plus nos créations ponctuelles, chacune inspirée des plus belles traditions européennes.
           </motion.p>
+
+          {/* Decorative line */}
+          <motion.div
+            className="w-32 h-1 bg-gradient-to-r from-laiton via-champagne to-laiton mx-auto rounded-full mb-16"
+            initial={{ width: 0 }}
+            animate={{ width: isVisible ? 128 : 0 }}
+            transition={{ duration: 1, delay: 2.2 }}
+          />
 
           {/* Badges joaillière */}
           <motion.div
@@ -128,17 +126,17 @@ const ProductHero = () => {
             {badges.map((badge, index) => (
               <motion.div
                 key={index}
-                className="flex items-center space-x-2 bg-ivory/80 backdrop-blur-sm border border-pierre/30 rounded-full px-4 py-2"
+                className="flex items-center space-x-2 bg-black-light/80 backdrop-blur-sm border border-pierre/30 rounded-full px-4 py-2"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, delay: 2.8 + index * 0.1 }}
-                whileHover={{ 
+                whileHover={{
                   scale: 1.05,
-                  boxShadow: "0 4px 20px rgba(184, 134, 11, 0.1)"
+                  boxShadow: "0 4px 20px rgba(220, 20, 60, 0.1)"
                 }}
               >
                 <span className={badge.color}>{badge.icon}</span>
-                <span className="text-charcoal font-medium text-sm">{badge.text}</span>
+                <span className="text-white font-medium text-sm">{badge.text}</span>
               </motion.div>
             ))}
           </motion.div>
@@ -152,24 +150,24 @@ const ProductHero = () => {
           >
             <motion.button
               className="btn-primary group"
-              whileHover={{ 
+              whileHover={{
                 scale: 1.05,
                 boxShadow: "0 10px 30px rgba(139, 0, 0, 0.2)"
               }}
               whileTap={{ scale: 0.98 }}
             >
-              <span>{t('product.hero.cta.recipes')}</span>
+              <span>Découvrir nos produits</span>
             </motion.button>
-            
+
             <motion.button
               className="btn-secondary group"
-              whileHover={{ 
+              whileHover={{
                 scale: 1.05,
-                boxShadow: "0 10px 30px rgba(184, 134, 11, 0.2)"
+                boxShadow: "0 10px 30px rgba(220, 20, 60, 0.2)"
               }}
               whileTap={{ scale: 0.98 }}
             >
-              <span>{t('product.hero.cta.plateau')}</span>
+              <span>Composer un plateau</span>
             </motion.button>
           </motion.div>
         </motion.div>
@@ -181,9 +179,9 @@ const ProductHero = () => {
           animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.8 }}
           transition={{ duration: 1, delay: 1.5 }}
         >
-          <div className="relative w-80 h-80 bg-gradient-to-br from-ivory to-creme rounded-full p-8 grain-texture">
+          <div className="relative w-80 h-80 bg-gradient-to-br from-black-light to-black-light rounded-full p-8 grain-texture">
            
-            <div className="absolute inset-0 bg-gradient-to-br from-pierre/20 via-transparent to-champagne/10 rounded-full" />
+            <div className="absolute inset-0 bg-gradient-to-br from-charcoal/20 via-transparent to-champagne/10 rounded-full" />
             
             
             <div className="relative w-full h-full flex items-center justify-center">
@@ -201,7 +199,7 @@ const ProductHero = () => {
               
              
               <motion.div
-                className="absolute top-1/3 right-1/4 w-3 h-3 bg-olive/60 rounded-full"
+                className="absolute top-1/3 right-1/4 w-3 h-3 bg-red-dark/60 rounded-full"
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ 
                   opacity: plateauStep >= 2 ? 1 : 0,
@@ -212,7 +210,7 @@ const ProductHero = () => {
               
               
               <motion.div
-                className="absolute center w-2 h-2 bg-champagne/80 rounded-full"
+                className="absolute center w-2 h-2 bg-red-light/80 rounded-full"
                 style={{ top: '45%', left: '55%' }}
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ 
@@ -224,7 +222,7 @@ const ProductHero = () => {
               
              
               <motion.div
-                className="absolute bottom-1/3 left-1/4 w-4 h-4 bg-tabac/60 rounded-full"
+                className="absolute bottom-1/3 left-1/4 w-4 h-4 bg-black-light/60 rounded-full"
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ 
                   opacity: plateauStep >= 4 ? 1 : 0,
@@ -249,7 +247,7 @@ const ProductHero = () => {
               animate={{ opacity: plateauStep >= 4 ? 1 : 0 }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              <span className="text-sm font-medium text-charcoal/70">
+              <span className="text-sm font-medium text-white/70">
                 Plateau signature
               </span>
             </motion.div>
@@ -260,7 +258,7 @@ const ProductHero = () => {
 
       {/* Floating elements */}
       <motion.div
-        className="absolute top-1/4 left-16 w-2 h-2 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 left-16 w-2 h-2 bg-red/50 rounded-full"
         animate={{
           y: [0, -15, 0],
           opacity: [0.5, 1, 0.5],
@@ -268,9 +266,9 @@ const ProductHero = () => {
         }}
         transition={{ duration: 4, repeat: Infinity, delay: 2, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/4 right-24 w-1 h-1 bg-champagne/70 rounded-full"
+        className="absolute bottom-1/4 right-24 w-1 h-1 bg-red-light/70 rounded-full"
         animate={{
           x: [0, 12, 0],
           opacity: [0.7, 1, 0.7]

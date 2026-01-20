@@ -23,21 +23,21 @@ const ProcessStep = ({ step, index, isActive, getStepIcon }) => {
         transition={{ duration: 0.4 }}
       >
         <motion.div
-          className="w-16 h-16 bg-gradient-to-br from-ivory to-creme border-2 border-pierre/30 rounded-full flex items-center justify-center relative"
+          className="w-16 h-16 bg-gradient-to-br from-black-light to-black-light border-2 border-pierre/30 rounded-full flex items-center justify-center relative"
           animate={{
-            borderColor: isActive ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-            backgroundColor: isActive ? '#F7F3E9' : '#F8F6F0',
-            boxShadow: isActive 
-              ? '0 8px 25px rgba(184, 134, 11, 0.2)' 
-              : '0 2px 8px rgba(47, 47, 47, 0.05)'
+            borderColor: isActive ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+            backgroundColor: isActive ? '#1a1a1a' : '#1a1a1a',
+            boxShadow: isActive
+              ? '0 8px 25px rgba(220, 20, 60, 0.2)'
+              : '0 2px 8px rgba(26, 26, 26, 0.05)'
           }}
           transition={{ duration: 0.4 }}
         >
           {getStepIcon(index)}
-          
+
           {/* Step number */}
           <motion.div
-            className="absolute -top-2 -right-2 w-6 h-6 bg-laiton text-white rounded-full flex items-center justify-center text-xs font-bold"
+            className="absolute -top-2 -right-2 w-6 h-6 bg-red text-white rounded-full flex items-center justify-center text-xs font-bold"
             animate={{
               scale: isActive ? 1.1 : 1
             }}
@@ -67,7 +67,7 @@ const ProcessStep = ({ step, index, isActive, getStepIcon }) => {
         {index === 4 && isActive && (
           // Jauge hygrométrie for Affinage
           <motion.div
-            className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-pierre/30 rounded-full overflow-hidden"
+            className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-charcoal/30 rounded-full overflow-hidden"
           >
             <motion.div
               className="h-full bg-gradient-to-r from-laiton to-champagne rounded-full"
@@ -86,16 +86,16 @@ const ProcessStep = ({ step, index, isActive, getStepIcon }) => {
 
       {/* Step title */}
       <motion.h4
-        className="text-sm font-semibold text-charcoal mb-1"
+        className="text-sm font-semibold text-white mb-1"
         animate={{
-          color: isActive ? '#2F2F2F' : '#2F2F2F80'
+          color: isActive ? '#1a1a1a' : '#1a1a1a80'
         }}
         transition={{ duration: 0.4 }}
       >
         {step.title}
       </motion.h4>
-      
-      <p className="text-xs text-charcoal/60 max-w-20">
+
+      <p className="text-xs text-white/60 max-w-20">
         {step.subtitle}
       </p>
 
@@ -134,12 +134,12 @@ const ProcessReminder = () => {
 
   const getStepIcon = (stepIndex) => {
     const icons = [
-      <Check size={20} className="text-laiton" />,
-      <Droplets size={20} className="text-olive" />,
-      <Flame size={20} className="text-oxblood" />,
-      <Building2 size={20} className="text-tabac" />,
-      <Clock size={20} className="text-champagne" />,
-      <Eye size={20} className="text-laiton" />
+      <Check size={20} className="text-red" />,
+      <Droplets size={20} className="text-red-dark" />,
+      <Flame size={20} className="text-red" />,
+      <Building2 size={20} className="text-white" />,
+      <Clock size={20} className="text-red-light" />,
+      <Eye size={20} className="text-red" />
     ];
     return icons[stepIndex] || icons[0];
   };
@@ -149,15 +149,15 @@ const ProcessReminder = () => {
     { title: 'Salaison', subtitle: 'Sel naturel' },
     { title: 'Fumage', subtitle: 'Bois noble' },
     { title: 'Séchage', subtitle: 'Patience' },
-    { title: 'Affinage', subtitle: '12+ mois' },
+    { title: 'Affinage', subtitle: 'Traditionnel' },
     { title: 'Contrôle', subtitle: 'Qualité' }
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="processus-rappel"
-      className="relative py-24 bg-gradient-to-b from-ivory via-creme to-pierre overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-creme to-charcoal overflow-hidden"
     >
       {/* Background pattern */}
       <div className="absolute inset-0 zellige-pattern opacity-3" />
@@ -171,16 +171,16 @@ const ProcessReminder = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('product.process.title')}
           </h2>
-          
-          <p className="text-lg text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+
+          <p className="text-lg text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('product.process.description')}
           </p>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -208,22 +208,22 @@ const ProcessReminder = () => {
             {processSteps.map((step, index) => (
               <motion.div
                 key={index}
-                className="flex items-center space-x-4 p-4 bg-gradient-to-r from-ivory to-creme rounded-lg border border-pierre/30"
+                className="flex items-center space-x-4 p-4 bg-gradient-to-r from-black-light to-black-light rounded-lg border border-pierre/30"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 animate={{
-                  backgroundColor: index === activeStep ? '#F7F3E9' : '#F8F6F0',
-                  borderColor: index === activeStep ? '#B8860B' : 'rgba(232, 230, 225, 0.3)'
+                  backgroundColor: index === activeStep ? '#1a1a1a' : '#1a1a1a',
+                  borderColor: index === activeStep ? '#DC143C' : 'rgba(26, 26, 26, 0.3)'
                 }}
               >
                 <div className="w-12 h-12 bg-gradient-to-br from-laiton/20 to-champagne/20 rounded-full flex items-center justify-center">
                   {getStepIcon(index)}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-charcoal">{step.title}</h4>
-                  <p className="text-charcoal/60 text-sm">{step.subtitle}</p>
+                  <h4 className="font-semibold text-white">{step.title}</h4>
+                  <p className="text-white/60 text-sm">{step.subtitle}</p>
                 </div>
               </motion.div>
             ))}
@@ -249,20 +249,20 @@ const ProcessReminder = () => {
         >
           <motion.button
             className="btn-secondary"
-            whileHover={{ 
+            whileHover={{
               scale: 1.05,
-              boxShadow: "0 10px 30px rgba(184, 134, 11, 0.2)"
+              boxShadow: "0 10px 30px rgba(220, 20, 60, 0.2)"
             }}
             whileTap={{ scale: 0.98 }}
           >
-{t('product.process.cta')}
+            {t('product.process.cta')}
           </motion.button>
         </motion.div>
       </div>
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 left-8 w-3 h-3 bg-laiton/40 rounded-full"
+        className="absolute top-1/4 left-8 w-3 h-3 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.4, 0.8, 0.4]

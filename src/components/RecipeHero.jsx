@@ -40,7 +40,7 @@ const RecipeHero = () => {
       {/* Background with parallax */}
       <motion.div
         style={{ y }}
-        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-ivory via-creme to-pierre"
+        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-black-light via-creme to-charcoal"
       >
         {/* Studio lighting effect */}
         <motion.div
@@ -83,7 +83,7 @@ const RecipeHero = () => {
               {/* Chef content */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
-                  className="text-center text-ivory"
+                  className="text-center text-white"
                   animate={{ 
                     opacity: videoLoaded ? [0.8, 1, 0.8] : 1,
                     scale: isVideoPlaying ? 1.05 : 1
@@ -93,13 +93,13 @@ const RecipeHero = () => {
                     scale: { duration: 0.3 }
                   }}
                 >
-                  <div className="w-24 h-24 mx-auto mb-6 bg-laiton/20 rounded-full flex items-center justify-center">
-                    <ChefHat size={40} className="text-laiton" />
+                  <div className="w-24 h-24 mx-auto mb-6 bg-red/20 rounded-full flex items-center justify-center">
+                    <ChefHat size={40} className="text-red" />
                   </div>
                   <h3 className="text-2xl md:text-3xl font-display font-semibold mb-2">
                     {t('recipeInspiration.hero.chefInAction') || 'Chef en Action'}
                   </h3>
-                  <p className="text-ivory/80">{t('recipeInspiration.hero.mastery') || 'Maîtrise et précision'}</p>
+                  <p className="text-white/80">{t('recipeInspiration.hero.mastery') || 'Maîtrise et précision'}</p>
                 </motion.div>
               </div>
 
@@ -111,7 +111,7 @@ const RecipeHero = () => {
                 transition={{ duration: 0.6, delay: 1.5 }}
               >
                 <motion.button
-                  className="flex items-center space-x-3 text-ivory hover:text-laiton transition-colors duration-300"
+                  className="flex items-center space-x-3 text-white hover:text-red transition-colors duration-300"
                   onClick={toggleVideo}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -123,13 +123,13 @@ const RecipeHero = () => {
                 </motion.button>
                 
                 <motion.div
-                  className="flex items-center space-x-2 text-ivory/70"
+                  className="flex items-center space-x-2 text-white/70"
                   animate={{ opacity: isVideoPlaying ? 1 : 0.7 }}
                 >
                   <Volume2 size={16} />
-                  <div className="w-16 h-1 bg-ivory/30 rounded-full overflow-hidden">
+                  <div className="w-16 h-1 bg-black-light/30 rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-laiton rounded-full"
+                      className="h-full bg-red rounded-full"
                       animate={{ width: isVideoPlaying ? '60%' : '40%' }}
                       transition={{ duration: 0.3 }}
                     />
@@ -158,7 +158,7 @@ const RecipeHero = () => {
           >
             {/* Main title */}
             <motion.h1
-              className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-charcoal mb-8 leading-tight"
+              className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-white mb-8 leading-tight"
               initial={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
               animate={{ clipPath: isVisible ? "polygon(0 0, 100% 0, 100% 100%, 0 100%)" : "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
               transition={{ duration: 1.5, delay: 1.5, ease: "easeOut" }}
@@ -171,7 +171,7 @@ const RecipeHero = () => {
 
             {/* Subtitle */}
             <motion.p
-              className="text-lg md:text-xl lg:text-2xl text-charcoal/80 mb-12 leading-relaxed font-light"
+              className="text-lg md:text-xl lg:text-2xl text-white/80 mb-12 leading-relaxed font-light"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
               transition={{ duration: 0.8, delay: 2.2 }}
@@ -193,17 +193,17 @@ const RecipeHero = () => {
               ].map((badge, index) => (
                 <motion.div
                   key={badge}
-                  className="flex items-center space-x-2 bg-ivory/80 backdrop-blur-sm border border-laiton/30 rounded-full px-4 py-2"
+                  className="flex items-center space-x-2 bg-black-light/80 backdrop-blur-sm border border-red/30 rounded-full px-4 py-2"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, delay: 2.8 + index * 0.1 }}
                   whileHover={{ 
                     scale: 1.05,
-                    boxShadow: "0 4px 20px rgba(184, 134, 11, 0.2)"
+                    boxShadow: "0 4px 20px rgba(220, 20, 60, 0.2)"
                   }}
                 >
-                  <ChefHat size={16} className="text-laiton" />
-                  <span className="text-charcoal font-medium text-sm">{badge}</span>
+                  <ChefHat size={16} className="text-red" />
+                  <span className="text-white font-medium text-sm">{badge}</span>
                 </motion.div>
               ))}
             </motion.div>
@@ -230,7 +230,7 @@ const RecipeHero = () => {
                 className="btn-secondary group"
                 whileHover={{ 
                   scale: 1.05,
-                  boxShadow: "0 10px 30px rgba(184, 134, 11, 0.2)"
+                  boxShadow: "0 10px 30px rgba(220, 20, 60, 0.2)"
                 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -243,7 +243,7 @@ const RecipeHero = () => {
 
       {/* Floating culinary elements */}
       <motion.div
-        className="absolute top-1/4 right-12 w-3 h-3 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 right-12 w-3 h-3 bg-red/50 rounded-full"
         animate={{
           y: [0, -20, 0],
           opacity: [0.5, 1, 0.5],
@@ -253,7 +253,7 @@ const RecipeHero = () => {
       />
       
       <motion.div
-        className="absolute bottom-1/3 left-16 w-2 h-2 bg-champagne/70 rounded-full"
+        className="absolute bottom-1/3 left-16 w-2 h-2 bg-red-light/70 rounded-full"
         animate={{
           x: [0, 15, 0],
           opacity: [0.7, 1, 0.7]
@@ -269,7 +269,7 @@ const RecipeHero = () => {
       >
         <div className="w-6 h-10 border-2 border-charcoal/30 rounded-full flex justify-center">
           <motion.div
-            className="w-1 h-3 bg-laiton rounded-full mt-2"
+            className="w-1 h-3 bg-red rounded-full mt-2"
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />

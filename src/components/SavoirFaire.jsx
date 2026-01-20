@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { Wrench, Sparkles, FlaskConical, Clock } from 'lucide-react';
+import { ChefHat, Sparkles, FlaskConical, Clock } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
+import charcuterieEmoji from '../assets/images/emojicharcuterie.webp';
 
 const SavoirFaireCard = ({ title, description, icon, index, isHovered, onHover }) => {
   return (
@@ -14,13 +15,13 @@ const SavoirFaireCard = ({ title, description, icon, index, isHovered, onHover }
     >
       {/* Card background with grain texture */}
       <motion.div
-        className="relative bg-ivory border border-pierre/30 rounded-lg p-8 h-full grain-texture card-hover"
+        className="relative bg-black-light border border-pierre/30 rounded-lg p-8 h-full grain-texture card-hover"
         animate={{
-          backgroundColor: isHovered ? '#F7F3E9' : '#F8F6F0',
-          borderColor: isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          boxShadow: isHovered 
-            ? '0 20px 40px rgba(47, 47, 47, 0.1)' 
-            : '0 4px 12px rgba(47, 47, 47, 0.05)'
+          backgroundColor: isHovered ? '#1a1a1a' : '#1a1a1a',
+          borderColor: isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          boxShadow: isHovered
+            ? '0 20px 40px rgba(26, 26, 26, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.05)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -45,36 +46,24 @@ const SavoirFaireCard = ({ title, description, icon, index, isHovered, onHover }
         >
           <div className="w-16 h-16 bg-gradient-to-br from-laiton/20 to-champagne/20 rounded-full flex items-center justify-center relative">
             {icon}
-            
-            {/* Micro-gravure illumination */}
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-laiton/30"
-              animate={{
-                borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.3)',
-                boxShadow: isHovered 
-                  ? '0 0 20px rgba(184, 134, 11, 0.3), inset 0 0 10px rgba(184, 134, 11, 0.1)' 
-                  : '0 0 0 rgba(184, 134, 11, 0)'
-              }}
-              transition={{ duration: 0.4 }}
-            />
           </div>
         </motion.div>
 
         {/* Content */}
         <div className="relative z-10">
           <motion.h3
-            className="text-xl md:text-2xl font-display font-semibold text-charcoal mb-4"
+            className="text-xl md:text-2xl font-display font-semibold text-white mb-4"
             animate={{
-              color: isHovered ? '#2F2F2F' : '#2F2F2F',
-              textShadow: isHovered ? '0 0 10px rgba(184, 134, 11, 0.2)' : '0 0 0 rgba(184, 134, 11, 0)'
+              color: isHovered ? '#1a1a1a' : '#1a1a1a',
+              textShadow: isHovered ? '0 0 10px rgba(220, 20, 60, 0.2)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
             {title}
           </motion.h3>
-          
+
           <motion.p
-            className="text-charcoal/70 leading-relaxed"
+            className="text-white/70 leading-relaxed"
             animate={{
               opacity: isHovered ? 1 : 0.8
             }}
@@ -86,9 +75,9 @@ const SavoirFaireCard = ({ title, description, icon, index, isHovered, onHover }
 
         {/* Decorative corner */}
         <motion.div
-          className="absolute top-4 right-4 w-8 h-8 border-l border-b border-laiton/20"
+          className="absolute top-4 right-4 w-8 h-8 border-l border-b border-red/20"
           animate={{
-            borderColor: isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.2)',
+            borderColor: isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.2)',
             scale: isHovered ? 1.2 : 1
           }}
           transition={{ duration: 0.4 }}
@@ -114,30 +103,30 @@ const SavoirFaire = () => {
     {
       title: t('savoirFaire.items.traditional.title'),
       description: t('savoirFaire.items.traditional.description'),
-      icon: <Wrench size={24} className="text-laiton" />
+      icon: <img src={charcuterieEmoji} alt="Charcuterie" className="w-6 h-6" />
     },
     {
       title: t('savoirFaire.items.halal.title'),
       description: t('savoirFaire.items.halal.description'),
-      icon: <Sparkles size={24} className="text-olive" />
+      icon: <Sparkles size={24} className="text-red-dark" />
     },
     {
       title: t('savoirFaire.items.innovation.title'),
       description: t('savoirFaire.items.innovation.description'),
-      icon: <FlaskConical size={24} className="text-tabac" />
+      icon: <FlaskConical size={24} className="text-white" />
     },
     {
       title: t('savoirFaire.items.aging.title'),
       description: t('savoirFaire.items.aging.description'),
-      icon: <Clock size={24} className="text-champagne" />
+      icon: <Clock size={24} className="text-red" />
     }
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="savoir-faire"
-      className="relative py-24 bg-gradient-to-b from-pierre via-ivory to-creme overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-ivory to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -155,16 +144,16 @@ const SavoirFaire = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           <motion.h2
-            className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6"
+            className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6"
             animate={{
-              textShadow: "0 0 20px rgba(184, 134, 11, 0.1)"
+              textShadow: "0 0 20px rgba(220, 20, 60, 0.1)"
             }}
           >
             {t('savoirFaire.title')}
           </motion.h2>
-          
+
           <motion.p
-            className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8"
+            className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -172,9 +161,9 @@ const SavoirFaire = () => {
           >
             {t('savoirFaire.description')}
           </motion.p>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -216,65 +205,18 @@ const SavoirFaire = () => {
           transition={{ duration: 0.8, delay: 0.5 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <div className="aspect-[16/9] lg:aspect-[21/9] bg-gradient-to-br from-charcoal via-tabac to-anthracite rounded-xl overflow-hidden grain-texture">
-            {/* Master craftsman lighting effect */}
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-laiton/20 via-champagne/10 to-transparent"
-              animate={{
-                backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-              }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            />
-            
-            {/* Content overlay */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <motion.div
-                className="text-center text-ivory"
-                animate={{ opacity: [0.8, 1, 0.8] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div className="w-24 h-24 mx-auto mb-6 bg-laiton/20 rounded-full flex items-center justify-center">
-                  <Wrench size={40} className="text-laiton" />
-                </div>
-                <h3 className="text-2xl md:text-3xl font-display font-semibold mb-2">
-                  Maître Artisan
-                </h3>
-                <p className="text-ivory/80">Plan serré, lumière d'atelier</p>
-              </motion.div>
-            </div>
-
-            {/* Floating craft elements */}
-            <motion.div
-              className="absolute top-1/4 left-1/4 w-4 h-4 bg-laiton/60 rounded-full"
-              animate={{
-                y: [0, -20, 0],
-                opacity: [0.6, 1, 0.6],
-                scale: [1, 1.2, 1]
-              }}
-              transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-            />
-            
-            <motion.div
-              className="absolute bottom-1/3 right-1/3 w-2 h-2 bg-champagne/80 rounded-full"
-              animate={{
-                x: [0, 15, 0],
-                opacity: [0.4, 0.9, 0.4]
-              }}
-              transition={{ duration: 5, repeat: Infinity, delay: 2 }}
-            />
-          </div>
         </motion.div>
       </div>
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-20 right-10 w-32 h-32 border border-laiton/10 rounded-full"
+        className="absolute top-20 right-10 w-32 h-32 border border-red/10 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-20 left-10 w-2 h-2 bg-safran rounded-full"
+        className="absolute bottom-20 left-10 w-2 h-2 bg-red-light rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.5, 1, 0.5]

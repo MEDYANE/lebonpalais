@@ -24,14 +24,14 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
 
   const suggestions = [
     t('faq.search.suggestions.halal') || 'halal',
-    t('faq.search.suggestions.conservation') || 'conservation', 
+    t('faq.search.suggestions.conservation') || 'conservation',
     t('faq.search.suggestions.b2b') || 'B2B',
     t('faq.search.suggestions.cutting') || 'découpe',
-    t('faq.search.suggestions.aging') || 'affinage'
+    t('faq.search.suggestions.aging') || 'maturation'
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="faq-hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden grain-texture"
@@ -39,7 +39,7 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
       {/* Background - Variante B: Marbre & Laiton */}
       <motion.div
         style={{ y }}
-        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-ivory via-creme to-pierre"
+        className="absolute inset-0 w-full h-[120%] bg-gradient-to-br from-black-light via-creme to-charcoal"
       >
         {/* Halo or pâle */}
         <motion.div
@@ -49,13 +49,13 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
           }}
           transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
         />
-        
+
         {/* Zellige pattern */}
         <div className="absolute inset-0 zellige-pattern opacity-10" />
-        
+
         {/* Fumée très légère */}
         <motion.div
-          className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-ivory/30 via-ivory/10 to-transparent"
+          className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black-light/30 via-ivory/10 to-transparent"
           animate={{
             opacity: [0.2, 0.4, 0.2],
             scale: [1, 1.02, 1]
@@ -69,7 +69,7 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
       </motion.div>
 
       {/* Content */}
-      <motion.div 
+      <motion.div
         style={{ opacity }}
         className="relative z-10 container-max section-padding text-center w-full"
       >
@@ -81,7 +81,7 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
         >
           {/* Main heading */}
           <motion.h1
-            className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-charcoal mb-8 leading-tight"
+            className="text-4xl md:text-6xl lg:text-hero font-display font-bold text-white mb-8 leading-tight"
             initial={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
             animate={{ clipPath: isVisible ? "polygon(0 0, 100% 0, 100% 100%, 0 100%)" : "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
             transition={{ duration: 1.5, delay: 1, ease: "easeOut" }}
@@ -91,7 +91,7 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
 
           {/* Subtitle */}
           <motion.p
-            className="text-lg md:text-xl lg:text-2xl text-charcoal/80 mb-16 max-w-4xl mx-auto leading-relaxed font-light"
+            className="text-lg md:text-xl lg:text-2xl text-white/80 mb-16 max-w-4xl mx-auto leading-relaxed font-light"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
             transition={{ duration: 0.8, delay: 1.8 }}
@@ -111,9 +111,9 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
               className="relative mb-8"
               animate={{
                 scale: isFocused ? 1.02 : 1,
-                boxShadow: isFocused 
-                  ? '0 0 30px rgba(184, 134, 11, 0.2)' 
-                  : '0 4px 20px rgba(47, 47, 47, 0.1)'
+                boxShadow: isFocused
+                  ? '0 0 30px rgba(220, 20, 60, 0.2)'
+                  : '0 4px 20px rgba(26, 26, 26, 0.1)'
               }}
               transition={{ duration: 0.3 }}
             >
@@ -126,9 +126,9 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
                 }}
                 transition={{ duration: 0.6 }}
               />
-              
+
               <div className="relative">
-                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-charcoal/60 pointer-events-none">
+                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/60 pointer-events-none">
                   <Search size={20} />
                 </div>
                 <input
@@ -138,13 +138,13 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
                   onChange={(e) => onSearch(e.target.value)}
                   onFocus={() => setIsFocused(true)}
                   onBlur={() => setIsFocused(false)}
-                  className="w-full pl-12 pr-4 py-4 bg-ivory/80 backdrop-blur-sm border border-pierre/30 rounded-xl text-charcoal placeholder:text-charcoal/50 focus:outline-none focus:border-laiton transition-all duration-300"
+                  className="w-full pl-12 pr-4 py-4 bg-black-light/80 backdrop-blur-sm border border-pierre/30 rounded-xl text-white placeholder:text-white/50 focus:outline-none focus:border-red transition-all duration-300"
                 />
-                
+
                 {/* Results counter */}
                 {searchQuery && (
                   <motion.div
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-laiton/10 text-laiton px-3 py-1 rounded-full text-sm font-medium"
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-red/10 text-red px-3 py-1 rounded-full text-sm font-medium"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3 }}
@@ -162,13 +162,13 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
               animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 10 }}
               transition={{ duration: 0.6, delay: 2.6 }}
             >
-              <span className="text-charcoal/60 text-sm font-medium mr-2">
+              <span className="text-white/60 text-sm font-medium mr-2">
                 {t('faq.search.tryKeywords') || 'Essayez'} :
               </span>
               {suggestions.map((suggestion, index) => (
                 <motion.button
                   key={suggestion}
-                  className="bg-pierre/20 hover:bg-laiton/10 text-charcoal/70 hover:text-laiton px-3 py-1 rounded-full text-sm font-medium transition-all duration-300"
+                  className="bg-charcoal/20 hover:bg-red/10 text-white/70 hover:text-red px-3 py-1 rounded-full text-sm font-medium transition-all duration-300"
                   onClick={() => onSearch(suggestion)}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -190,10 +190,10 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
           animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.8 }}
           transition={{ duration: 1, delay: 1.5 }}
         >
-          <div className="relative w-64 h-64 bg-gradient-to-br from-pierre/20 to-ivory/80 rounded-full p-8 grain-texture">
+          <div className="relative w-64 h-64 bg-gradient-to-br from-charcoal/20 to-black-light/80 rounded-full p-8 grain-texture">
             {/* Marbre background */}
             <div className="absolute inset-0 bg-gradient-to-br from-champagne/10 via-transparent to-laiton/5 rounded-full" />
-            
+
             {/* Atelier elements */}
             <div className="relative w-full h-full flex items-center justify-center">
               <motion.div
@@ -201,11 +201,11 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
                 animate={{ opacity: [0.8, 1, 0.8] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               >
-                <HelpCircle size={48} className="mx-auto mb-4 text-laiton" />
-                <h3 className="text-lg font-display font-semibold text-charcoal mb-2">
+                <HelpCircle size={48} className="mx-auto mb-4 text-red" />
+                <h3 className="text-lg font-display font-semibold text-white mb-2">
                   {t('faq.hero.helpCenter') || 'Centre d\'Aide'}
                 </h3>
-                <p className="text-charcoal/70 text-sm">
+                <p className="text-white/70 text-sm">
                   {t('faq.hero.expertise') || 'Expertise à votre service'}
                 </p>
               </motion.div>
@@ -213,12 +213,12 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
 
             {/* Halo laiton très léger */}
             <motion.div
-              className="absolute inset-0 rounded-full border border-laiton/20"
+              className="absolute inset-0 rounded-full border border-red/20"
               animate={{
                 boxShadow: [
-                  "0 0 0 rgba(184, 134, 11, 0)",
-                  "0 0 20px rgba(184, 134, 11, 0.1)",
-                  "0 0 0 rgba(184, 134, 11, 0)"
+                  "0 0 0 rgba(220, 20, 60, 0)",
+                  "0 0 20px rgba(220, 20, 60, 0.1)",
+                  "0 0 0 rgba(220, 20, 60, 0)"
                 ]
               }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -229,7 +229,7 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
 
       {/* Floating elements */}
       <motion.div
-        className="absolute top-1/4 left-16 w-2 h-2 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 left-16 w-2 h-2 bg-red/50 rounded-full"
         animate={{
           y: [0, -15, 0],
           opacity: [0.5, 1, 0.5],
@@ -237,9 +237,9 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
         }}
         transition={{ duration: 4, repeat: Infinity, delay: 2, ease: "easeInOut" }}
       />
-      
+
       <motion.div
-        className="absolute bottom-1/4 right-24 w-1 h-1 bg-champagne/70 rounded-full"
+        className="absolute bottom-1/4 right-24 w-1 h-1 bg-red-light/70 rounded-full"
         animate={{
           x: [0, 12, 0],
           opacity: [0.7, 1, 0.7]
@@ -255,7 +255,7 @@ const FAQHero = ({ onSearch, searchQuery, searchResults }) => {
       >
         <div className="w-6 h-10 border-2 border-charcoal/30 rounded-full flex justify-center">
           <motion.div
-            className="w-1 h-3 bg-laiton rounded-full mt-2"
+            className="w-1 h-3 bg-red rounded-full mt-2"
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />

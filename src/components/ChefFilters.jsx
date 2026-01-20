@@ -8,12 +8,12 @@ const ChefTypeCard = ({ chefType, isSelected, onSelect, isHovered, onHover }) =>
 
   const getChefIcon = (type) => {
     switch(type) {
-      case 'tous': return <Star size={24} className="text-laiton" />;
-      case 'tapas': return <Coffee size={24} className="text-oxblood" />;
-      case 'brunch': return <Sunrise size={24} className="text-champagne" />;
-      case 'hotel': return <Building size={24} className="text-tabac" />;
-      case 'traiteur': return <Truck size={24} className="text-olive" />;
-      default: return <Users size={24} className="text-charcoal" />;
+      case 'tous': return <Star size={24} className="text-red" />;
+      case 'tapas': return <Coffee size={24} className="text-red" />;
+      case 'brunch': return <Sunrise size={24} className="text-red-light" />;
+      case 'hotel': return <Building size={24} className="text-white" />;
+      case 'traiteur': return <Truck size={24} className="text-red-dark" />;
+      default: return <Users size={24} className="text-white" />;
     }
   };
 
@@ -27,15 +27,15 @@ const ChefTypeCard = ({ chefType, isSelected, onSelect, isHovered, onHover }) =>
       transition={{ duration: 0.4 }}
     >
       <motion.div
-        className={`relative bg-gradient-to-br from-ivory to-creme border rounded-xl p-6 grain-texture overflow-hidden ${
-          isSelected ? 'border-laiton' : 'border-pierre/30'
+        className={`relative bg-gradient-to-br from-black-light to-black-light border rounded-xl p-6 grain-texture overflow-hidden ${
+          isSelected ? 'border-red' : 'border-pierre/30'
         }`}
         animate={{
-          borderColor: isSelected ? '#B8860B' : isHovered ? '#B8860B' : 'rgba(232, 230, 225, 0.3)',
-          backgroundColor: isHovered || isSelected ? '#F7F3E9' : '#F8F6F0',
+          borderColor: isSelected ? '#DC143C' : isHovered ? '#DC143C' : 'rgba(26, 26, 26, 0.3)',
+          backgroundColor: isHovered || isSelected ? '#1a1a1a' : '#1a1a1a',
           boxShadow: isHovered || isSelected
-            ? '0 15px 35px rgba(47, 47, 47, 0.12), 0 5px 15px rgba(184, 134, 11, 0.1)'
-            : '0 4px 12px rgba(47, 47, 47, 0.06)'
+            ? '0 15px 35px rgba(26, 26, 26, 0.12), 0 5px 15px rgba(220, 20, 60, 0.1)'
+            : '0 4px 12px rgba(26, 26, 26, 0.06)'
         }}
         transition={{ duration: 0.4 }}
       >
@@ -65,9 +65,9 @@ const ChefTypeCard = ({ chefType, isSelected, onSelect, isHovered, onHover }) =>
         {/* Content */}
         <div className="text-center relative z-10">
           <motion.h3
-            className="text-lg font-display font-semibold text-charcoal mb-2"
+            className="text-lg font-display font-semibold text-white mb-2"
             animate={{
-              textShadow: isSelected || isHovered ? '0 0 8px rgba(184, 134, 11, 0.15)' : '0 0 0 rgba(184, 134, 11, 0)'
+              textShadow: isSelected || isHovered ? '0 0 8px rgba(220, 20, 60, 0.15)' : '0 0 0 rgba(220, 20, 60, 0)'
             }}
             transition={{ duration: 0.4 }}
           >
@@ -75,7 +75,7 @@ const ChefTypeCard = ({ chefType, isSelected, onSelect, isHovered, onHover }) =>
           </motion.h3>
           
           <motion.p
-            className="text-charcoal/70 text-sm leading-relaxed"
+            className="text-white/70 text-sm leading-relaxed"
             animate={{
               opacity: isHovered || isSelected ? 1 : 0.8
             }}
@@ -88,7 +88,7 @@ const ChefTypeCard = ({ chefType, isSelected, onSelect, isHovered, onHover }) =>
         {/* Selection indicator */}
         {isSelected && (
           <motion.div
-            className="absolute top-3 right-3 w-6 h-6 bg-laiton rounded-full flex items-center justify-center"
+            className="absolute top-3 right-3 w-6 h-6 bg-red rounded-full flex items-center justify-center"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 300 }}
@@ -101,7 +101,7 @@ const ChefTypeCard = ({ chefType, isSelected, onSelect, isHovered, onHover }) =>
         <motion.div
           className="absolute bottom-3 left-3 w-6 h-6 border-l-2 border-b-2"
           animate={{
-            borderColor: isSelected || isHovered ? '#B8860B' : 'rgba(184, 134, 11, 0.2)'
+            borderColor: isSelected || isHovered ? '#DC143C' : 'rgba(220, 20, 60, 0.2)'
           }}
           transition={{ duration: 0.4 }}
         />
@@ -155,7 +155,7 @@ const ChefFilters = () => {
     <section 
       ref={sectionRef}
       id="filtres-chef"
-      className="relative py-24 bg-gradient-to-b from-creme via-ivory to-pierre overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-black-light via-ivory to-charcoal overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -172,16 +172,16 @@ const ChefFilters = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('recipeInspiration.filters.title')}
           </h2>
           
-          <p className="text-lg md:text-xl text-charcoal/80 max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
             {t('recipeInspiration.filters.description')}
           </p>
           
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -223,15 +223,15 @@ const ChefFilters = () => {
           transition={{ duration: 0.4 }}
         >
           <motion.div
-            className="inline-flex items-center space-x-3 bg-gradient-to-r from-laiton/10 to-champagne/10 border border-laiton/30 rounded-full px-6 py-3"
+            className="inline-flex items-center space-x-3 bg-gradient-to-r from-laiton/10 to-champagne/10 border border-red/30 rounded-full px-6 py-3"
             animate={{
               scale: selectedChef !== 'tous' ? 1 : 0.95,
               opacity: selectedChef !== 'tous' ? 1 : 0
             }}
             transition={{ duration: 0.4 }}
           >
-            <Users size={20} className="text-laiton" />
-            <span className="font-medium text-charcoal">
+            <Users size={20} className="text-red" />
+            <span className="font-medium text-white">
               {t('recipeInspiration.filters.filteredBy') || 'Filtré par'} : {chefTypes.find(c => c.id === selectedChef)?.name}
             </span>
           </motion.div>
@@ -240,7 +240,7 @@ const ChefFilters = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/4 left-8 w-2 h-2 bg-laiton/40 rounded-full"
+        className="absolute top-1/4 left-8 w-2 h-2 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.4, 0.8, 0.4]
@@ -249,7 +249,7 @@ const ChefFilters = () => {
       />
       
       <motion.div
-        className="absolute bottom-1/4 right-12 w-16 h-16 border border-champagne/20 rounded-full"
+        className="absolute bottom-1/4 right-12 w-16 h-16 border border-red-light/20 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       />

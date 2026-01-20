@@ -2,17 +2,18 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Building, Heart, Check, AlertCircle, Shield, Send } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
+import logoImg from '../assets/images/logo.png';
 
-const FormField = ({ 
-  label, 
-  type = 'text', 
-  required = false, 
-  value, 
-  onChange, 
-  error, 
+const FormField = ({
+  label,
+  type = 'text',
+  required = false,
+  value,
+  onChange,
+  error,
   options = null,
   placeholder = '',
-  rows = null 
+  rows = null
 }) => {
   const { t } = useTranslation();
 
@@ -26,22 +27,21 @@ const FormField = ({
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
     >
-      <label 
+      <label
         htmlFor={fieldId}
-        className="block text-sm font-semibold text-charcoal mb-2"
+        className="block text-sm font-semibold text-white mb-2"
       >
         {label}
-        {required && <span className="text-oxblood ml-1">*</span>}
+        {required && <span className="text-red ml-1">*</span>}
       </label>
-      
+
       {type === 'select' ? (
         <motion.select
           id={fieldId}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`w-full px-4 py-3 bg-ivory/80 border rounded-lg text-charcoal transition-all duration-300 focus:outline-none focus:border-laiton ${
-            error ? 'border-oxblood' : 'border-pierre/30'
-          }`}
+          className={`w-full px-4 py-3 bg-black-light/80 border rounded-lg text-white transition-all duration-300 focus:outline-none focus:border-red ${error ? 'border-red' : 'border-pierre/30'
+            }`}
           whileFocus={{ scale: 1.02 }}
         >
           <option value="">{placeholder}</option>
@@ -58,9 +58,8 @@ const FormField = ({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           rows={rows || 4}
-          className={`w-full px-4 py-3 bg-ivory/80 border rounded-lg text-charcoal placeholder:text-charcoal/50 transition-all duration-300 focus:outline-none focus:border-laiton resize-none ${
-            error ? 'border-oxblood' : 'border-pierre/30'
-          }`}
+          className={`w-full px-4 py-3 bg-black-light/80 border rounded-lg text-white placeholder:text-white/50 transition-all duration-300 focus:outline-none focus:border-red resize-none ${error ? 'border-red' : 'border-pierre/30'
+            }`}
           whileFocus={{ scale: 1.01 }}
         />
       ) : (
@@ -70,24 +69,23 @@ const FormField = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full px-4 py-3 bg-ivory/80 border rounded-lg text-charcoal placeholder:text-charcoal/50 transition-all duration-300 focus:outline-none focus:border-laiton ${
-            error ? 'border-oxblood' : 'border-pierre/30'
-          }`}
+          className={`w-full px-4 py-3 bg-black-light/80 border rounded-lg text-white placeholder:text-white/50 transition-all duration-300 focus:outline-none focus:border-red ${error ? 'border-red' : 'border-pierre/30'
+            }`}
           whileFocus={{ scale: 1.02 }}
         />
       )}
-      
+
       {/* Error message */}
       {error && (
         <motion.div
-          className="flex items-center space-x-2 mt-2 text-oxblood text-sm"
+          className="flex items-center space-x-2 mt-2 text-red text-sm"
           initial={{ opacity: 0, x: -10 }}
-          animate={{ 
-            opacity: 1, 
+          animate={{
+            opacity: 1,
             x: 0,
             rotate: [0, 1, -1, 0] // Micro-shake
           }}
-          transition={{ 
+          transition={{
             opacity: { duration: 0.3 },
             x: { duration: 0.3 },
             rotate: { duration: 0.5, times: [0, 0.2, 0.8, 1] }
@@ -142,10 +140,10 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
       animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 20 }}
       transition={{ duration: 0.4 }}
     >
-      <div className="bg-gradient-to-br from-ivory to-creme rounded-xl p-8 grain-texture relative overflow-hidden">
+      <div className="bg-gradient-to-br from-black-light to-black-light rounded-xl p-8 grain-texture relative overflow-hidden">
         {/* Background pattern */}
         <div className="absolute inset-0 zellige-pattern opacity-5" />
-        
+
         {/* Form legend */}
         <motion.div
           className="text-center mb-8 relative z-10"
@@ -153,14 +151,14 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <h3 className="text-xl font-display font-semibold text-charcoal mb-2">
-            {formType === 'pro' 
+          <h3 className="text-xl font-display font-semibold text-white mb-2">
+            {formType === 'pro'
               ? (t('contact.forms.pro.title') || 'Espace Professionnels')
               : (t('contact.forms.gourmet.title') || 'Espace Gourmets')
             }
           </h3>
-          <p className="text-charcoal/70 text-sm">
-            {formType === 'pro' 
+          <p className="text-white/70 text-sm">
+            {formType === 'pro'
               ? (t('contact.forms.pro.legend') || 'Dites-nous votre établissement et vos volumes.')
               : (t('contact.forms.gourmet.legend') || 'Partagez votre envie; on vous répond.')
             }
@@ -178,7 +176,7 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
                 onChange={(value) => setFormData(prev => ({ ...prev, establishmentName: value }))}
                 placeholder={t('contact.forms.pro.establishmentPlaceholder') || 'Nom de votre restaurant, hôtel...'}
               />
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   label={t('contact.forms.common.firstName') || 'Prénom'}
@@ -246,12 +244,11 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
                   className="sr-only"
                 />
                 <motion.div
-                  className={`w-5 h-5 border-2 rounded flex items-center justify-center ${
-                    formData.requestTasting ? 'bg-laiton border-laiton' : 'border-pierre/50'
-                  }`}
+                  className={`w-5 h-5 border-2 rounded flex items-center justify-center ${formData.requestTasting ? 'bg-red border-red' : 'border-pierre/50'
+                    }`}
                   animate={{
-                    backgroundColor: formData.requestTasting ? '#B8860B' : 'transparent',
-                    borderColor: formData.requestTasting ? '#B8860B' : 'rgba(232, 230, 225, 0.5)'
+                    backgroundColor: formData.requestTasting ? '#DC143C' : 'transparent',
+                    borderColor: formData.requestTasting ? '#DC143C' : 'rgba(26, 26, 26, 0.5)'
                   }}
                   transition={{ duration: 0.3 }}
                 >
@@ -265,7 +262,7 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
                     </motion.div>
                   )}
                 </motion.div>
-                <span className="text-charcoal font-medium">
+                <span className="text-white font-medium">
                   {t('contact.forms.pro.requestTasting') || 'Demander une dégustation gratuite'}
                 </span>
               </motion.label>
@@ -349,12 +346,11 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
                   className="sr-only"
                 />
                 <motion.div
-                  className={`w-5 h-5 border-2 rounded flex items-center justify-center ${
-                    formData.receiveInfo ? 'bg-olive border-olive' : 'border-pierre/50'
-                  }`}
+                  className={`w-5 h-5 border-2 rounded flex items-center justify-center ${formData.receiveInfo ? 'bg-red-dark border-red-dark' : 'border-pierre/50'
+                    }`}
                   animate={{
                     backgroundColor: formData.receiveInfo ? '#808000' : 'transparent',
-                    borderColor: formData.receiveInfo ? '#808000' : 'rgba(232, 230, 225, 0.5)'
+                    borderColor: formData.receiveInfo ? '#808000' : 'rgba(26, 26, 26, 0.5)'
                   }}
                   transition={{ duration: 0.3 }}
                 >
@@ -368,7 +364,7 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
                     </motion.div>
                   )}
                 </motion.div>
-                <span className="text-charcoal font-medium">
+                <span className="text-white font-medium">
                   {t('contact.forms.gourmet.receiveInfo') || 'Recevoir des informations'}
                 </span>
               </motion.label>
@@ -383,10 +379,10 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <div className="flex items-start space-x-3 mb-6">
-              <Shield size={16} className="text-olive mt-1 flex-shrink-0" />
-              <p className="text-charcoal/70 text-sm leading-relaxed">
+              <Shield size={16} className="text-red-dark mt-1 flex-shrink-0" />
+              <p className="text-white/70 text-sm leading-relaxed">
                 {t('contact.forms.rgpd') || 'En envoyant ce formulaire, vous acceptez notre'}{' '}
-                <a href="#" className="text-laiton hover:underline font-medium">
+                <a href="#" className="text-red hover:underline font-medium">
                   {t('contact.forms.privacy') || 'Politique de confidentialité'}
                 </a>.
               </p>
@@ -396,13 +392,12 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
             <motion.button
               type="submit"
               disabled={isSubmitting}
-              className={`w-full flex items-center justify-center space-x-3 py-4 px-6 rounded-lg font-semibold transition-all duration-300 ${
-                isSubmitting
-                  ? 'bg-pierre/50 text-charcoal/50 cursor-not-allowed'
+              className={`w-full flex items-center justify-center space-x-3 py-4 px-6 rounded-lg font-semibold transition-all duration-300 ${isSubmitting
+                  ? 'bg-charcoal/50 text-white/50 cursor-not-allowed'
                   : formType === 'pro'
-                  ? 'bg-laiton hover:bg-laiton/90 text-white'
-                  : 'bg-oxblood hover:bg-oxblood/90 text-white'
-              }`}
+                    ? 'bg-red hover:bg-red/90 text-white'
+                    : 'bg-red hover:bg-red/90 text-white'
+                }`}
               whileHover={!isSubmitting ? { scale: 1.02 } : {}}
               whileTap={!isSubmitting ? { scale: 0.98 } : {}}
             >
@@ -419,7 +414,7 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
                 <>
                   <Send size={20} />
                   <span>
-                    {formType === 'pro' 
+                    {formType === 'pro'
                       ? (t('contact.forms.pro.submit') || 'Demander une dégustation gratuite')
                       : (t('contact.forms.gourmet.submit') || 'Recevoir des informations')
                     }
@@ -431,11 +426,10 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
             {/* Submit status */}
             {submitStatus && (
               <motion.div
-                className={`mt-4 p-4 rounded-lg flex items-center space-x-3 ${
-                  submitStatus.type === 'success' 
-                    ? 'bg-olive/10 text-olive' 
-                    : 'bg-oxblood/10 text-oxblood'
-                }`}
+                className={`mt-4 p-4 rounded-lg flex items-center space-x-3 ${submitStatus.type === 'success'
+                    ? 'bg-red-dark/10 text-red-dark'
+                    : 'bg-red/10 text-red'
+                  }`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
@@ -452,13 +446,13 @@ const ContactForm = ({ formType, isActive, formData, setFormData, onSubmit, isSu
 
           {/* Helper tip */}
           <motion.div
-            className="mt-6 p-4 bg-laiton/5 border border-laiton/20 rounded-lg"
+            className="mt-6 p-4 bg-red/5 border border-red/20 rounded-lg"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.7 }}
           >
-            <p className="text-charcoal/70 text-sm text-center">
-              💡 {formType === 'pro' 
+            <p className="text-white/70 text-sm text-center">
+              💡 {formType === 'pro'
                 ? (t('contact.forms.pro.tip') || 'Plus vous précisez les volumes, plus notre devis sera rapide.')
                 : (t('contact.forms.gourmet.tip') || 'Servez à température ambiante pour révéler les arômes.')
               }
@@ -505,22 +499,22 @@ const ContactForms = () => {
     {
       id: 'pro',
       name: t('contact.forms.pro.tab') || 'Espace Professionnels',
-      icon: <Building size={20} className="text-laiton" />,
+      icon: <Building size={20} className="text-red" />,
       description: t('contact.forms.pro.description') || 'Pour restaurants, hôtels, traiteurs'
     },
     {
       id: 'gourmet',
       name: t('contact.forms.gourmet.tab') || 'Espace Gourmets',
-      icon: <Heart size={20} className="text-oxblood" />,
+      icon: <Heart size={20} className="text-red" />,
       description: t('contact.forms.gourmet.description') || 'Pour particuliers passionnés'
     }
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="contact-forms"
-      className="relative py-24 bg-gradient-to-b from-pierre via-creme to-ivory overflow-hidden"
+      className="relative py-24 bg-gradient-to-b from-charcoal via-creme to-black-light overflow-hidden"
     >
       {/* Background with parallax */}
       <motion.div
@@ -537,12 +531,32 @@ const ContactForms = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-charcoal mb-6">
+          {/* Logo */}
+          <motion.div
+            className="flex justify-center mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            viewport={{ once: true }}
+          >
+            <motion.img
+              src={logoImg}
+              alt="Le Bon Palais Logo"
+              className="h-16 w-auto"
+              whileHover={{
+                filter: "drop-shadow(0 0 20px rgba(220, 20, 60, 0.4))",
+                scale: 1.05
+              }}
+              transition={{ duration: 0.3 }}
+            />
+          </motion.div>
+
+          <h2 className="text-3xl md:text-4xl lg:text-display font-display font-bold text-white mb-6">
             {t('contact.forms.title') || 'Formulaires de Contact'}
           </h2>
-          
+
           <motion.div
-            className="w-24 h-1 bg-laiton mx-auto"
+            className="w-24 h-1 bg-red mx-auto"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -558,20 +572,19 @@ const ContactForms = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <div className="flex bg-ivory/80 backdrop-blur-sm border border-pierre/30 rounded-xl p-2">
+          <div className="flex bg-black-light/80 backdrop-blur-sm border border-pierre/30 rounded-xl p-2">
             {tabs.map((tab) => (
               <motion.button
                 key={tab.id}
-                className={`flex items-center space-x-3 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
-                  activeTab === tab.id
-                    ? 'bg-laiton text-white shadow-lg'
-                    : 'text-charcoal hover:bg-pierre/20'
-                }`}
+                className={`flex items-center space-x-3 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${activeTab === tab.id
+                    ? 'bg-red text-white shadow-lg'
+                    : 'text-white hover:bg-charcoal/20'
+                  }`}
                 onClick={() => setActiveTab(tab.id)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 animate={{
-                  backgroundColor: activeTab === tab.id ? '#B8860B' : 'transparent'
+                  backgroundColor: activeTab === tab.id ? '#DC143C' : 'transparent'
                 }}
                 transition={{ duration: 0.3 }}
               >
@@ -600,7 +613,7 @@ const ContactForms = () => {
             isSubmitting={isSubmitting}
             submitStatus={submitStatus}
           />
-          
+
           <ContactForm
             formType="gourmet"
             isActive={activeTab === 'gourmet'}
@@ -621,19 +634,19 @@ const ContactForms = () => {
           viewport={{ once: true }}
         >
           <div className="flex flex-wrap justify-center gap-6 text-sm">
-            <a href="/faq" className="text-charcoal/60 hover:text-laiton transition-colors duration-300 font-medium">
+            <a href="/faq" className="text-white/60 hover:text-red transition-colors duration-300 font-medium">
               {t('contact.forms.helpLinks.faq') || 'FAQ'}
             </a>
-            <a href="#" className="text-charcoal/60 hover:text-laiton transition-colors duration-300 font-medium">
+            <a href="#" className="text-white/60 hover:text-red transition-colors duration-300 font-medium">
               {t('contact.forms.helpLinks.guide') || 'Guide d\'utilisation'}
             </a>
-            <a href="#" className="text-charcoal/60 hover:text-laiton transition-colors duration-300 font-medium">
+            <a href="#" className="text-white/60 hover:text-red transition-colors duration-300 font-medium">
               {t('contact.forms.helpLinks.privacy') || 'Confidentialité'}
             </a>
           </div>
-          
+
           <motion.div
-            className="mt-4 flex items-center justify-center space-x-2 text-charcoal/50 text-xs"
+            className="mt-4 flex items-center justify-center space-x-2 text-white/50 text-xs"
             animate={{ opacity: [0.5, 0.8, 0.5] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -645,7 +658,7 @@ const ContactForms = () => {
 
       {/* Decorative elements */}
       <motion.div
-        className="absolute top-1/3 left-8 w-3 h-3 bg-laiton/40 rounded-full"
+        className="absolute top-1/3 left-8 w-3 h-3 bg-red/40 rounded-full"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.4, 0.8, 0.4]

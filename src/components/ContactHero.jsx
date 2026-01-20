@@ -51,7 +51,7 @@ const ContactHero = () => {
         
         {/* Voile de fumée au sol */}
         <motion.div
-          className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-ivory/20 via-ivory/5 to-transparent"
+          className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-black-light/20 via-ivory/5 to-transparent"
           animate={{
             opacity: [0.2, 0.4, 0.2],
             scale: [1, 1.05, 1]
@@ -92,7 +92,7 @@ const ContactHero = () => {
               
               {/* Porte entrouverte effect */}
               <motion.div
-                className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-ivory/80 via-creme/60 to-transparent"
+                className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-black-light/80 via-creme/60 to-transparent"
                 initial={{ x: '100%' }}
                 animate={{ x: doorOpen ? '0%' : '100%' }}
                 transition={{ duration: 1.5, delay: 1.5, ease: "easeOut" }}
@@ -101,7 +101,7 @@ const ContactHero = () => {
               {/* Atelier content */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
-                  className="text-center text-ivory"
+                  className="text-center text-white"
                   animate={{ 
                     opacity: doorOpen ? [0.9, 1, 0.9] : 0.8,
                     scale: doorOpen ? 1.05 : 1
@@ -111,13 +111,13 @@ const ContactHero = () => {
                     scale: { duration: 1.5 }
                   }}
                 >
-                  <div className="w-24 h-24 mx-auto mb-6 bg-laiton/20 rounded-full flex items-center justify-center">
-                    <MessageCircle size={40} className="text-laiton" />
+                  <div className="w-24 h-24 mx-auto mb-6 bg-red/20 rounded-full flex items-center justify-center">
+                    <MessageCircle size={40} className="text-red" />
                   </div>
                   <h3 className="text-2xl md:text-3xl font-display font-semibold mb-2">
                     {t('contact.hero.workshop') || 'Notre Atelier'}
                   </h3>
-                  <p className="text-ivory/80">
+                  <p className="text-white/80">
                     {t('contact.hero.welcome') || 'Porte ouverte sur l\'artisanat'}
                   </p>
                 </motion.div>
@@ -137,7 +137,7 @@ const ContactHero = () => {
 
           {/* Right side - Titres */}
           <motion.div
-            className="order-1 lg:order-2 text-ivory text-center lg:text-left"
+            className="order-1 lg:order-2 text-white text-center lg:text-left"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: isVisible ? 1 : 0, x: isVisible ? 0 : 50 }}
             transition={{ duration: 1.2, delay: 1 }}
@@ -156,7 +156,7 @@ const ContactHero = () => {
 
             {/* Subtitle */}
             <motion.p
-              className="text-lg md:text-xl lg:text-2xl text-ivory/90 mb-12 leading-relaxed font-light"
+              className="text-lg md:text-xl lg:text-2xl text-white/90 mb-12 leading-relaxed font-light"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
               transition={{ duration: 0.8, delay: 2.2 }}
@@ -172,23 +172,23 @@ const ContactHero = () => {
               transition={{ duration: 0.8, delay: 2.6 }}
             >
               {[
-                { icon: <Phone size={20} />, text: t('contact.hero.quickPhone') || 'Appel direct', color: 'text-laiton' },
-                { icon: <Mail size={20} />, text: t('contact.hero.quickEmail') || 'Email rapide', color: 'text-champagne' },
-                { icon: <MessageCircle size={20} />, text: t('contact.hero.quickChat') || 'Chat en direct', color: 'text-olive' }
+                { icon: <Phone size={20} />, text: t('contact.hero.quickPhone') || 'Appel direct', color: 'text-red' },
+                { icon: <Mail size={20} />, text: t('contact.hero.quickEmail') || 'Email rapide', color: 'text-red-light' },
+                { icon: <MessageCircle size={20} />, text: t('contact.hero.quickChat') || 'Chat en direct', color: 'text-red-dark' }
               ].map((option, index) => (
                 <motion.div
                   key={index}
-                  className="flex items-center space-x-3 bg-ivory/10 backdrop-blur-sm border border-ivory/20 rounded-full px-4 py-2"
+                  className="flex items-center space-x-3 bg-black-light/10 backdrop-blur-sm border border-ivory/20 rounded-full px-4 py-2"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, delay: 2.8 + index * 0.1 }}
                   whileHover={{ 
                     scale: 1.05,
-                    boxShadow: "0 4px 20px rgba(184, 134, 11, 0.2)"
+                    boxShadow: "0 4px 20px rgba(220, 20, 60, 0.2)"
                   }}
                 >
                   <span className={option.color}>{option.icon}</span>
-                  <span className="text-ivory font-medium text-sm">{option.text}</span>
+                  <span className="text-white font-medium text-sm">{option.text}</span>
                 </motion.div>
               ))}
             </motion.div>
@@ -215,7 +215,7 @@ const ContactHero = () => {
                 className="btn-secondary group"
                 whileHover={{ 
                   scale: 1.05,
-                  boxShadow: "0 10px 30px rgba(184, 134, 11, 0.2)"
+                  boxShadow: "0 10px 30px rgba(220, 20, 60, 0.2)"
                 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -228,7 +228,7 @@ const ContactHero = () => {
 
       {/* Floating elements */}
       <motion.div
-        className="absolute top-1/4 right-12 w-3 h-3 bg-laiton/50 rounded-full"
+        className="absolute top-1/4 right-12 w-3 h-3 bg-red/50 rounded-full"
         animate={{
           y: [0, -20, 0],
           opacity: [0.5, 1, 0.5],
@@ -238,7 +238,7 @@ const ContactHero = () => {
       />
       
       <motion.div
-        className="absolute bottom-1/3 left-16 w-2 h-2 bg-champagne/70 rounded-full"
+        className="absolute bottom-1/3 left-16 w-2 h-2 bg-red-light/70 rounded-full"
         animate={{
           x: [0, 15, 0],
           opacity: [0.7, 1, 0.7]
@@ -254,7 +254,7 @@ const ContactHero = () => {
       >
         <div className="w-6 h-10 border-2 border-ivory/40 rounded-full flex justify-center">
           <motion.div
-            className="w-1 h-3 bg-laiton rounded-full mt-2"
+            className="w-1 h-3 bg-red rounded-full mt-2"
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />

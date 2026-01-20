@@ -16,12 +16,12 @@ const AnnouncementBar = () => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : -20 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 bg-oxblood/95 backdrop-blur-sm"
+      className="fixed top-0 left-0 right-0 z-50 bg-red/95 backdrop-blur-sm"
     >
       <div className="container-max section-padding">
         <div className="flex items-center justify-center py-3">
           <motion.p 
-            className="text-ivory text-sm md:text-base font-medium tracking-wide text-center"
+            className="text-white text-sm md:text-base font-medium tracking-wide text-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 0.4 }}
@@ -31,7 +31,7 @@ const AnnouncementBar = () => {
           
           {/* Subtle golden glint effect */}
           <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-laiton/20 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-red/30 to-transparent"
             initial={{ x: '-100%' }}
             animate={{ x: '100%' }}
             transition={{ 

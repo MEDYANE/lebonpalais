@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { ChevronDown, Globe } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation.jsx';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);

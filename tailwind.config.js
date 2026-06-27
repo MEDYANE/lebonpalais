@@ -44,6 +44,13 @@ export default {
         sauge: '#B22222', // dark red
         cuivre: '#C41E3A', // medium red
         'bronze-warm': '#1a1a1a', // black
+        // Catalogue / éditorial (or & laiton — distinct du rouge marque)
+        lux: {
+          gold: '#C5A059',
+          'gold-muted': '#9a7d4a',
+          panel: '#0f0f0f',
+          'panel-elevated': '#1a1a1a',
+        },
       },
       fontFamily: {
         'display': ['Playfair Display', 'serif'],

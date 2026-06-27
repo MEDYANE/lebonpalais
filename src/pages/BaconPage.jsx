@@ -1,8 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { ArrowLeft, Award, Clock, MapPin, Thermometer, Package, ChefHat } from 'lucide-react';
+import { ArrowLeft, Award, Clock, MapPin, Thermometer, Package, ChefHat, Flame, Microscope, FlaskConical } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
+import FloatingMenu from '../components/FloatingMenu';
+import OptimizedImg from '../components/OptimizedImage';
 
 const BaconPage = () => {
   const containerRef = useRef(null);
@@ -18,32 +20,51 @@ const BaconPage = () => {
 
   const specs = [
     { icon: Clock, label: 'Affinage', value: '1 mois' },
-    { icon: MapPin, label: 'Origine', value: 'Tradition Française' },
+    { icon: MapPin, label: 'Origine', value: 'Tradition Anglo-Saxonne → Produit marocain' },
     { icon: Thermometer, label: 'Conservation', value: '2-5°C' },
-    { icon: Package, label: 'Poids disponibles', value: '200g · 500g · 1kg' },
-    { icon: Award, label: 'Certification', value: 'Halal · 100% Naturel' },
-    { icon: ChefHat, label: 'Type de viande', value: 'POITRINNE DE BOEUF' }
+    { icon: Package, label: 'Poids disponibles', value: 'des sachets de 100g ou piece entiere' },
+    { icon: Award, label: 'Certification', value: 'ONSSA' },
+    { icon: Microscope, label: 'Analyses microbiologiques', value: 'En laboratoire' },
+    { icon: FlaskConical, label: 'Analyses physico-chimiques', value: 'En laboratoire' },
+    { icon: ChefHat, label: 'Type de viande', value: 'POITRINNE DE BOEUF' },
+    { icon: Flame, label: 'Préparation', value: 'À griller' }
   ];
 
   const sensoryProfile = {
     appearance: 'Rouge profond avec des stries de gras blanc crémeux',
     aroma: 'Arômes fumés délicats avec des notes de bois et d\'épices',
-    texture: 'Texture ferme et juteuse, fondante en bouche',
+    texture: 'Texture ferme et juteuse, croustillant et fondant en bouche.',
     flavor: 'Saveur riche et fumée, équilibrée avec une pointe de douceur naturelle'
   };
 
   const pairings = [
-    { category: 'Accompagnements', items: ['Œufs', 'Pommes de terre', 'Avocat', 'Pain artisanal'] },
+    { category: 'Accompagnements', items: ['Œufs', 'Pommes de terre', 'Avocat', 'Pain artisanal', 'Fruits exotiques', 'Burrata'] },
     { category: 'Fromages', items: ['Fromage de chèvre', 'Mozzarella', 'Cheddar affiné'] },
-    { category: 'Suggestions', items: ['Petit-déjeuner gourmet', 'Sandwich premium', 'Salade composée'] }
+    { category: 'Suggestions', items: ['Petit-déjeuner gourmet', 'Sandwich premium', 'Salade composée', 'Sandwich', 'Raclette'] }
   ];
+
+  // Ordre identique à la page d'accueil
+  const allProductsOrder = [
+    { id: 'bresaola', name: 'Bresaola', image: '/images/products/bresaola/bresaola_1_hero_4K.png', path: '/produit/bresaola' },
+    { id: 'cecina', name: 'Cecina', image: '/images/products/cecina/cecina_1_hero_4K.png', path: '/produit/cecina' },
+    { id: 'viande-grisons', name: 'Viande des Grisons', image: '/images/products/viande_grisons/viande_grisons_2_plated_4k.png', path: '/produit/viande-grisons' },
+    { id: 'jambon-serrano', name: 'Jambon Serrano', image: '/images/products/jambon_serrano/jambon_serrano_1_hero_4k.png', path: '/produit/jambon-serrano' },
+    { id: 'jambon-parme', name: 'Jambon de Parme', image: '/images/products/jambon_parme/jambon_parme_jambon_parme_luxury_italian.png', path: '/produit/jambon-parme' },
+    { id: 'chorizo', name: 'Chorizo', image: '/images/products/chorizo/chorizo_2_sliced_4K.png', path: '/produit/chorizo' },
+    { id: 'saucisson-sec', name: 'Saucisson Sec', image: '/images/products/saucisson_sec/saucisson_sec_saucisson_sec_luxury_french.png', path: '/produit/saucisson-sec' },
+    { id: 'bacon', name: 'Bacon', image: '/images/products/bacondeboeuf.jpeg', path: '/produit/bacon' }
+  ];
+  const allProducts = allProductsOrder.filter((p) => p.id !== 'bacon');
 
   return (
     <div ref={containerRef} className="BaconPage relative w-full overflow-x-hidden bg-black">
+      {/* Floating Menu with Logo */}
+      <FloatingMenu />
+
       {/* Back Button */}
       <Link to="/">
         <motion.button
-          className="fixed top-8 left-8 z-50 w-14 h-14 bg-red/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl"
+          className="fixed z-50 flex h-10 w-10 items-center justify-center rounded-full bg-red/90 shadow-2xl backdrop-blur-md sm:h-12 sm:w-12 md:h-14 md:w-14 top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))]"
           whileHover={{
             scale: 1.1,
             boxShadow: "0 0 30px rgba(220, 20, 60, 0.6)"
@@ -53,12 +74,12 @@ const BaconPage = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <ArrowLeft size={24} className="text-white" />
+          <ArrowLeft className="h-5 w-5 shrink-0 text-white" strokeWidth={2.25} />
         </motion.button>
       </Link>
 
       {/* Hero Section - The Reveal */}
-      <section 
+      <section
         className="relative h-screen flex items-center justify-center overflow-hidden cursor-pointer"
         onClick={() => setVideosSwapped(!videosSwapped)}
       >
@@ -83,7 +104,7 @@ const BaconPage = () => {
           className="relative z-10 text-center"
         >
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-6"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-4 sm:mb-6 px-2 text-balance sm:px-0"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -97,7 +118,7 @@ const BaconPage = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Gourmet Premium · Tradition Artisanale
+            Tradition Anglo-Saxonne → Produit marocain
           </motion.p>
 
           <motion.div
@@ -136,7 +157,7 @@ const BaconPage = () => {
             viewport={{ once: true }}
           >
             {/* Video */}
-            <div 
+            <div
               className="relative aspect-[4/3] rounded-lg overflow-hidden bg-black cursor-pointer"
               onClick={() => setVideosSwapped(!videosSwapped)}
             >
@@ -163,7 +184,7 @@ const BaconPage = () => {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
                   L'Art du Bacon Gourmet
                 </h2>
                 <div className="w-24 h-1 bg-red" />
@@ -177,7 +198,7 @@ const BaconPage = () => {
                 viewport={{ once: true }}
               >
                 <p className="text-lg">
-                  Notre Bacon de Boeuf est préparé à partir de <strong className="text-white">POITRINNE DE BOEUF</strong> afin de respecter la tradition Française.
+                  Notre Bacon de Boeuf est préparé à partir de <strong className="text-white">POITRINNE DE BOEUF</strong> afin de respecter la tradition anglo-saxonne.
                 </p>
                 <p>
                   Nous utilisons un mélange d'épices et de condimments élaboré après 2 ans de tests afin d'obtenir le meilleur résultat.
@@ -192,12 +213,101 @@ const BaconPage = () => {
                 <div className="pt-4">
                   <div className="inline-flex items-center space-x-2 text-red">
                     <Award size={20} />
-                    <span className="font-semibold">Certifié Halal · 100% Naturel · Sans Nitrites</span>
+                    <span className="font-semibold">100% naturel sans nitrite . sans conservateur . sans colorants</span>
                   </div>
                 </div>
               </motion.div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Sizzling Video Section - The Experience */}
+      <section className="relative bg-black py-24 border-t border-red/20">
+        <div className="container mx-auto px-6 md:px-12">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
+              L'Expérience Culinaire
+            </h2>
+            <p className="text-lg text-white/70">Découvrez la finesse de notre Bacon</p>
+          </motion.div>
+
+          <motion.div
+            className="max-w-5xl mx-auto"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <div className="relative aspect-video rounded-lg overflow-hidden">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/products/bacon/bacon_culinary.mp4" type="video/mp4" />
+              </video>
+              <div className="absolute inset-0 border-2 border-red/30 rounded-lg" />
+            </div>
+            <p className="text-center text-white/60 mt-6 text-sm">
+              Découvrez l'art de la dégustation de notre Bacon
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Photo Gallery Section */}
+      <section className="relative bg-black py-24 border-t border-red/20">
+        <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
+              Galerie
+            </h2>
+            <p className="text-lg text-white/70">Découvrez notre Bacon sous tous les angles</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              '/images/products/bacon/bacon_gallery_1.png',
+              '/images/products/bacon/bacon_gallery_2.png',
+              '/images/products/bacon/bacon_gallery_3.png',
+              '/images/products/bacon/bacon_gallery_4.png'
+            ].map((image, index) => (
+              <motion.div
+                key={index}
+                className="relative aspect-[4/3] overflow-hidden rounded-lg group"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <OptimizedImg
+                  src={image}
+                  alt={`Bacon ${index + 1}`}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 border-2 border-transparent group-hover:border-red/60 rounded-lg transition-colors duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -211,7 +321,7 @@ const BaconPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Fiche Technique
             </h2>
             <p className="text-lg text-white/70">Spécifications détaillées</p>
@@ -257,13 +367,11 @@ const BaconPage = () => {
           >
             <h3 className="text-2xl font-display font-bold text-white mb-6">Ingrédients</h3>
             <p className="text-white/70 text-lg leading-relaxed">
-              Viande de bœuf halal premium (98%), sel marin, épices naturelles, fumage au bois de hêtre.
+              Viande de bœuf halal premium, sel marin, épices naturelles, fumage au bois de hêtre.
             </p>
-            <div className="mt-6 pt-6 border-t border-red/20">
-              <p className="text-sm text-white/50">
-                <strong className="text-red">Sans:</strong> Nitrites · Conservateurs artificiels · Colorants · Gluten · Lactose
-              </p>
-            </div>
+            <p className="mt-4 text-lg font-medium text-red">
+              100% naturel, sans nitrites, sans conservateur, sans colorants.
+            </p>
           </motion.div>
         </div>
       </section>
@@ -278,7 +386,7 @@ const BaconPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Profil Sensoriel
             </h2>
             <p className="text-lg text-white/70">L'expérience de dégustation</p>
@@ -324,7 +432,7 @@ const BaconPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Accords & Suggestions
             </h2>
             <p className="text-lg text-white/70">Comment savourer notre Bacon</p>
@@ -371,7 +479,7 @@ const BaconPage = () => {
               Intéressé par notre Bacon ?
             </h2>
 
-            <Link to="/#contact">
+            <Link to="/nous-contacter">
               <motion.button
                 className="bg-red hover:bg-red-dark text-white px-12 py-4 rounded-sm font-semibold text-lg transition-all duration-300"
                 whileHover={{
@@ -387,6 +495,48 @@ const BaconPage = () => {
         </div>
       </section>
 
+      {/* Related Products Mosaic */}
+      <section className="relative bg-black py-24 border-t border-red/20">
+        <div className="container mx-auto px-6 md:px-12">
+          <motion.p
+            className="text-white/50 text-sm mb-8 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            Découvrez aussi
+          </motion.p>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            {allProducts.map((product, index) => (
+              <Link key={product.id} to={product.path} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                <motion.div
+                  className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <OptimizedImg
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 border-2 border-transparent group-hover:border-red/60 rounded-lg transition-colors duration-300" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <p className="text-white font-semibold text-sm">{product.name}</p>
+                  </div>
+                </motion.div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="relative bg-black border-t border-red/20 py-12">
         <div className="container mx-auto px-6 text-center">
@@ -397,7 +547,7 @@ const BaconPage = () => {
             whileHover={{ opacity: 1 }}
           />
           <p className="text-white/50 text-sm">
-            © 2024 Le Bon Palais. Tous droits réservés.
+            © 2026 Le Bon Palais. Tous droits réservés.
           </p>
         </div>
       </footer>

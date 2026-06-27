@@ -4,12 +4,12 @@ import { Flame, Scale, Building2, Award, Camera, Users, ChefHat } from 'lucide-r
 import { useTranslation } from '../hooks/useTranslation.jsx';
 
 // Import timeline images
-import defiImage from '../assets/images/defi.png';
-import teamPhoto2 from '../assets/images/photo_of_team2.png';
-import teamDecoupe from '../assets/images/photo_team_decoupe.png';
-import screenshot1 from '../assets/images/Screenshot 2025-09-25 at 22.09.09.png';
-import screenshot2 from '../assets/images/Screenshot 2025-09-25 at 22.09.23.png';
-import screenshot3 from '../assets/images/Screenshot 2025-09-25 at 22.09.38.png';
+import defiImage from '../assets/images/defi.webp';
+import teamPhoto2 from '../assets/images/photo_of_team2.webp';
+import teamDecoupe from '../assets/images/photo_team_decoupe.webp';
+import screenshot1 from '../assets/images/Screenshot 2025-09-25 at 22.09.09.webp';
+import screenshot2 from '../assets/images/Screenshot 2025-09-25 at 22.09.23.webp';
+import screenshot3 from '../assets/images/Screenshot 2025-09-25 at 22.09.38.webp';
 
 const TimelineStep = ({ year, title, description, index, isActive, progress, image, icon: Icon }) => {
   const stepRef = useRef(null);

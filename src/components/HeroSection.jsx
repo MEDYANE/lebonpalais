@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
 
 const HeroSection = () => {
   const sectionRef = useRef(null);

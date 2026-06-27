@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Building, Heart, Check, AlertCircle, Shield, Send } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
 
 const FormField = ({
   label,

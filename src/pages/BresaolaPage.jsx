@@ -1,8 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-import { ArrowLeft, Award, Clock, MapPin, Thermometer, Package, ChefHat } from 'lucide-react';
+import { ArrowLeft, Award, Clock, MapPin, Thermometer, Package, ChefHat, Microscope, FlaskConical } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
+import FloatingMenu from '../components/FloatingMenu';
+import OptimizedImg from '../components/OptimizedImage';
 
 const BresaolaPage = () => {
   const [activeSection, setActiveSection] = useState('story');
@@ -18,10 +20,12 @@ const BresaolaPage = () => {
 
   const specs = [
     { icon: Clock, label: 'Affinage', value: '2 mois' },
-    { icon: MapPin, label: 'Origine', value: 'Tradition Italienne' },
+    { icon: MapPin, label: 'Origine', value: 'Bresaola : Tradition Italienne —> Produit marocain' },
     { icon: Thermometer, label: 'Conservation', value: '2-5°C' },
-    { icon: Package, label: 'Poids disponibles', value: '200g · 500g · 1kg' },
-    { icon: Award, label: 'Certification', value: 'Halal · Bio' },
+    { icon: Package, label: 'Poids disponibles', value: 'des sachets de 100g ou piece entiere' },
+    { icon: Award, label: 'Certification', value: 'ONSSA' },
+    { icon: Microscope, label: 'Analyses microbiologiques', value: 'En laboratoire' },
+    { icon: FlaskConical, label: 'Analyses physico-chimiques', value: 'En laboratoire' },
     { icon: ChefHat, label: 'Type de viande', value: 'ROND DE GÎTE' }
   ];
 
@@ -29,22 +33,38 @@ const BresaolaPage = () => {
     appearance: 'Rouge grenat profond avec un léger marbrage de gras blanc',
     aroma: 'Notes de viande séchée, légèrement herbacées avec des touches de poivre',
     texture: 'Fondante en bouche, texture soyeuse et délicate',
-    flavor: 'Saveur riche et complexe, umami prononcé avec une finale douce'
+    flavor: 'Saveur riche et complexe, goût savoureux prononcé avec une finale douce'
   };
 
   const pairings = [
     { category: 'Fromages', items: ['Parmigiano Reggiano', 'Burrata', 'Pecorino Romano'] },
-    { category: 'Accompagnements', items: ['Roquette fraîche', 'Huile d\'olive extra vierge', 'Figues séchées', 'Noix de Grenoble'] },
-    { category: 'Boissons', items: ['Chianti Classico', 'Barolo', 'Prosecco'] },
-    { category: 'Suggestions', items: ['Carpaccio', 'Pizza blanche', 'Salade italienne'] }
+    { category: 'Accompagnements', items: ['Roquette fraîche', 'Huile d\'olive extra vierge', 'Figues séchées', 'Noix de Grenoble', 'Fruits exotiques', 'Burrata', 'Stracciatella'] },
+    { category: 'Boissons', items: ['Jus de fruits', 'Thés', 'Eau minérale'] },
+    { category: 'Suggestions', items: ['Carpaccio', 'Pizza blanche', 'Salade italienne', 'Sandwich', 'Raclette'] }
   ];
+
+  // Ordre identique à la page d'accueil : Bresaola, Cecina, Viande des Grisons, Jambon Serrano, Jambon de Parme, Chorizo, Saucisson Sec, Bacon
+  const allProductsOrder = [
+    { id: 'bresaola', name: 'Bresaola', image: '/images/products/bresaola/bresaola_1_hero_4K.png', path: '/produit/bresaola' },
+    { id: 'cecina', name: 'Cecina', image: '/images/products/cecina/cecina_1_hero_4K.png', path: '/produit/cecina' },
+    { id: 'viande-grisons', name: 'Viande des Grisons', image: '/images/products/viande_grisons/viande_grisons_2_plated_4k.png', path: '/produit/viande-grisons' },
+    { id: 'jambon-serrano', name: 'Jambon Serrano', image: '/images/products/jambon_serrano/jambon_serrano_1_hero_4k.png', path: '/produit/jambon-serrano' },
+    { id: 'jambon-parme', name: 'Jambon de Parme', image: '/images/products/jambon_parme/jambon_parme_jambon_parme_luxury_italian.png', path: '/produit/jambon-parme' },
+    { id: 'chorizo', name: 'Chorizo', image: '/images/products/chorizo/chorizo_2_sliced_4K.png', path: '/produit/chorizo' },
+    { id: 'saucisson-sec', name: 'Saucisson Sec', image: '/images/products/saucisson_sec/saucisson_sec_saucisson_sec_luxury_french.png', path: '/produit/saucisson-sec' },
+    { id: 'bacon', name: 'Bacon', image: '/images/products/bacondeboeuf.jpeg', path: '/produit/bacon' }
+  ];
+  const allProducts = allProductsOrder.filter((p) => p.id !== 'bresaola');
 
   return (
     <div ref={containerRef} className="BresaolaPage relative w-full overflow-x-hidden bg-black">
+      {/* Floating Menu with Logo */}
+      <FloatingMenu />
+
       {/* Back Button */}
       <Link to="/">
         <motion.button
-          className="fixed top-8 left-8 z-50 w-14 h-14 bg-red/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl"
+          className="fixed z-50 flex h-10 w-10 items-center justify-center rounded-full bg-red/90 shadow-2xl backdrop-blur-md sm:h-12 sm:w-12 md:h-14 md:w-14 top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))]"
           whileHover={{
             scale: 1.1,
             boxShadow: "0 0 30px rgba(220, 20, 60, 0.6)"
@@ -54,7 +74,7 @@ const BresaolaPage = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <ArrowLeft size={24} className="text-white" />
+          <ArrowLeft className="h-5 w-5 shrink-0 text-white" strokeWidth={2.25} />
         </motion.button>
       </Link>
 
@@ -79,7 +99,7 @@ const BresaolaPage = () => {
           className="relative z-10 text-center"
         >
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-6"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-4 sm:mb-6 px-2 text-balance sm:px-0"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -93,7 +113,7 @@ const BresaolaPage = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Tradition Italienne
+            Bresaola : Tradition Italienne → Produit marocain
           </motion.p>
 
           <motion.div
@@ -166,7 +186,7 @@ const BresaolaPage = () => {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
                   L'Art de la Bresaola
                 </h2>
                 <div className="w-24 h-1 bg-red" />
@@ -195,11 +215,53 @@ const BresaolaPage = () => {
                 <div className="pt-4">
                   <div className="inline-flex items-center space-x-2 text-red">
                     <Award size={20} />
-                    <span className="font-semibold">Certifié Halal · 100% Naturel · Sans Nitrites</span>
+                    <span className="font-semibold">100% naturel sans nitrite . sans conservateur . sans colorants</span>
                   </div>
                 </div>
               </motion.div>
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Sizzling Video Section - The Experience */}
+      <section className="relative bg-black py-24 border-t border-red/20">
+        <div className="container mx-auto px-6 md:px-12">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
+              L'Expérience Culinaire
+            </h2>
+            <p className="text-lg text-white/70">Découvrez la finesse de notre Bresaola</p>
+          </motion.div>
+
+          <motion.div
+            className="max-w-5xl mx-auto"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <div className="relative aspect-video rounded-lg overflow-hidden">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/products/jambon_serrano/jambon_serrano_culinary.mp4" type="video/mp4" />
+              </video>
+              <div className="absolute inset-0 border-2 border-red/30 rounded-lg" />
+            </div>
+            <p className="text-center text-white/60 mt-6 text-sm">
+              Découvrez l'art de la dégustation de notre Bresaola
+            </p>
           </motion.div>
         </div>
       </section>
@@ -214,7 +276,7 @@ const BresaolaPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Galerie
             </h2>
             <p className="text-lg text-white/70">Découvrez notre Bresaola sous tous les angles</p>
@@ -224,8 +286,10 @@ const BresaolaPage = () => {
             {[
               '/images/products/bresaola/bresaola_1_hero_4K.png',
               '/images/products/bresaola/bresaola_2_plated_4K.png',
-              '/images/products/bresaola/bresaola_5_diagonal_4K.png',
-              '/images/products/bresaola/bresaola_6_gourmet_4K.png'
+              '/images/products/bresaola/bresaolasushi.png',
+              '/images/products/bresaola/bresaola_6_gourmet_4K.png',
+              '/images/products/bresaola/bresaolasandwich.png',
+              '/images/products/bresaola/pizzabresaola.png'
             ].map((image, index) => (
               <motion.div
                 key={index}
@@ -236,10 +300,12 @@ const BresaolaPage = () => {
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.02 }}
               >
-                <img
+                <OptimizedImg
                   src={image}
                   alt={`Bresaola ${index + 1}`}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 border-2 border-transparent group-hover:border-red/60 rounded-lg transition-colors duration-300" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -259,7 +325,7 @@ const BresaolaPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Fiche Technique
             </h2>
             <p className="text-lg text-white/70">Spécifications détaillées</p>
@@ -305,14 +371,12 @@ const BresaolaPage = () => {
           >
             <h3 className="text-2xl font-display font-bold text-white mb-6">Ingrédients</h3>
             <p className="text-white/70 text-lg leading-relaxed">
-              Viande de bœuf halal premium (98%), sel marin de Guérande, poivre noir concassé,
-              baies de genièvre, ail séché, herbes aromatiques (romarin, thym).
+              Viande de bœuf halal premium, sel marin de Guérande, poivre noir concassé,
+              ail séché, herbes aromatiques (romarin, thym).
             </p>
-            <div className="mt-6 pt-6 border-t border-red/20">
-              <p className="text-sm text-white/50">
-                <strong className="text-red">Sans:</strong> Nitrites · Conservateurs artificiels · Colorants · Gluten · Lactose
-              </p>
-            </div>
+            <p className="mt-4 text-lg font-medium text-red">
+              100% naturel sans nitrite . sans conservateur . sans colorants
+            </p>
           </motion.div>
         </div>
       </section>
@@ -327,7 +391,7 @@ const BresaolaPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Profil Sensoriel
             </h2>
             <p className="text-lg text-white/70">L'expérience de dégustation</p>
@@ -342,18 +406,18 @@ const BresaolaPage = () => {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                className="relative group"
+                className="relative group h-full"
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.05 }}
               >
-                <div className="bg-gradient-to-br from-black-light to-black border border-red/30 rounded-lg p-8">
+                <div className="bg-gradient-to-br from-black-light to-black border border-red/30 rounded-lg p-8 h-full flex flex-col">
                   <h3 className="text-2xl font-display font-bold text-red mb-4">
                     {item.title}
                   </h3>
-                  <p className="text-white/70 leading-relaxed">
+                  <p className="text-white/70 leading-relaxed flex-grow">
                     {item.content}
                   </p>
                 </div>
@@ -373,7 +437,7 @@ const BresaolaPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Accords & Suggestions
             </h2>
             <p className="text-lg text-white/70">Comment savourer notre Bresaola</p>
@@ -420,7 +484,7 @@ const BresaolaPage = () => {
               Intéressé par notre Bresaola ?
             </h2>
 
-            <Link to="/#contact">
+            <Link to="/nous-contacter">
               <motion.button
                 className="bg-red hover:bg-red-dark text-white px-12 py-4 rounded-sm font-semibold text-lg transition-all duration-300"
                 whileHover={{
@@ -433,17 +497,44 @@ const BresaolaPage = () => {
               </motion.button>
             </Link>
 
-            {/* Related Product */}
+            {/* Related Products Mosaic */}
             <div className="mt-16">
-              <p className="text-white/50 text-sm mb-6">Découvrez aussi</p>
-              <Link to="/produit/chorizo">
-                <motion.div
-                  className="inline-block text-red hover:text-red-light transition-colors duration-300"
-                  whileHover={{ x: 5 }}
-                >
-                  <span className="text-lg font-semibold">Chorizo Artisanal →</span>
-                </motion.div>
-              </Link>
+              <motion.p
+                className="text-white/50 text-sm mb-8"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+              >
+                Découvrez aussi
+              </motion.p>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {allProducts.map((product, index) => (
+                  <Link key={product.id} to={product.path} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                    <motion.div
+                      className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <OptimizedImg
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="absolute inset-0 border-2 border-transparent group-hover:border-red/60 rounded-lg transition-colors duration-300" />
+                      <div className="absolute bottom-0 left-0 right-0 p-3">
+                        <p className="text-white font-semibold text-sm">{product.name}</p>
+                      </div>
+                    </motion.div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -459,7 +550,7 @@ const BresaolaPage = () => {
             whileHover={{ opacity: 1 }}
           />
           <p className="text-white/50 text-sm">
-            © 2024 Le Bon Palais. Tous droits réservés.
+            © 2026 Le Bon Palais. Tous droits réservés.
           </p>
         </div>
       </footer>

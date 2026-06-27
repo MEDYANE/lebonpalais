@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Calculator, Heart, ArrowRight } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
 
 const CTASection = () => {
   const sectionRef = useRef(null);

@@ -1,12 +1,17 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
+import FloatingMenu from '../components/FloatingMenu';
 
 const QuestionsPage = () => {
   const faqs = [
-    { 
-      q: 'Vos produits sont-ils Halal ?', 
+    {
+      q: 'Comment passer commande ?',
+      a: 'Pour commander, merci de nous contacter par email à contact@lebonpalais.com ou par WhatsApp au +212 6 61 46 45 88. Nous vous répondrons rapidement pour finaliser votre commande.'
+    },
+    {
+      q: 'Vos produits sont-ils Halal ?',
       a: 'Oui, tous nos produits sont Halal. Nous respectons toutes les étapes de la chaîne Halal avec une traçabilité complète.' 
     },
     { 
@@ -15,7 +20,7 @@ const QuestionsPage = () => {
     },
     { 
       q: 'Livrez-vous partout au Maroc ?', 
-      a: 'Non, nous livrons actuellement sur l\'axe Rabat - Casablanca. Si vous êtes sur d\'autres régions, nous vous prions de prendre contact avec nous pour étudier les possibilités de livraisons.' 
+      a: 'Nous livrons actuellement sur l\'axe Rabat - Casablanca. Si vous êtes sur d\'autres régions, nous vous prions de prendre contact avec nous pour étudier les possibilités de livraisons.' 
     },
     { 
       q: 'Proposez-vous des commandes pour les professionnels ?', 
@@ -25,10 +30,13 @@ const QuestionsPage = () => {
 
   return (
     <div className="relative w-full min-h-screen bg-black">
+      {/* Floating Menu with Logo */}
+      <FloatingMenu />
+
       {/* Back Button */}
       <Link to="/">
         <motion.button
-          className="fixed top-8 left-8 z-50 w-14 h-14 bg-red/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl"
+          className="fixed z-50 flex h-10 w-10 items-center justify-center rounded-full bg-red/90 shadow-2xl backdrop-blur-md sm:h-12 sm:w-12 md:h-14 md:w-14 top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))]"
           whileHover={{ 
             scale: 1.1,
             boxShadow: "0 0 30px rgba(220, 20, 60, 0.6)"
@@ -38,12 +46,12 @@ const QuestionsPage = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <ArrowLeft size={24} className="text-white" />
+          <ArrowLeft className="h-5 w-5 shrink-0 text-white" strokeWidth={2.25} />
         </motion.button>
       </Link>
 
       {/* Content */}
-      <section className="relative py-32 px-6">
+      <section className="relative px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-28 md:py-32">
         <div className="container mx-auto max-w-3xl">
           <motion.div
             className="text-center mb-20"
@@ -52,7 +60,7 @@ const QuestionsPage = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="h-px w-24 bg-red mx-auto mb-8" />
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-4">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-display font-bold text-white mb-4 px-2 text-balance sm:px-0">
               FAQ
             </h1>
             <p className="text-xl text-white/60">Questions fréquentes</p>
@@ -85,7 +93,7 @@ const QuestionsPage = () => {
             whileHover={{ opacity: 1 }}
           />
           <p className="text-white/50 text-sm">
-            © 2024 Le Bon Palais. Tous droits réservés.
+            © 2026 Le Bon Palais. Tous droits réservés.
           </p>
         </div>
       </footer>

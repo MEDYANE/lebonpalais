@@ -647,7 +647,7 @@ const translations = {
       certifications: 'Certifications',
       followUs: 'Suivez-nous',
       legal: {
-        copyright: '© 2024 LE BON PALAIS. Tous droits réservés.',
+        copyright: '© 2026 LE BON PALAIS. Tous droits réservés.',
         mentions: 'Mentions légales',
         halal: 'Politique Halal',
         cgv: 'CGV'
@@ -1093,7 +1093,7 @@ const translations = {
       certifications: 'Certifications',
       followUs: 'Follow us',
       legal: {
-        copyright: '© 2024 LE BON PALAIS. All rights reserved.',
+        copyright: '© 2026 LE BON PALAIS. All rights reserved.',
         mentions: 'Legal notices',
         halal: 'Halal Policy',
         cgv: 'Terms'
@@ -1528,7 +1528,7 @@ const translations = {
       certifications: 'Certificaciones',
       followUs: 'Síguenos',
       legal: {
-        copyright: '© 2024 LE BON PALAIS. Todos los derechos reservados.',
+        copyright: '© 2026 LE BON PALAIS. Todos los derechos reservados.',
         mentions: 'Avisos legales',
         halal: 'Política Halal',
         cgv: 'Términos'
@@ -1826,7 +1826,7 @@ const translations = {
       certifications: 'الشهادات',
       followUs: 'تابعنا',
       legal: {
-        copyright: '© 2024 LE BON PALAIS. جميع الحقوق محفوظة.',
+        copyright: '© 2026 LE BON PALAIS. جميع الحقوق محفوظة.',
         mentions: 'الإشعارات القانونية',
         halal: 'سياسة الحلال',
         cgv: 'الشروط'

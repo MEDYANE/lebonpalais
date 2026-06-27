@@ -2,15 +2,15 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Star, Clock, ChefHat, ArrowRight } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
 
 // Import product images
-import bresaolaImg from '../assets/images/bresaoala.jpeg';
-import viandeGrisonsImg from '../assets/images/viande des grisons.jpeg';
-import jambonParmeImg from '../assets/images/jambondeparme.jpeg';
-import baconImg from '../assets/images/cecina_bacondeboeuf.jpeg';
-import saucissonImg from '../assets/images/saussison_secdebeouf.jpeg';
-import chorizoImg from '../assets/images/chorizo.jpeg';
+import bresaolaImg from '../assets/images/bresaoala.webp';
+import viandeGrisonsImg from '../assets/images/viande des grisons.webp';
+import jambonParmeImg from '../assets/images/jambondeparme.webp';
+import baconImg from '../assets/images/cecina_bacondeboeuf.webp';
+import saucissonImg from '../assets/images/saussison_secdebeouf.webp';
+import chorizoImg from '../assets/images/chorizo.webp';
 
 const TimelineProductCard = ({ product, index, isHovered, onHover, onSelect }) => {
   const { t } = useTranslation();

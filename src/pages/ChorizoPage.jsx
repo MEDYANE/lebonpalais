@@ -1,8 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-import { ArrowLeft, Award, Clock, MapPin, Thermometer, Package, ChefHat, Flame } from 'lucide-react';
+import { ArrowLeft, Award, Clock, MapPin, Thermometer, Package, ChefHat, Microscope, FlaskConical } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
+import FloatingMenu from '../components/FloatingMenu';
+import OptimizedImg from '../components/OptimizedImage';
 
 const ChorizoPage = () => {
   const [activeVideo, setActiveVideo] = useState(0);
@@ -18,11 +20,12 @@ const ChorizoPage = () => {
 
   const specs = [
     { icon: Clock, label: 'Affinage', value: '1 mois' },
-    { icon: MapPin, label: 'Origine', value: 'Tradition Espagnole' },
-    { icon: Flame, label: 'Étuvage', value: '48h avant affinage' },
+    { icon: MapPin, label: 'Origine', value: 'Tradition Espagnole → Produit marocain' },
     { icon: Thermometer, label: 'Conservation', value: '2-5°C' },
-    { icon: Package, label: 'Poids disponibles', value: '200g · 500g · 1kg' },
-    { icon: Award, label: 'Certification', value: 'Halal' }
+    { icon: Package, label: 'Poids disponibles', value: 'des sachets de 100g ou piece entiere' },
+    { icon: Award, label: 'Certification', value: 'ONSSA' },
+    { icon: Microscope, label: 'Analyses microbiologiques', value: 'En laboratoire' },
+    { icon: FlaskConical, label: 'Analyses physico-chimiques', value: 'En laboratoire' }
   ];
 
   const sensoryProfile = {
@@ -34,18 +37,34 @@ const ChorizoPage = () => {
 
   const pairings = [
     { category: 'Fromages', items: ['Manchego', 'Idiazabal fumé', 'Chèvre frais'] },
-    { category: 'Accompagnements', items: ['Olives noires', 'Piments piquillo', 'Pain grillé à l\'ail', 'Huile d\'olive piquante'] },
-    { category: 'Boissons', items: ['Rioja Crianza', 'Tempranillo', 'Sangria maison'] },
-    { category: 'Recettes', items: ['Tapas chaudes', 'Paella', 'Œufs brouillés', 'Pizza'] }
+    { category: 'Accompagnements', items: ['Olives noires', 'Piments piquillo', 'Pain grillé à l\'ail', 'Huile d\'olive piquante', 'Œufs', 'Tomates', 'Fruits exotiques', 'Burrata'] },
+    { category: 'Boissons', items: ['Jus de fruits', 'Thés', 'Eau minérale'] },
+    { category: 'Recettes', items: ['Tapas chaudes', 'Paella', 'Œufs brouillés', 'Pizza', 'Fondue', 'Omelette', 'Sandwich', 'Raclette'] }
   ];
+
+  // Ordre identique à la page d'accueil
+  const allProductsOrder = [
+    { id: 'bresaola', name: 'Bresaola', image: '/images/products/bresaola/bresaola_1_hero_4K.png', path: '/produit/bresaola' },
+    { id: 'cecina', name: 'Cecina', image: '/images/products/cecina/cecina_1_hero_4K.png', path: '/produit/cecina' },
+    { id: 'viande-grisons', name: 'Viande des Grisons', image: '/images/products/viande_grisons/viande_grisons_2_plated_4k.png', path: '/produit/viande-grisons' },
+    { id: 'jambon-serrano', name: 'Jambon Serrano', image: '/images/products/jambon_serrano/jambon_serrano_1_hero_4k.png', path: '/produit/jambon-serrano' },
+    { id: 'jambon-parme', name: 'Jambon de Parme', image: '/images/products/jambon_parme/jambon_parme_jambon_parme_luxury_italian.png', path: '/produit/jambon-parme' },
+    { id: 'chorizo', name: 'Chorizo', image: '/images/products/chorizo/chorizo_2_sliced_4K.png', path: '/produit/chorizo' },
+    { id: 'saucisson-sec', name: 'Saucisson Sec', image: '/images/products/saucisson_sec/saucisson_sec_saucisson_sec_luxury_french.png', path: '/produit/saucisson-sec' },
+    { id: 'bacon', name: 'Bacon', image: '/images/products/bacondeboeuf.jpeg', path: '/produit/bacon' }
+  ];
+  const allProducts = allProductsOrder.filter((p) => p.id !== 'chorizo');
 
   return (
     <div ref={containerRef} className="ChorizoPage relative w-full overflow-x-hidden bg-black">
+      {/* Floating Menu with Logo */}
+      <FloatingMenu />
+
       {/* Back Button */}
       <Link to="/">
         <motion.button
-          className="fixed top-8 left-8 z-50 w-14 h-14 bg-red/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl"
-          whileHover={{ 
+          className="fixed z-50 flex h-10 w-10 items-center justify-center rounded-full bg-red/90 shadow-2xl backdrop-blur-md sm:h-12 sm:w-12 md:h-14 md:w-14 top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))]"
+          whileHover={{
             scale: 1.1,
             boxShadow: "0 0 30px rgba(220, 20, 60, 0.6)"
           }}
@@ -54,7 +73,7 @@ const ChorizoPage = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <ArrowLeft size={24} className="text-white" />
+          <ArrowLeft className="h-5 w-5 shrink-0 text-white" strokeWidth={2.25} />
         </motion.button>
       </Link>
 
@@ -79,7 +98,7 @@ const ChorizoPage = () => {
           className="relative z-10 text-center"
         >
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-6"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-4 sm:mb-6 px-2 text-balance sm:px-0"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -93,7 +112,7 @@ const ChorizoPage = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Saucisson Épicé · Tradition Espagnole
+            Tradition Espagnole → Produit marocain
           </motion.p>
 
           <motion.div
@@ -122,7 +141,7 @@ const ChorizoPage = () => {
 
         {/* Grain texture */}
         <div className="absolute inset-0 pointer-events-none opacity-20 mix-blend-overlay">
-          <div 
+          <div
             className="w-full h-full"
             style={{
               backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 400 400\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' /%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\' /%3E%3C/svg%3E")',
@@ -152,7 +171,7 @@ const ChorizoPage = () => {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
                   La Passion du Chorizo
                 </h2>
                 <div className="w-24 h-1 bg-red" />
@@ -166,13 +185,13 @@ const ChorizoPage = () => {
                 viewport={{ once: true }}
               >
                 <p className="text-lg">
-                  Notre Chorizo de Boeuf est préparé à partir de <strong className="text-white">VIANDE HACHEE 20% de matière grasse</strong> afin de respecter la tradition espagnole.
+                  Notre Chorizo de Boeuf est préparé à partir de <strong className="text-white">viande hachée premium</strong> afin de respecter la tradition espagnole.
                 </p>
                 <p>
                   Nous utilisons un mélange d'épices et de condimments (dont le fameux pimenton espagnole fumé) élaboré après 2 ans de tests afin d'obtenir le meilleur résultat.
                 </p>
                 <p>
-                  Ensuite nous laissons étuver notre produit 48h avant de le mettre en affinage.
+                  Nous le fumons à froid avant de le mettre en affinage.
                 </p>
                 <p>
                   Finalement, nous affinons notre produit pendant 1 mois pour garantir une qualité gustative à la hauteur de vos attentes.
@@ -180,8 +199,8 @@ const ChorizoPage = () => {
 
                 <div className="pt-4">
                   <div className="inline-flex items-center space-x-2 text-red">
-                    <Flame size={20} />
-                    <span className="font-semibold">Fumé au bois · Halal · Sans Conservateurs</span>
+                    <Award size={20} />
+                    <span className="font-semibold">100% naturel sans nitrite . sans conservateur . sans colorants</span>
                   </div>
                 </div>
               </motion.div>
@@ -214,7 +233,7 @@ const ChorizoPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               L'Expérience Culinaire
             </h2>
             <p className="text-lg text-white/70">Quand le chorizo rencontre la chaleur</p>
@@ -256,7 +275,7 @@ const ChorizoPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Galerie
             </h2>
             <p className="text-lg text-white/70">Découvrez notre Chorizo sous tous les angles</p>
@@ -278,10 +297,12 @@ const ChorizoPage = () => {
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.02 }}
               >
-                <img
+                <OptimizedImg
                   src={image}
                   alt={`Chorizo ${index + 1}`}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 border-2 border-transparent group-hover:border-red/60 rounded-lg transition-colors duration-300" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -301,7 +322,7 @@ const ChorizoPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Fiche Technique
             </h2>
             <p className="text-lg text-white/70">Spécifications détaillées</p>
@@ -347,15 +368,13 @@ const ChorizoPage = () => {
           >
             <h3 className="text-2xl font-display font-bold text-white mb-6">Ingrédients</h3>
             <p className="text-white/70 text-lg leading-relaxed">
-              Viande de bœuf halal premium (92%), paprika fumé espagnol doux et piquant, 
-              sel marin, ail frais, piment de Cayenne, origan, cumin, poivre noir, 
+              Viande de bœuf halal premium, paprika fumé espagnol doux et piquant,
+              sel marin, ail frais, piment de Cayenne, origan, cumin, poivre noir,
               boyau naturel. Fumé au bois de chêne.
             </p>
-            <div className="mt-6 pt-6 border-t border-red/20">
-              <p className="text-sm text-white/50">
-                <strong className="text-red">Sans:</strong> Nitrites · Conservateurs artificiels · Colorants · Gluten · Lactose
-              </p>
-            </div>
+            <p className="mt-4 text-lg font-medium text-red">
+              100% naturel sans nitrite . sans conservateur . sans colorants
+            </p>
           </motion.div>
         </div>
       </section>
@@ -370,7 +389,7 @@ const ChorizoPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Profil Sensoriel
             </h2>
             <p className="text-lg text-white/70">L'expérience de dégustation</p>
@@ -416,7 +435,7 @@ const ChorizoPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-white mb-4 px-1 text-balance sm:px-0">
               Accords & Suggestions
             </h2>
             <p className="text-lg text-white/70">Comment savourer notre Chorizo</p>
@@ -463,10 +482,10 @@ const ChorizoPage = () => {
               Intéressé par notre Chorizo ?
             </h2>
 
-            <Link to="/#contact">
+            <Link to="/nous-contacter">
               <motion.button
                 className="bg-red hover:bg-red-dark text-white px-12 py-4 rounded-sm font-semibold text-lg transition-all duration-300"
-                whileHover={{ 
+                whileHover={{
                   scale: 1.05,
                   boxShadow: "0 10px 40px rgba(220, 20, 60, 0.4)"
                 }}
@@ -476,17 +495,44 @@ const ChorizoPage = () => {
               </motion.button>
             </Link>
 
-            {/* Related Product */}
+            {/* Related Products Mosaic */}
             <div className="mt-16">
-              <p className="text-white/50 text-sm mb-6">Découvrez aussi</p>
-              <Link to="/produit/bresaola">
-                <motion.div
-                  className="inline-block text-red hover:text-red-light transition-colors duration-300"
-                  whileHover={{ x: 5 }}
-                >
-                  <span className="text-lg font-semibold">Bresaola Artisanale →</span>
-                </motion.div>
-              </Link>
+              <motion.p
+                className="text-white/50 text-sm mb-8"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+              >
+                Découvrez aussi
+              </motion.p>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {allProducts.map((product, index) => (
+                  <Link key={product.id} to={product.path} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                    <motion.div
+                      className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <OptimizedImg
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="absolute inset-0 border-2 border-transparent group-hover:border-red/60 rounded-lg transition-colors duration-300" />
+                      <div className="absolute bottom-0 left-0 right-0 p-3">
+                        <p className="text-white font-semibold text-sm">{product.name}</p>
+                      </div>
+                    </motion.div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -502,7 +548,7 @@ const ChorizoPage = () => {
             whileHover={{ opacity: 1 }}
           />
           <p className="text-white/50 text-sm">
-            © 2024 Le Bon Palais. Tous droits réservés.
+            © 2026 Le Bon Palais. Tous droits réservés.
           </p>
         </div>
       </footer>

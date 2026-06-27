@@ -1,15 +1,19 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/logo.png';
+import logoImg from '../assets/images/logo.webp';
+import FloatingMenu from '../components/FloatingMenu';
 
 const AProposPage = () => {
   return (
     <div className="relative w-full min-h-screen bg-black">
+      {/* Floating Menu with Logo */}
+      <FloatingMenu />
+
       {/* Back Button */}
       <Link to="/">
         <motion.button
-          className="fixed top-8 left-8 z-50 w-14 h-14 bg-red/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl"
+          className="fixed z-50 flex h-10 w-10 items-center justify-center rounded-full bg-red/90 shadow-2xl backdrop-blur-md sm:h-12 sm:w-12 md:h-14 md:w-14 top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))]"
           whileHover={{ 
             scale: 1.1,
             boxShadow: "0 0 30px rgba(220, 20, 60, 0.6)"
@@ -19,12 +23,12 @@ const AProposPage = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <ArrowLeft size={24} className="text-white" />
+          <ArrowLeft className="h-5 w-5 shrink-0 text-white" strokeWidth={2.25} />
         </motion.button>
       </Link>
 
       {/* Content */}
-      <section className="relative py-32 px-6">
+      <section className="relative px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-28 md:py-32">
         <div className="container mx-auto max-w-4xl">
           <motion.div
             className="text-center"
@@ -34,7 +38,7 @@ const AProposPage = () => {
           >
             <div className="h-px w-24 bg-red mx-auto mb-8" />
             
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-8">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-display font-bold text-white mb-6 px-2 text-balance sm:mb-8 sm:px-0">
               À Propos
             </h1>
             
@@ -77,7 +81,7 @@ const AProposPage = () => {
             whileHover={{ opacity: 1 }}
           />
           <p className="text-white/50 text-sm">
-            © 2024 Le Bon Palais. Tous droits réservés.
+            © 2026 Le Bon Palais. Tous droits réservés.
           </p>
         </div>
       </footer>

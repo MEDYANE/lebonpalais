@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { Facebook, Instagram, Linkedin, Globe, Mail, Phone, MapPin, Sparkles, ChefHat } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation.jsx';
-import logoImg from '../assets/images/logo.png';
+import { SITE_ADDRESS } from '../data/catalogueContent';
+import logoImg from '../assets/images/logo.webp';
 
 const Footer = () => {
   const { t, languages, changeLanguage } = useTranslation();
@@ -70,12 +71,15 @@ const Footer = () => {
               {/* Contact info */}
               <div className="space-y-3 text-white/70">
                 <motion.div
-                  className="flex items-center space-x-3"
+                  className="flex items-start gap-3"
                   whileHover={{ x: 5, color: '#DC143C' }}
                   transition={{ duration: 0.3 }}
                 >
-                  <MapPin size={16} />
-                  <span>Casablanca, Maroc</span>
+                  <MapPin size={16} className="mt-0.5 shrink-0" />
+                  <span className="leading-snug">
+                    {SITE_ADDRESS}
+                    <span className="mt-1 block text-white/60">Casablanca, Maroc</span>
+                  </span>
                 </motion.div>
                 <motion.div
                   className="flex items-center space-x-3"

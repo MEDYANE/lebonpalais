@@ -26,3 +26,20 @@ dist-ssr
 
 # Local Netlify folder
 .netlify
+
+# Local working media (duplicates of public/ or unused source assets) — not needed to build the site
+/medias-du-site/
+/bacon/
+/illu/
+/saussionsec/
+/bacon.mp4
+/serrano.mp4
+/viandedesgriosnprincip.mp4
+/atelier.png
+/motfondateur.png
+/LeBonPalais_Collection2026.pdf
+
+# One-off asset generation scripts (not part of the deployed site)
+/generate-gemini-images.js
+/generate-product-images.js
+/IMAGE_GENERATION_README.md

@@ -1,180 +1,117 @@
-# LE BON PALAIS - Landing Page Premium
+# Le Bon Palais — Site vitrine
 
-## 🏆 Landing Page Niveau Awwwards
+Site vitrine de **Le Bon Palais**, charcuterie halal artisanale (Maroc). Application web monopage (SPA) présentant les produits, le savoir-faire, la grille tarifaire et les informations de contact.
 
-Une landing page premium pour LE BON PALAIS, première maison de charcuterie artisanale Halal au Maroc.
-
-## ✨ Fonctionnalités
-
-### 🎨 Design System Premium
-
-- **Palette "Atelier marocain × Galerie parisienne"**
-- **Typographies**: Playfair Display (titres), Inter (corps), Amiri (arabe)
-- **Animations veloutées**: 800-1200ms, 60FPS, cubic-bezier
-- **Micro-interactions**: Lueurs specular, glint Badge Halal
-
-### 🌍 Multilingue Complet
-
-- **4 langues**: Français, English, Español, العربية
-- **Support RTL** pour l'arabe avec typographie adaptée
-- **Traductions complètes** de tous les contenus
-
-### 🎭 Animations Niveau Awwwards
-
-- **Révélations zellige** avec clip-path géométriques
-- **Scroll-telling** orchestré pour la frise temporelle
-- **Parallaxe respirante** sur tous les éléments
-- **Grain papier réactif** à la lumière au hover
-- **Dorure à chaud virtuelle** sur les titres
-
-### ♿ Accessibilité & Performance
-
-- **WCAG AA** : Contrastes optimisés, focus states
-- **Reduced motion** : Respect des préférences utilisateur
-- **SEO-ready** : Structure sémantique, meta tags
-- **60FPS** : Animations optimisées GPU
-
-## 🚀 Installation & Lancement
-
-```bash
-# Installation des dépendances
-npm install
-
-# Lancement du serveur de développement
-npm run dev
-
-# Ouverture dans le navigateur
-open http://localhost:5173
-```
-
-## 🏗️ Structure
-
-```
-src/
-├── components/           # Composants React
-│   ├── AnnouncementBar.jsx    # Barre d'annonce premium
-│   ├── Header.jsx             # Header sticky multilingue
-│   ├── HeroSection.jsx        # Hero avec reveal zellige
-│   ├── Timeline.jsx           # Frise temporelle scroll-telling
-│   ├── SavoirFaire.jsx        # Cartes savoir-faire interactives
-│   ├── ValuesSection.jsx      # Grille joaillière des valeurs
-│   ├── CTASection.jsx         # CTA croisée Pros/Gourmets
-│   └── Footer.jsx             # Footer avec certifications
-├── hooks/
-│   └── useTranslation.jsx     # Système de traduction
-├── App.jsx                    # Composant principal avec provider
-├── index.css                  # Styles Tailwind + premium
-└── main.jsx                   # Point d'entrée
-```
-
-## 🎯 Pages & Sections
-
-### 🏠 **Page d'Accueil** (`/`)
-
-1. **Barre d'annonce** - Animation douce + reflet doré
-2. **Header sticky** - Transformation fluide + switch RTL
-3. **Hero magistral** - Reveal masque zellige + cursor-loupe
-4. **Frise temporelle** - Scroll-telling (2020→2024)
-5. **Savoir-faire** - 4 cartes avec parallaxe
-6. **Valeurs** - Grille 6 cartes avec micro-gravures
-7. **CTA croisée** - Split view aimanté Pros/Gourmets
-8. **Footer** - Marbre + laiton + reflets cycliques
-
-### ⚙️ **Page Processus** (`/processus`) - **NOUVEAU !**
-
-1. **Process Hero** - Diptyque main & matière avec fumée froide
-2. **4 Étapes Artisanales** - Stepper vertical avec micro-animations
-   - Sélection Premium (timbre "approuvé")
-   - Salaison Naturelle (grains scintillants)
-   - Fumage Artisanal (fumée suit ligne dorée)
-   - Affinage Contrôlé (jauge hygrométrie)
-3. **Guide Complet** - 7 rubriques avec TOC latéral interactif
-4. **CTA croisée** - Identique à la page d'accueil
-5. **Footer** - Identique avec certifications
-
-## 🌐 Traductions
-
-### Langues supportées
-
-- **FR** : Français (par défaut)
-- **EN** : English
-- **ES** : Español  
-- **AR** : العربية (RTL)
-
-### Changement de langue
-
-- Sélecteur dans le header
-- Sélecteur dans le footer
-- Switch RTL automatique pour l'arabe
-- Persistance de la sélection
-
-## 🎨 Palette de Couleurs
-
-### Oxblood Heritage
-
-- **Profonds**: Oxblood #8B0000, Charcoal #2F2F2F
-- **Neutres**: Ivoire #F8F6F0, Crème #F5F2E8, Pierre #E8E6E1  
-- **Accents**: Laiton #B8860B, Olive #808000, Safran #F4A460
-
-## 🔧 Technologies
-
-- **React 18** + **Vite**
-- **React Router DOM** pour la navigation multi-pages
-- **Framer Motion** pour les animations premium
-- **Tailwind CSS** pour le design system
-- **Lucide React** pour les icônes
-- **Support RTL** natif
-
-## 📱 Responsive
-
-- **Desktop** : Expérience complète avec cursor-loupe
-- **Tablet** : Adaptations tactiles optimisées
-- **Mobile** : Interface simplifiée, animations préservées
-
-## 🏆 Niveau Awwwards
-
-### ✓ Checklist Validée
-
-- [x] **Narration fluide** - Histoire 2020→2024 engageante
-- [x] **Transitions inédites** - Masques zellige, fumée rideau
-- [x] **Motion cohérent** - Timings uniformes (800-1200ms)
-- [x] **Iconographie premium** - Lucide React, halos subtils
-- [x] **Multilingue soigné** - RTL arabe parfait
-- [x] **Halal valorisé** - Certification avec glint
-- [x] **WTF moment élégant** - Reveal Hero sans gimmick
-
-### 💎 Détails Ultra-Premium
-
-- **Fil doré** connectant toutes les sections
-- **Effets specular** sur métaux et laiton
-- **Particules de sel** animées en cave
-- **Reflets couteau** selon angle lumière
-- **Mécanique horlogerie** pour maturation traditionnelle
-
-## 🎪 Démonstration
-
-### 🏠 **Page d'Accueil** (`/`)
-
-1. **Chargement** - Animation de loading élégante
-2. **Hero** - Reveal masque zellige spectaculaire
-3. **Scroll** - Frise temporelle avec pinning
-4. **Hover** - Micro-interactions sur toutes les cartes
-5. **Langues** - Switch FR/EN/ES/AR fluide
-6. **Navigation** - Clic "Processus" dans le header
-
-### ⚙️ **Page Processus** (`/processus`)
-
-1. **Process Hero** - Diptyque artisan avec sel qui tombe
-2. **Stepper Vertical** - 4 étapes avec animations sensorielles
-3. **Guide Interactif** - TOC latéral avec progress de lecture
-4. **Micro-animations** - Sel scintillant, fumée, jauge hygrométrie
-5. **Navigation** - Retour "Histoire" dans le header
-6. **Mobile** - Expérience adaptée tactile
+🌐 **En production :** https://lebonpalais.com
 
 ---
 
-## 🌟 Résultat
+## Stack technique
 
-Une landing page qui respire la patience de la maturation, la précision du geste artisanal, et la noblesse du processus halal. Chaque détail concourt à une expérience premium digne d'Awwwards !
+| Outil | Rôle |
+|------|------|
+| [React 19](https://react.dev) | Bibliothèque UI |
+| [Vite 7](https://vitejs.dev) | Build & serveur de développement |
+| [React Router 7](https://reactrouter.com) | Routage (SPA) |
+| [Tailwind CSS 3](https://tailwindcss.com) | Styles |
+| [Framer Motion](https://www.framer.com/motion/) | Animations |
+| [Cloudflare Pages](https://pages.cloudflare.com) | Hébergement (gratuit) |
 
-**Prêt pour production** ✨
+---
+
+## Prérequis
+
+- **Node.js 20+** et **npm**
+
+## Installation
+
+```bash
+npm install
+```
+
+## Développement
+
+```bash
+npm run dev        # serveur local (http://localhost:5173)
+```
+
+## Build de production
+
+```bash
+npm run build      # génère le dossier dist/
+npm run preview    # prévisualise le build localement
+```
+
+## Autres scripts
+
+```bash
+npm run lint             # ESLint
+npm run optimize:media   # génère les variantes .avif/.webp des images de public/images
+```
+
+---
+
+## Structure du projet
+
+```
+.
+├── index.html                # Point d'entrée + balises SEO (title, meta, Open Graph)
+├── public/                   # Fichiers statiques servis tels quels
+│   ├── images/               # Images produits (.png + variantes .avif/.webp générées)
+│   ├── videos/               # Vidéos produits (.mp4)
+│   ├── robots.txt            # SEO
+│   ├── sitemap.xml           # SEO — plan du site
+│   └── _redirects            # Fallback SPA pour Cloudflare Pages (/* -> /index.html)
+├── src/
+│   ├── main.jsx              # Bootstrap React
+│   ├── App.jsx               # Définition des routes
+│   ├── pages/                # Une page par route (produits, à-propos, contact, FAQ…)
+│   ├── components/           # Composants réutilisables (Header, Footer, Timeline…)
+│   ├── data/                 # Données du site (coordonnées, contenu catalogue)
+│   ├── hooks/                # Hooks React (ex. traductions)
+│   └── assets/               # Images importées dans le code (logo…)
+├── scripts/
+│   └── optimize-public-assets.mjs   # Génère les .avif/.webp à partir des .png
+├── tailwind.config.js
+├── vite.config.js
+└── postcss.config.js
+```
+
+### Images optimisées
+
+Les images de `public/images` sont référencées en `.png` dans le code via le composant
+[`OptimizedImage`](src/components/OptimizedImage.jsx), qui sert automatiquement les
+variantes `.avif` puis `.webp` (plus légères) avec repli sur le `.png`.
+Après avoir ajouté une nouvelle image `.png`, lancer `npm run optimize:media`
+pour générer ses variantes.
+
+---
+
+## Déploiement (Cloudflare Pages)
+
+Le site est hébergé gratuitement sur **Cloudflare Pages**.
+
+**Option recommandée — déploiement automatique via Git :**
+connecter ce dépôt GitHub à Cloudflare Pages avec :
+- **Build command :** `npm run build`
+- **Output directory :** `dist`
+
+Chaque `git push` sur `main` redéploie alors le site automatiquement.
+
+**Option manuelle — via Wrangler :**
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name lebonpalais --branch main
+```
+
+> Le fichier `public/_redirects` (`/* /index.html 200`) est indispensable :
+> il permet le routage côté client (rafraîchir une sous-page ne renvoie pas de 404).
+
+---
+
+## Contact & SEO
+
+- **Nom de domaine :** `lebonpalais.com` (DNS gérés sur Cloudflare)
+- **Email :** `contact@lebonpalais.com`
+- **Référencement :** déclaré sur Google Search Console (`sitemap.xml` soumis)

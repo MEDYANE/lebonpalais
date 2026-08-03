@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnimatedLayout from './components/AnimatedLayout';
 import WhatsAppFloat from './components/WhatsAppFloat';
+import Analytics from './components/Analytics';
 
 // Pages
 import ProductLanding from './pages/ProductLanding';
@@ -28,6 +29,7 @@ function App() {
   return (
     <TranslationProvider>
       <Router>
+        <Analytics />
         <div className="App relative min-h-screen">
           <Routes>
             <Route element={<AnimatedLayout />}>

@@ -22,6 +22,16 @@
   <meta name="twitter:description" content="Charcuterie halal artisanale au Maroc : bresaola, cecina, chorizo, jambon, bacon de bœuf. 100% naturel, sans nitrite ni conservateur. Livraison Rabat-Casablanca." />
   <meta name="twitter:image" content="https://lebonpalais.com/favicon.png" />
   <title>Le Bon Palais - Charcuterie Halal Artisanale</title>
+
+  <!-- Google Analytics (GA4). send_page_view: false car les vues sont envoyées
+       à chaque changement de route depuis src/components/Analytics.jsx (SPA). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7G0MVZETF3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-7G0MVZETF3', { send_page_view: false });
+  </script>
 </head>
 
 <body>
